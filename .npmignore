@@ -1,0 +1,25 @@
+# Source files
+kicad-source-mirror/
+scripts/
+*.log
+
+# Config files
+.git/
+.gitignore
+biome.json
+tsconfig.json
+
+# Development files
+node_modules/
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Build artifacts
+*.tsbuildinfo
+
+# Only include built files
+!lib/**/*.js
+!lib/**/*.d.ts
+!lib/**/*.ts

@@ -1,0 +1,65 @@
+{
+  "name": "kicad-proto-types",
+  "version": "1.0.0",
+  "description": "TypeScript type definitions for KiCad API protobuf interfaces",
+  "type": "module",
+  "exports": {
+    "./board": "./lib/types/board/board.ts",
+    "./board/commands": "./lib/types/board/board_commands.ts",
+    "./board/types": "./lib/types/board/board_types.ts",
+    "./schematic": "./lib/types/schematic/schematic_types.ts",
+    "./schematic/commands": "./lib/types/schematic/schematic_commands.ts",
+    "./common": "./lib/types/common/types/base_types.ts",
+    "./common/enums": "./lib/types/common/types/enums.ts",
+    "./common/project": "./lib/types/common/types/project_settings.ts",
+    "./common/envelope": "./lib/types/common/envelope.ts"
+  },
+  "files": [
+    "lib/**/*.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "generate:types": "bun scripts/generate-types-from-proto.ts",
+    "prepublishOnly": "bun run generate:types",
+    "format": "biome format --write .",
+    "lint": "biome lint ."
+  },
+  "keywords": [
+    "kicad",
+    "protobuf",
+    "typescript",
+    "types",
+    "pcb",
+    "eda",
+    "schematic",
+    "board"
+  ],
+  "author": "0hmx",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0hmx/kicad-type-binding.git"
+  },
+  "bugs": {
+    "url": "https://github.com/0hmx/kicad-type-binding/issues"
+  },
+  "homepage": "https://github.com/0hmx/kicad-type-binding#readme",
+  "packageManager": "pnpm@10.24.0",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "@bufbuild/protobuf": "^2.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.15",
+    "@protobuf-ts/protoc": "^2.11.1",
+    "@types/node": "^22.10.5",
+    "ts-proto": "^2.11.2",
+    "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.2.4"
+  }
+}
