@@ -5,14 +5,30 @@
 // source: board/board_commands.proto
 
 /* eslint-disable */
-import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
-import { DocumentSpecifier, ItemHeader, KIID, PolygonWithHoles, Vector2 } from "../common/types/base_types";
-import { KiCadObjectType, kiCadObjectTypeFromJSON, kiCadObjectTypeToJSON } from "../common/types/enums";
-import { NetClass } from "../common/types/project_settings";
-import { BoardStackup, GraphicsDefaults } from "./board";
-import { BoardLayer, boardLayerFromJSON, boardLayerToJSON, Net, NetCode } from "./board_types";
+import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire"
+import {
+  DocumentSpecifier,
+  ItemHeader,
+  KIID,
+  PolygonWithHoles,
+  Vector2,
+} from "../common/types/base_types"
+import {
+  KiCadObjectType,
+  kiCadObjectTypeFromJSON,
+  kiCadObjectTypeToJSON,
+} from "../common/types/enums"
+import { NetClass } from "../common/types/project_settings"
+import { BoardStackup, GraphicsDefaults } from "./board"
+import {
+  BoardLayer,
+  boardLayerFromJSON,
+  boardLayerToJSON,
+  Net,
+  NetCode,
+} from "./board_types"
 
-export const protobufPackage = "kiapi.board.commands";
+export const protobufPackage = "kiapi.board.commands"
 
 export enum BoardOriginType {
   BOT_UNKNOWN = 0,
@@ -25,31 +41,31 @@ export function boardOriginTypeFromJSON(object: any): BoardOriginType {
   switch (object) {
     case 0:
     case "BOT_UNKNOWN":
-      return BoardOriginType.BOT_UNKNOWN;
+      return BoardOriginType.BOT_UNKNOWN
     case 1:
     case "BOT_GRID":
-      return BoardOriginType.BOT_GRID;
+      return BoardOriginType.BOT_GRID
     case 2:
     case "BOT_DRILL":
-      return BoardOriginType.BOT_DRILL;
+      return BoardOriginType.BOT_DRILL
     case -1:
     case "UNRECOGNIZED":
     default:
-      return BoardOriginType.UNRECOGNIZED;
+      return BoardOriginType.UNRECOGNIZED
   }
 }
 
 export function boardOriginTypeToJSON(object: BoardOriginType): string {
   switch (object) {
     case BoardOriginType.BOT_UNKNOWN:
-      return "BOT_UNKNOWN";
+      return "BOT_UNKNOWN"
     case BoardOriginType.BOT_GRID:
-      return "BOT_GRID";
+      return "BOT_GRID"
     case BoardOriginType.BOT_DRILL:
-      return "BOT_DRILL";
+      return "BOT_DRILL"
     case BoardOriginType.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -66,31 +82,31 @@ export function padstackPresenceFromJSON(object: any): PadstackPresence {
   switch (object) {
     case 0:
     case "PSP_UNKNOWN":
-      return PadstackPresence.PSP_UNKNOWN;
+      return PadstackPresence.PSP_UNKNOWN
     case 1:
     case "PSP_PRESENT":
-      return PadstackPresence.PSP_PRESENT;
+      return PadstackPresence.PSP_PRESENT
     case 2:
     case "PSP_NOT_PRESENT":
-      return PadstackPresence.PSP_NOT_PRESENT;
+      return PadstackPresence.PSP_NOT_PRESENT
     case -1:
     case "UNRECOGNIZED":
     default:
-      return PadstackPresence.UNRECOGNIZED;
+      return PadstackPresence.UNRECOGNIZED
   }
 }
 
 export function padstackPresenceToJSON(object: PadstackPresence): string {
   switch (object) {
     case PadstackPresence.PSP_UNKNOWN:
-      return "PSP_UNKNOWN";
+      return "PSP_UNKNOWN"
     case PadstackPresence.PSP_PRESENT:
-      return "PSP_PRESENT";
+      return "PSP_PRESENT"
     case PadstackPresence.PSP_NOT_PRESENT:
-      return "PSP_NOT_PRESENT";
+      return "PSP_NOT_PRESENT"
     case PadstackPresence.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -111,61 +127,61 @@ export function drcSeverityFromJSON(object: any): DrcSeverity {
   switch (object) {
     case 0:
     case "DRS_UNKNOWN":
-      return DrcSeverity.DRS_UNKNOWN;
+      return DrcSeverity.DRS_UNKNOWN
     case 1:
     case "DRS_WARNING":
-      return DrcSeverity.DRS_WARNING;
+      return DrcSeverity.DRS_WARNING
     case 2:
     case "DRS_ERROR":
-      return DrcSeverity.DRS_ERROR;
+      return DrcSeverity.DRS_ERROR
     case 3:
     case "DRS_EXCLUSION":
-      return DrcSeverity.DRS_EXCLUSION;
+      return DrcSeverity.DRS_EXCLUSION
     case 4:
     case "DRS_IGNORE":
-      return DrcSeverity.DRS_IGNORE;
+      return DrcSeverity.DRS_IGNORE
     case 5:
     case "DRS_INFO":
-      return DrcSeverity.DRS_INFO;
+      return DrcSeverity.DRS_INFO
     case 6:
     case "DRS_ACTION":
-      return DrcSeverity.DRS_ACTION;
+      return DrcSeverity.DRS_ACTION
     case 7:
     case "DRS_DEBUG":
-      return DrcSeverity.DRS_DEBUG;
+      return DrcSeverity.DRS_DEBUG
     case 8:
     case "DRS_UNDEFINED":
-      return DrcSeverity.DRS_UNDEFINED;
+      return DrcSeverity.DRS_UNDEFINED
     case -1:
     case "UNRECOGNIZED":
     default:
-      return DrcSeverity.UNRECOGNIZED;
+      return DrcSeverity.UNRECOGNIZED
   }
 }
 
 export function drcSeverityToJSON(object: DrcSeverity): string {
   switch (object) {
     case DrcSeverity.DRS_UNKNOWN:
-      return "DRS_UNKNOWN";
+      return "DRS_UNKNOWN"
     case DrcSeverity.DRS_WARNING:
-      return "DRS_WARNING";
+      return "DRS_WARNING"
     case DrcSeverity.DRS_ERROR:
-      return "DRS_ERROR";
+      return "DRS_ERROR"
     case DrcSeverity.DRS_EXCLUSION:
-      return "DRS_EXCLUSION";
+      return "DRS_EXCLUSION"
     case DrcSeverity.DRS_IGNORE:
-      return "DRS_IGNORE";
+      return "DRS_IGNORE"
     case DrcSeverity.DRS_INFO:
-      return "DRS_INFO";
+      return "DRS_INFO"
     case DrcSeverity.DRS_ACTION:
-      return "DRS_ACTION";
+      return "DRS_ACTION"
     case DrcSeverity.DRS_DEBUG:
-      return "DRS_DEBUG";
+      return "DRS_DEBUG"
     case DrcSeverity.DRS_UNDEFINED:
-      return "DRS_UNDEFINED";
+      return "DRS_UNDEFINED"
     case DrcSeverity.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -180,40 +196,44 @@ export enum InactiveLayerDisplayMode {
   UNRECOGNIZED = -1,
 }
 
-export function inactiveLayerDisplayModeFromJSON(object: any): InactiveLayerDisplayMode {
+export function inactiveLayerDisplayModeFromJSON(
+  object: any,
+): InactiveLayerDisplayMode {
   switch (object) {
     case 0:
     case "ILDM_UNKNOWN":
-      return InactiveLayerDisplayMode.ILDM_UNKNOWN;
+      return InactiveLayerDisplayMode.ILDM_UNKNOWN
     case 1:
     case "ILDM_NORMAL":
-      return InactiveLayerDisplayMode.ILDM_NORMAL;
+      return InactiveLayerDisplayMode.ILDM_NORMAL
     case 2:
     case "ILDM_DIMMED":
-      return InactiveLayerDisplayMode.ILDM_DIMMED;
+      return InactiveLayerDisplayMode.ILDM_DIMMED
     case 3:
     case "ILDM_HIDDEN":
-      return InactiveLayerDisplayMode.ILDM_HIDDEN;
+      return InactiveLayerDisplayMode.ILDM_HIDDEN
     case -1:
     case "UNRECOGNIZED":
     default:
-      return InactiveLayerDisplayMode.UNRECOGNIZED;
+      return InactiveLayerDisplayMode.UNRECOGNIZED
   }
 }
 
-export function inactiveLayerDisplayModeToJSON(object: InactiveLayerDisplayMode): string {
+export function inactiveLayerDisplayModeToJSON(
+  object: InactiveLayerDisplayMode,
+): string {
   switch (object) {
     case InactiveLayerDisplayMode.ILDM_UNKNOWN:
-      return "ILDM_UNKNOWN";
+      return "ILDM_UNKNOWN"
     case InactiveLayerDisplayMode.ILDM_NORMAL:
-      return "ILDM_NORMAL";
+      return "ILDM_NORMAL"
     case InactiveLayerDisplayMode.ILDM_DIMMED:
-      return "ILDM_DIMMED";
+      return "ILDM_DIMMED"
     case InactiveLayerDisplayMode.ILDM_HIDDEN:
-      return "ILDM_HIDDEN";
+      return "ILDM_HIDDEN"
     case InactiveLayerDisplayMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -232,36 +252,36 @@ export function netColorDisplayModeFromJSON(object: any): NetColorDisplayMode {
   switch (object) {
     case 0:
     case "NCDM_UNKNOWN":
-      return NetColorDisplayMode.NCDM_UNKNOWN;
+      return NetColorDisplayMode.NCDM_UNKNOWN
     case 1:
     case "NCDM_ALL":
-      return NetColorDisplayMode.NCDM_ALL;
+      return NetColorDisplayMode.NCDM_ALL
     case 2:
     case "NCDM_RATSNEST":
-      return NetColorDisplayMode.NCDM_RATSNEST;
+      return NetColorDisplayMode.NCDM_RATSNEST
     case 3:
     case "NCDM_OFF":
-      return NetColorDisplayMode.NCDM_OFF;
+      return NetColorDisplayMode.NCDM_OFF
     case -1:
     case "UNRECOGNIZED":
     default:
-      return NetColorDisplayMode.UNRECOGNIZED;
+      return NetColorDisplayMode.UNRECOGNIZED
   }
 }
 
 export function netColorDisplayModeToJSON(object: NetColorDisplayMode): string {
   switch (object) {
     case NetColorDisplayMode.NCDM_UNKNOWN:
-      return "NCDM_UNKNOWN";
+      return "NCDM_UNKNOWN"
     case NetColorDisplayMode.NCDM_ALL:
-      return "NCDM_ALL";
+      return "NCDM_ALL"
     case NetColorDisplayMode.NCDM_RATSNEST:
-      return "NCDM_RATSNEST";
+      return "NCDM_RATSNEST"
     case NetColorDisplayMode.NCDM_OFF:
-      return "NCDM_OFF";
+      return "NCDM_OFF"
     case NetColorDisplayMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -278,31 +298,31 @@ export function boardFlipModeFromJSON(object: any): BoardFlipMode {
   switch (object) {
     case 0:
     case "BFM_UNKNOWN":
-      return BoardFlipMode.BFM_UNKNOWN;
+      return BoardFlipMode.BFM_UNKNOWN
     case 1:
     case "BFM_NORMAL":
-      return BoardFlipMode.BFM_NORMAL;
+      return BoardFlipMode.BFM_NORMAL
     case 2:
     case "BFM_FLIPPED_X":
-      return BoardFlipMode.BFM_FLIPPED_X;
+      return BoardFlipMode.BFM_FLIPPED_X
     case -1:
     case "UNRECOGNIZED":
     default:
-      return BoardFlipMode.UNRECOGNIZED;
+      return BoardFlipMode.UNRECOGNIZED
   }
 }
 
 export function boardFlipModeToJSON(object: BoardFlipMode): string {
   switch (object) {
     case BoardFlipMode.BFM_UNKNOWN:
-      return "BFM_UNKNOWN";
+      return "BFM_UNKNOWN"
     case BoardFlipMode.BFM_NORMAL:
-      return "BFM_NORMAL";
+      return "BFM_NORMAL"
     case BoardFlipMode.BFM_FLIPPED_X:
-      return "BFM_FLIPPED_X";
+      return "BFM_FLIPPED_X"
     case BoardFlipMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -319,40 +339,40 @@ export function ratsnestDisplayModeFromJSON(object: any): RatsnestDisplayMode {
   switch (object) {
     case 0:
     case "RDM_UNKNOWN":
-      return RatsnestDisplayMode.RDM_UNKNOWN;
+      return RatsnestDisplayMode.RDM_UNKNOWN
     case 1:
     case "RDM_ALL_LAYERS":
-      return RatsnestDisplayMode.RDM_ALL_LAYERS;
+      return RatsnestDisplayMode.RDM_ALL_LAYERS
     case 2:
     case "RDM_VISIBLE_LAYERS":
-      return RatsnestDisplayMode.RDM_VISIBLE_LAYERS;
+      return RatsnestDisplayMode.RDM_VISIBLE_LAYERS
     case -1:
     case "UNRECOGNIZED":
     default:
-      return RatsnestDisplayMode.UNRECOGNIZED;
+      return RatsnestDisplayMode.UNRECOGNIZED
   }
 }
 
 export function ratsnestDisplayModeToJSON(object: RatsnestDisplayMode): string {
   switch (object) {
     case RatsnestDisplayMode.RDM_UNKNOWN:
-      return "RDM_UNKNOWN";
+      return "RDM_UNKNOWN"
     case RatsnestDisplayMode.RDM_ALL_LAYERS:
-      return "RDM_ALL_LAYERS";
+      return "RDM_ALL_LAYERS"
     case RatsnestDisplayMode.RDM_VISIBLE_LAYERS:
-      return "RDM_VISIBLE_LAYERS";
+      return "RDM_VISIBLE_LAYERS"
     case RatsnestDisplayMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
 export interface GetBoardStackup {
-  board: DocumentSpecifier | undefined;
+  board: DocumentSpecifier | undefined
 }
 
 export interface BoardStackupResponse {
-  stackup: BoardStackup | undefined;
+  stackup: BoardStackup | undefined
 }
 
 /**
@@ -361,19 +381,19 @@ export interface BoardStackupResponse {
  * Returns BoardStackupResponse with the updated stackup, in normalized form
  */
 export interface UpdateBoardStackup {
-  board: DocumentSpecifier | undefined;
-  stackup: BoardStackup | undefined;
+  board: DocumentSpecifier | undefined
+  stackup: BoardStackup | undefined
 }
 
 export interface GetBoardEnabledLayers {
-  board: DocumentSpecifier | undefined;
+  board: DocumentSpecifier | undefined
 }
 
 export interface BoardEnabledLayersResponse {
   /** The number of copper layers enabled in this board. */
-  copperLayerCount: number;
+  copperLayerCount: number
   /** A list of all layers enabled in this board, including copper layers and ones which cannot be disabled. */
-  layers: BoardLayer[];
+  layers: BoardLayer[]
 }
 
 /**
@@ -382,53 +402,49 @@ export interface BoardEnabledLayersResponse {
  * Returns BoardEnabledLayersResponse with the updated layer set.
  */
 export interface SetBoardEnabledLayers {
-  board:
-    | DocumentSpecifier
-    | undefined;
+  board: DocumentSpecifier | undefined
   /** The number of copper layers to enable in the board.  Currently, this must be an even number >= 2. */
-  copperLayerCount: number;
+  copperLayerCount: number
   /**
    * The non-copper layers to enable.  Note that any copper layers in this list are ignored; copper layers are enabled
    * by setting copper_layer_count.  Note that the F/B.Courtyard, Edge.Cuts, and Margin layers cannot be disabled and
    * will be present in the board even if they are omitted from this list.
    */
-  layers: BoardLayer[];
+  layers: BoardLayer[]
 }
 
 export interface GetGraphicsDefaults {
-  board: DocumentSpecifier | undefined;
+  board: DocumentSpecifier | undefined
 }
 
 export interface GraphicsDefaultsResponse {
-  defaults: GraphicsDefaults | undefined;
+  defaults: GraphicsDefaults | undefined
 }
 
 /** Returns a Vector2 with the specified origin point */
 export interface GetBoardOrigin {
-  board: DocumentSpecifier | undefined;
-  type: BoardOriginType;
+  board: DocumentSpecifier | undefined
+  type: BoardOriginType
 }
 
 export interface SetBoardOrigin {
-  board: DocumentSpecifier | undefined;
-  type: BoardOriginType;
-  origin: Vector2 | undefined;
+  board: DocumentSpecifier | undefined
+  type: BoardOriginType
+  origin: Vector2 | undefined
 }
 
 export interface GetNets {
-  board:
-    | DocumentSpecifier
-    | undefined;
+  board: DocumentSpecifier | undefined
   /**
    * If provided, will only return nets that belong to the given netclass.
    * If more than one netclass_filter is given, nets belonging to any of the given classes will
    * be returned.
    */
-  netclassFilter: string[];
+  netclassFilter: string[]
 }
 
 export interface NetsResponse {
-  nets: Net[];
+  nets: Net[]
 }
 
 /**
@@ -437,13 +453,11 @@ export interface NetsResponse {
  */
 export interface GetItemsByNet {
   /** Specifies which document to query, which fields to return, etc. */
-  header:
-    | ItemHeader
-    | undefined;
+  header: ItemHeader | undefined
   /** List of one or more types of items to retreive */
-  types: KiCadObjectType[];
+  types: KiCadObjectType[]
   /** A list of net codes to filter items by */
-  netCodes: NetCode[];
+  netCodes: NetCode[]
 }
 
 /**
@@ -452,13 +466,11 @@ export interface GetItemsByNet {
  */
 export interface GetItemsByNetClass {
   /** Specifies which document to query, which fields to return, etc. */
-  header:
-    | ItemHeader
-    | undefined;
+  header: ItemHeader | undefined
   /** List of one or more types of items to retreive */
-  types: KiCadObjectType[];
+  types: KiCadObjectType[]
   /** A list of net class names to filter items by */
-  netClasses: string[];
+  netClasses: string[]
 }
 
 /**
@@ -469,17 +481,17 @@ export interface GetItemsByNetClass {
  * Returns NetClassForNetsResponse
  */
 export interface GetNetClassForNets {
-  net: Net[];
+  net: Net[]
 }
 
 export interface NetClassForNetsResponse {
   /** Map of net name to netclass info */
-  classes: { [key: string]: NetClass };
+  classes: { [key: string]: NetClass }
 }
 
 export interface NetClassForNetsResponse_ClassesEntry {
-  key: string;
-  value: NetClass | undefined;
+  key: string
+  value: NetClass | undefined
 }
 
 /**
@@ -488,11 +500,9 @@ export interface NetClassForNetsResponse_ClassesEntry {
  * ApiStatusCode.AS_BUSY to all future API requests until the zone fill has completed.
  */
 export interface RefillZones {
-  board:
-    | DocumentSpecifier
-    | undefined;
+  board: DocumentSpecifier | undefined
   /** A list of zones to refill.  If empty, all zones are refilled. */
-  zones: KIID[];
+  zones: KIID[]
 }
 
 /**
@@ -501,13 +511,11 @@ export interface RefillZones {
  */
 export interface GetPadShapeAsPolygon {
   /** The board to process */
-  board:
-    | DocumentSpecifier
-    | undefined;
+  board: DocumentSpecifier | undefined
   /** A list of one or more pads to process */
-  pads: KIID[];
+  pads: KIID[]
   /** The layer to process */
-  layer: BoardLayer;
+  layer: BoardLayer
 }
 
 /**
@@ -516,9 +524,9 @@ export interface GetPadShapeAsPolygon {
  */
 export interface PadShapeAsPolygonResponse {
   /** The pads that were processed */
-  pads: KIID[];
+  pads: KIID[]
   /** The polygon representation of each pad */
-  polygons: PolygonWithHoles[];
+  polygons: PolygonWithHoles[]
 }
 
 /**
@@ -532,75 +540,74 @@ export interface PadShapeAsPolygonResponse {
  * item, and instead will return a default of "true" for any such layers.
  */
 export interface CheckPadstackPresenceOnLayers {
-  board: DocumentSpecifier | undefined;
-  items: KIID[];
-  layers: BoardLayer[];
+  board: DocumentSpecifier | undefined
+  items: KIID[]
+  layers: BoardLayer[]
 }
 
 export interface PadstackPresenceEntry {
-  item: KIID | undefined;
-  layer: BoardLayer;
-  presence: PadstackPresence;
+  item: KIID | undefined
+  layer: BoardLayer
+  presence: PadstackPresence
 }
 
 export interface PadstackPresenceResponse {
-  entries: PadstackPresenceEntry[];
+  entries: PadstackPresenceEntry[]
 }
 
 /** Returns InjectDrcErrorResponse */
 export interface InjectDrcError {
-  board: DocumentSpecifier | undefined;
-  severity: DrcSeverity;
-  message: string;
-  position: Vector2 | undefined;
-  items: KIID[];
+  board: DocumentSpecifier | undefined
+  severity: DrcSeverity
+  message: string
+  position: Vector2 | undefined
+  items: KIID[]
 }
 
 export interface InjectDrcErrorResponse {
-  marker: KIID | undefined;
+  marker: KIID | undefined
 }
 
 /** returns BoardLayers */
 export interface GetVisibleLayers {
-  board: DocumentSpecifier | undefined;
+  board: DocumentSpecifier | undefined
 }
 
 export interface BoardLayerResponse {
-  layer: BoardLayer;
+  layer: BoardLayer
 }
 
 export interface BoardLayers {
-  layers: BoardLayer[];
+  layers: BoardLayer[]
 }
 
 export interface SetVisibleLayers {
-  board: DocumentSpecifier | undefined;
-  layers: BoardLayer[];
+  board: DocumentSpecifier | undefined
+  layers: BoardLayer[]
 }
 
 /** returns BoardLayerResponse */
 export interface GetActiveLayer {
-  board: DocumentSpecifier | undefined;
+  board: DocumentSpecifier | undefined
 }
 
 export interface SetActiveLayer {
-  board: DocumentSpecifier | undefined;
-  layer: BoardLayer;
+  board: DocumentSpecifier | undefined
+  layer: BoardLayer
 }
 
 export interface BoardEditorAppearanceSettings {
-  inactiveLayerDisplay: InactiveLayerDisplayMode;
-  netColorDisplay: NetColorDisplayMode;
-  boardFlip: BoardFlipMode;
-  ratsnestDisplay: RatsnestDisplayMode;
+  inactiveLayerDisplay: InactiveLayerDisplayMode
+  netColorDisplay: NetColorDisplayMode
+  boardFlip: BoardFlipMode
+  ratsnestDisplay: RatsnestDisplayMode
 }
 
 /** Returns BoardEditorAppearanceSettings */
-export interface GetBoardEditorAppearanceSettings {
-}
+export interface GetBoardEditorAppearanceSettings {}
 
 export interface SetBoardEditorAppearanceSettings {
-  settings: BoardEditorAppearanceSettings | undefined;
+  settings: BoardEditorAppearanceSettings | undefined
 }
 
 /**
@@ -612,1829 +619,2114 @@ export interface SetBoardEditorAppearanceSettings {
  *       or modify items using an explicit commit.
  */
 export interface InteractiveMoveItems {
-  board: DocumentSpecifier | undefined;
-  items: KIID[];
+  board: DocumentSpecifier | undefined
+  items: KIID[]
 }
 
 function createBaseGetBoardStackup(): GetBoardStackup {
-  return { board: undefined };
+  return { board: undefined }
 }
 
 export const GetBoardStackup: MessageFns<GetBoardStackup> = {
-  encode(message: GetBoardStackup, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GetBoardStackup,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): GetBoardStackup {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGetBoardStackup();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGetBoardStackup()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GetBoardStackup {
-    return { board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined };
+    return {
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
+    }
   },
 
   toJSON(message: GetBoardStackup): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GetBoardStackup>): GetBoardStackup {
-    return GetBoardStackup.fromPartial(base ?? {});
+    return GetBoardStackup.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GetBoardStackup>): GetBoardStackup {
-    const message = createBaseGetBoardStackup();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    return message;
+    const message = createBaseGetBoardStackup()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseBoardStackupResponse(): BoardStackupResponse {
-  return { stackup: undefined };
+  return { stackup: undefined }
 }
 
 export const BoardStackupResponse: MessageFns<BoardStackupResponse> = {
-  encode(message: BoardStackupResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: BoardStackupResponse,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.stackup !== undefined) {
-      BoardStackup.encode(message.stackup, writer.uint32(10).fork()).join();
+      BoardStackup.encode(message.stackup, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): BoardStackupResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseBoardStackupResponse();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): BoardStackupResponse {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseBoardStackupResponse()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.stackup = BoardStackup.decode(reader, reader.uint32());
-          continue;
+          message.stackup = BoardStackup.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): BoardStackupResponse {
-    return { stackup: isSet(object.stackup) ? BoardStackup.fromJSON(object.stackup) : undefined };
+    return {
+      stackup: isSet(object.stackup)
+        ? BoardStackup.fromJSON(object.stackup)
+        : undefined,
+    }
   },
 
   toJSON(message: BoardStackupResponse): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.stackup !== undefined) {
-      obj.stackup = BoardStackup.toJSON(message.stackup);
+      obj.stackup = BoardStackup.toJSON(message.stackup)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<BoardStackupResponse>): BoardStackupResponse {
-    return BoardStackupResponse.fromPartial(base ?? {});
+    return BoardStackupResponse.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<BoardStackupResponse>): BoardStackupResponse {
-    const message = createBaseBoardStackupResponse();
-    message.stackup = (object.stackup !== undefined && object.stackup !== null)
-      ? BoardStackup.fromPartial(object.stackup)
-      : undefined;
-    return message;
+    const message = createBaseBoardStackupResponse()
+    message.stackup =
+      object.stackup !== undefined && object.stackup !== null
+        ? BoardStackup.fromPartial(object.stackup)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseUpdateBoardStackup(): UpdateBoardStackup {
-  return { board: undefined, stackup: undefined };
+  return { board: undefined, stackup: undefined }
 }
 
 export const UpdateBoardStackup: MessageFns<UpdateBoardStackup> = {
-  encode(message: UpdateBoardStackup, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: UpdateBoardStackup,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
     if (message.stackup !== undefined) {
-      BoardStackup.encode(message.stackup, writer.uint32(18).fork()).join();
+      BoardStackup.encode(message.stackup, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): UpdateBoardStackup {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseUpdateBoardStackup();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): UpdateBoardStackup {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseUpdateBoardStackup()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.stackup = BoardStackup.decode(reader, reader.uint32());
-          continue;
+          message.stackup = BoardStackup.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): UpdateBoardStackup {
     return {
-      board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined,
-      stackup: isSet(object.stackup) ? BoardStackup.fromJSON(object.stackup) : undefined,
-    };
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
+      stackup: isSet(object.stackup)
+        ? BoardStackup.fromJSON(object.stackup)
+        : undefined,
+    }
   },
 
   toJSON(message: UpdateBoardStackup): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
     if (message.stackup !== undefined) {
-      obj.stackup = BoardStackup.toJSON(message.stackup);
+      obj.stackup = BoardStackup.toJSON(message.stackup)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<UpdateBoardStackup>): UpdateBoardStackup {
-    return UpdateBoardStackup.fromPartial(base ?? {});
+    return UpdateBoardStackup.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<UpdateBoardStackup>): UpdateBoardStackup {
-    const message = createBaseUpdateBoardStackup();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    message.stackup = (object.stackup !== undefined && object.stackup !== null)
-      ? BoardStackup.fromPartial(object.stackup)
-      : undefined;
-    return message;
+    const message = createBaseUpdateBoardStackup()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    message.stackup =
+      object.stackup !== undefined && object.stackup !== null
+        ? BoardStackup.fromPartial(object.stackup)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseGetBoardEnabledLayers(): GetBoardEnabledLayers {
-  return { board: undefined };
+  return { board: undefined }
 }
 
 export const GetBoardEnabledLayers: MessageFns<GetBoardEnabledLayers> = {
-  encode(message: GetBoardEnabledLayers, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GetBoardEnabledLayers,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): GetBoardEnabledLayers {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGetBoardEnabledLayers();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): GetBoardEnabledLayers {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGetBoardEnabledLayers()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GetBoardEnabledLayers {
-    return { board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined };
+    return {
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
+    }
   },
 
   toJSON(message: GetBoardEnabledLayers): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GetBoardEnabledLayers>): GetBoardEnabledLayers {
-    return GetBoardEnabledLayers.fromPartial(base ?? {});
+    return GetBoardEnabledLayers.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<GetBoardEnabledLayers>): GetBoardEnabledLayers {
-    const message = createBaseGetBoardEnabledLayers();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    return message;
+  fromPartial(
+    object: DeepPartial<GetBoardEnabledLayers>,
+  ): GetBoardEnabledLayers {
+    const message = createBaseGetBoardEnabledLayers()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    return message
   },
-};
-
-function createBaseBoardEnabledLayersResponse(): BoardEnabledLayersResponse {
-  return { copperLayerCount: 0, layers: [] };
 }
 
-export const BoardEnabledLayersResponse: MessageFns<BoardEnabledLayersResponse> = {
-  encode(message: BoardEnabledLayersResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.copperLayerCount !== 0) {
-      writer.uint32(8).uint32(message.copperLayerCount);
-    }
-    writer.uint32(18).fork();
-    for (const v of message.layers) {
-      writer.int32(v);
-    }
-    writer.join();
-    return writer;
-  },
+function createBaseBoardEnabledLayersResponse(): BoardEnabledLayersResponse {
+  return { copperLayerCount: 0, layers: [] }
+}
 
-  decode(input: BinaryReader | Uint8Array, length?: number): BoardEnabledLayersResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseBoardEnabledLayersResponse();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 8) {
-            break;
-          }
+export const BoardEnabledLayersResponse: MessageFns<BoardEnabledLayersResponse> =
+  {
+    encode(
+      message: BoardEnabledLayersResponse,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.copperLayerCount !== 0) {
+        writer.uint32(8).uint32(message.copperLayerCount)
+      }
+      writer.uint32(18).fork()
+      for (const v of message.layers) {
+        writer.int32(v)
+      }
+      writer.join()
+      return writer
+    },
 
-          message.copperLayerCount = reader.uint32();
-          continue;
-        }
-        case 2: {
-          if (tag === 16) {
-            message.layers.push(reader.int32() as any);
-
-            continue;
-          }
-
-          if (tag === 18) {
-            const end2 = reader.uint32() + reader.pos;
-            while (reader.pos < end2) {
-              message.layers.push(reader.int32() as any);
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): BoardEnabledLayersResponse {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseBoardEnabledLayersResponse()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break
             }
 
-            continue;
+            message.copperLayerCount = reader.uint32()
+            continue
           }
+          case 2: {
+            if (tag === 16) {
+              message.layers.push(reader.int32() as any)
 
-          break;
+              continue
+            }
+
+            if (tag === 18) {
+              const end2 = reader.uint32() + reader.pos
+              while (reader.pos < end2) {
+                message.layers.push(reader.int32() as any)
+              }
+
+              continue
+            }
+
+            break
+          }
         }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      return message
+    },
+
+    fromJSON(object: any): BoardEnabledLayersResponse {
+      return {
+        copperLayerCount: isSet(object.copperLayerCount)
+          ? globalThis.Number(object.copperLayerCount)
+          : isSet(object.copper_layer_count)
+            ? globalThis.Number(object.copper_layer_count)
+            : 0,
+        layers: globalThis.Array.isArray(object?.layers)
+          ? object.layers.map((e: any) => boardLayerFromJSON(e))
+          : [],
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+    },
 
-  fromJSON(object: any): BoardEnabledLayersResponse {
-    return {
-      copperLayerCount: isSet(object.copperLayerCount)
-        ? globalThis.Number(object.copperLayerCount)
-        : isSet(object.copper_layer_count)
-        ? globalThis.Number(object.copper_layer_count)
-        : 0,
-      layers: globalThis.Array.isArray(object?.layers) ? object.layers.map((e: any) => boardLayerFromJSON(e)) : [],
-    };
-  },
+    toJSON(message: BoardEnabledLayersResponse): unknown {
+      const obj: any = {}
+      if (message.copperLayerCount !== 0) {
+        obj.copperLayerCount = Math.round(message.copperLayerCount)
+      }
+      if (message.layers?.length) {
+        obj.layers = message.layers.map((e) => boardLayerToJSON(e))
+      }
+      return obj
+    },
 
-  toJSON(message: BoardEnabledLayersResponse): unknown {
-    const obj: any = {};
-    if (message.copperLayerCount !== 0) {
-      obj.copperLayerCount = Math.round(message.copperLayerCount);
-    }
-    if (message.layers?.length) {
-      obj.layers = message.layers.map((e) => boardLayerToJSON(e));
-    }
-    return obj;
-  },
-
-  create(base?: DeepPartial<BoardEnabledLayersResponse>): BoardEnabledLayersResponse {
-    return BoardEnabledLayersResponse.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<BoardEnabledLayersResponse>): BoardEnabledLayersResponse {
-    const message = createBaseBoardEnabledLayersResponse();
-    message.copperLayerCount = object.copperLayerCount ?? 0;
-    message.layers = object.layers?.map((e) => e) || [];
-    return message;
-  },
-};
+    create(
+      base?: DeepPartial<BoardEnabledLayersResponse>,
+    ): BoardEnabledLayersResponse {
+      return BoardEnabledLayersResponse.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<BoardEnabledLayersResponse>,
+    ): BoardEnabledLayersResponse {
+      const message = createBaseBoardEnabledLayersResponse()
+      message.copperLayerCount = object.copperLayerCount ?? 0
+      message.layers = object.layers?.map((e) => e) || []
+      return message
+    },
+  }
 
 function createBaseSetBoardEnabledLayers(): SetBoardEnabledLayers {
-  return { board: undefined, copperLayerCount: 0, layers: [] };
+  return { board: undefined, copperLayerCount: 0, layers: [] }
 }
 
 export const SetBoardEnabledLayers: MessageFns<SetBoardEnabledLayers> = {
-  encode(message: SetBoardEnabledLayers, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: SetBoardEnabledLayers,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
     if (message.copperLayerCount !== 0) {
-      writer.uint32(16).uint32(message.copperLayerCount);
+      writer.uint32(16).uint32(message.copperLayerCount)
     }
-    writer.uint32(26).fork();
+    writer.uint32(26).fork()
     for (const v of message.layers) {
-      writer.int32(v);
+      writer.int32(v)
     }
-    writer.join();
-    return writer;
+    writer.join()
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): SetBoardEnabledLayers {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseSetBoardEnabledLayers();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): SetBoardEnabledLayers {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseSetBoardEnabledLayers()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.copperLayerCount = reader.uint32();
-          continue;
+          message.copperLayerCount = reader.uint32()
+          continue
         }
         case 3: {
           if (tag === 24) {
-            message.layers.push(reader.int32() as any);
+            message.layers.push(reader.int32() as any)
 
-            continue;
+            continue
           }
 
           if (tag === 26) {
-            const end2 = reader.uint32() + reader.pos;
+            const end2 = reader.uint32() + reader.pos
             while (reader.pos < end2) {
-              message.layers.push(reader.int32() as any);
+              message.layers.push(reader.int32() as any)
             }
 
-            continue;
+            continue
           }
 
-          break;
+          break
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): SetBoardEnabledLayers {
     return {
-      board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined,
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
       copperLayerCount: isSet(object.copperLayerCount)
         ? globalThis.Number(object.copperLayerCount)
         : isSet(object.copper_layer_count)
-        ? globalThis.Number(object.copper_layer_count)
-        : 0,
-      layers: globalThis.Array.isArray(object?.layers) ? object.layers.map((e: any) => boardLayerFromJSON(e)) : [],
-    };
+          ? globalThis.Number(object.copper_layer_count)
+          : 0,
+      layers: globalThis.Array.isArray(object?.layers)
+        ? object.layers.map((e: any) => boardLayerFromJSON(e))
+        : [],
+    }
   },
 
   toJSON(message: SetBoardEnabledLayers): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
     if (message.copperLayerCount !== 0) {
-      obj.copperLayerCount = Math.round(message.copperLayerCount);
+      obj.copperLayerCount = Math.round(message.copperLayerCount)
     }
     if (message.layers?.length) {
-      obj.layers = message.layers.map((e) => boardLayerToJSON(e));
+      obj.layers = message.layers.map((e) => boardLayerToJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<SetBoardEnabledLayers>): SetBoardEnabledLayers {
-    return SetBoardEnabledLayers.fromPartial(base ?? {});
+    return SetBoardEnabledLayers.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<SetBoardEnabledLayers>): SetBoardEnabledLayers {
-    const message = createBaseSetBoardEnabledLayers();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    message.copperLayerCount = object.copperLayerCount ?? 0;
-    message.layers = object.layers?.map((e) => e) || [];
-    return message;
+  fromPartial(
+    object: DeepPartial<SetBoardEnabledLayers>,
+  ): SetBoardEnabledLayers {
+    const message = createBaseSetBoardEnabledLayers()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    message.copperLayerCount = object.copperLayerCount ?? 0
+    message.layers = object.layers?.map((e) => e) || []
+    return message
   },
-};
+}
 
 function createBaseGetGraphicsDefaults(): GetGraphicsDefaults {
-  return { board: undefined };
+  return { board: undefined }
 }
 
 export const GetGraphicsDefaults: MessageFns<GetGraphicsDefaults> = {
-  encode(message: GetGraphicsDefaults, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GetGraphicsDefaults,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): GetGraphicsDefaults {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGetGraphicsDefaults();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): GetGraphicsDefaults {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGetGraphicsDefaults()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GetGraphicsDefaults {
-    return { board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined };
+    return {
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
+    }
   },
 
   toJSON(message: GetGraphicsDefaults): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GetGraphicsDefaults>): GetGraphicsDefaults {
-    return GetGraphicsDefaults.fromPartial(base ?? {});
+    return GetGraphicsDefaults.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GetGraphicsDefaults>): GetGraphicsDefaults {
-    const message = createBaseGetGraphicsDefaults();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    return message;
+    const message = createBaseGetGraphicsDefaults()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseGraphicsDefaultsResponse(): GraphicsDefaultsResponse {
-  return { defaults: undefined };
+  return { defaults: undefined }
 }
 
 export const GraphicsDefaultsResponse: MessageFns<GraphicsDefaultsResponse> = {
-  encode(message: GraphicsDefaultsResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GraphicsDefaultsResponse,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.defaults !== undefined) {
-      GraphicsDefaults.encode(message.defaults, writer.uint32(10).fork()).join();
+      GraphicsDefaults.encode(message.defaults, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): GraphicsDefaultsResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGraphicsDefaultsResponse();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): GraphicsDefaultsResponse {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGraphicsDefaultsResponse()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.defaults = GraphicsDefaults.decode(reader, reader.uint32());
-          continue;
+          message.defaults = GraphicsDefaults.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GraphicsDefaultsResponse {
-    return { defaults: isSet(object.defaults) ? GraphicsDefaults.fromJSON(object.defaults) : undefined };
+    return {
+      defaults: isSet(object.defaults)
+        ? GraphicsDefaults.fromJSON(object.defaults)
+        : undefined,
+    }
   },
 
   toJSON(message: GraphicsDefaultsResponse): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.defaults !== undefined) {
-      obj.defaults = GraphicsDefaults.toJSON(message.defaults);
+      obj.defaults = GraphicsDefaults.toJSON(message.defaults)
     }
-    return obj;
+    return obj
   },
 
-  create(base?: DeepPartial<GraphicsDefaultsResponse>): GraphicsDefaultsResponse {
-    return GraphicsDefaultsResponse.fromPartial(base ?? {});
+  create(
+    base?: DeepPartial<GraphicsDefaultsResponse>,
+  ): GraphicsDefaultsResponse {
+    return GraphicsDefaultsResponse.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<GraphicsDefaultsResponse>): GraphicsDefaultsResponse {
-    const message = createBaseGraphicsDefaultsResponse();
-    message.defaults = (object.defaults !== undefined && object.defaults !== null)
-      ? GraphicsDefaults.fromPartial(object.defaults)
-      : undefined;
-    return message;
+  fromPartial(
+    object: DeepPartial<GraphicsDefaultsResponse>,
+  ): GraphicsDefaultsResponse {
+    const message = createBaseGraphicsDefaultsResponse()
+    message.defaults =
+      object.defaults !== undefined && object.defaults !== null
+        ? GraphicsDefaults.fromPartial(object.defaults)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseGetBoardOrigin(): GetBoardOrigin {
-  return { board: undefined, type: 0 };
+  return { board: undefined, type: 0 }
 }
 
 export const GetBoardOrigin: MessageFns<GetBoardOrigin> = {
-  encode(message: GetBoardOrigin, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GetBoardOrigin,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
     if (message.type !== 0) {
-      writer.uint32(16).int32(message.type);
+      writer.uint32(16).int32(message.type)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): GetBoardOrigin {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGetBoardOrigin();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGetBoardOrigin()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.type = reader.int32() as any;
-          continue;
+          message.type = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GetBoardOrigin {
     return {
-      board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined,
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
       type: isSet(object.type) ? boardOriginTypeFromJSON(object.type) : 0,
-    };
+    }
   },
 
   toJSON(message: GetBoardOrigin): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
     if (message.type !== 0) {
-      obj.type = boardOriginTypeToJSON(message.type);
+      obj.type = boardOriginTypeToJSON(message.type)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GetBoardOrigin>): GetBoardOrigin {
-    return GetBoardOrigin.fromPartial(base ?? {});
+    return GetBoardOrigin.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GetBoardOrigin>): GetBoardOrigin {
-    const message = createBaseGetBoardOrigin();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    message.type = object.type ?? 0;
-    return message;
+    const message = createBaseGetBoardOrigin()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    message.type = object.type ?? 0
+    return message
   },
-};
+}
 
 function createBaseSetBoardOrigin(): SetBoardOrigin {
-  return { board: undefined, type: 0, origin: undefined };
+  return { board: undefined, type: 0, origin: undefined }
 }
 
 export const SetBoardOrigin: MessageFns<SetBoardOrigin> = {
-  encode(message: SetBoardOrigin, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: SetBoardOrigin,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
     if (message.type !== 0) {
-      writer.uint32(16).int32(message.type);
+      writer.uint32(16).int32(message.type)
     }
     if (message.origin !== undefined) {
-      Vector2.encode(message.origin, writer.uint32(26).fork()).join();
+      Vector2.encode(message.origin, writer.uint32(26).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): SetBoardOrigin {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseSetBoardOrigin();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseSetBoardOrigin()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.type = reader.int32() as any;
-          continue;
+          message.type = reader.int32() as any
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.origin = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.origin = Vector2.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): SetBoardOrigin {
     return {
-      board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined,
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
       type: isSet(object.type) ? boardOriginTypeFromJSON(object.type) : 0,
-      origin: isSet(object.origin) ? Vector2.fromJSON(object.origin) : undefined,
-    };
+      origin: isSet(object.origin)
+        ? Vector2.fromJSON(object.origin)
+        : undefined,
+    }
   },
 
   toJSON(message: SetBoardOrigin): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
     if (message.type !== 0) {
-      obj.type = boardOriginTypeToJSON(message.type);
+      obj.type = boardOriginTypeToJSON(message.type)
     }
     if (message.origin !== undefined) {
-      obj.origin = Vector2.toJSON(message.origin);
+      obj.origin = Vector2.toJSON(message.origin)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<SetBoardOrigin>): SetBoardOrigin {
-    return SetBoardOrigin.fromPartial(base ?? {});
+    return SetBoardOrigin.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<SetBoardOrigin>): SetBoardOrigin {
-    const message = createBaseSetBoardOrigin();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    message.type = object.type ?? 0;
-    message.origin = (object.origin !== undefined && object.origin !== null)
-      ? Vector2.fromPartial(object.origin)
-      : undefined;
-    return message;
+    const message = createBaseSetBoardOrigin()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    message.type = object.type ?? 0
+    message.origin =
+      object.origin !== undefined && object.origin !== null
+        ? Vector2.fromPartial(object.origin)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseGetNets(): GetNets {
-  return { board: undefined, netclassFilter: [] };
+  return { board: undefined, netclassFilter: [] }
 }
 
 export const GetNets: MessageFns<GetNets> = {
-  encode(message: GetNets, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GetNets,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
     for (const v of message.netclassFilter) {
-      writer.uint32(18).string(v!);
+      writer.uint32(18).string(v!)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): GetNets {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGetNets();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGetNets()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.netclassFilter.push(reader.string());
-          continue;
+          message.netclassFilter.push(reader.string())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GetNets {
     return {
-      board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined,
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
       netclassFilter: globalThis.Array.isArray(object?.netclassFilter)
         ? object.netclassFilter.map((e: any) => globalThis.String(e))
         : globalThis.Array.isArray(object?.netclass_filter)
-        ? object.netclass_filter.map((e: any) => globalThis.String(e))
-        : [],
-    };
+          ? object.netclass_filter.map((e: any) => globalThis.String(e))
+          : [],
+    }
   },
 
   toJSON(message: GetNets): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
     if (message.netclassFilter?.length) {
-      obj.netclassFilter = message.netclassFilter;
+      obj.netclassFilter = message.netclassFilter
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GetNets>): GetNets {
-    return GetNets.fromPartial(base ?? {});
+    return GetNets.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GetNets>): GetNets {
-    const message = createBaseGetNets();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    message.netclassFilter = object.netclassFilter?.map((e) => e) || [];
-    return message;
+    const message = createBaseGetNets()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    message.netclassFilter = object.netclassFilter?.map((e) => e) || []
+    return message
   },
-};
+}
 
 function createBaseNetsResponse(): NetsResponse {
-  return { nets: [] };
+  return { nets: [] }
 }
 
 export const NetsResponse: MessageFns<NetsResponse> = {
-  encode(message: NetsResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: NetsResponse,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     for (const v of message.nets) {
-      Net.encode(v!, writer.uint32(10).fork()).join();
+      Net.encode(v!, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): NetsResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseNetsResponse();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseNetsResponse()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.nets.push(Net.decode(reader, reader.uint32()));
-          continue;
+          message.nets.push(Net.decode(reader, reader.uint32()))
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): NetsResponse {
-    return { nets: globalThis.Array.isArray(object?.nets) ? object.nets.map((e: any) => Net.fromJSON(e)) : [] };
+    return {
+      nets: globalThis.Array.isArray(object?.nets)
+        ? object.nets.map((e: any) => Net.fromJSON(e))
+        : [],
+    }
   },
 
   toJSON(message: NetsResponse): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.nets?.length) {
-      obj.nets = message.nets.map((e) => Net.toJSON(e));
+      obj.nets = message.nets.map((e) => Net.toJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<NetsResponse>): NetsResponse {
-    return NetsResponse.fromPartial(base ?? {});
+    return NetsResponse.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<NetsResponse>): NetsResponse {
-    const message = createBaseNetsResponse();
-    message.nets = object.nets?.map((e) => Net.fromPartial(e)) || [];
-    return message;
+    const message = createBaseNetsResponse()
+    message.nets = object.nets?.map((e) => Net.fromPartial(e)) || []
+    return message
   },
-};
+}
 
 function createBaseGetItemsByNet(): GetItemsByNet {
-  return { header: undefined, types: [], netCodes: [] };
+  return { header: undefined, types: [], netCodes: [] }
 }
 
 export const GetItemsByNet: MessageFns<GetItemsByNet> = {
-  encode(message: GetItemsByNet, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GetItemsByNet,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.header !== undefined) {
-      ItemHeader.encode(message.header, writer.uint32(10).fork()).join();
+      ItemHeader.encode(message.header, writer.uint32(10).fork()).join()
     }
-    writer.uint32(18).fork();
+    writer.uint32(18).fork()
     for (const v of message.types) {
-      writer.int32(v);
+      writer.int32(v)
     }
-    writer.join();
+    writer.join()
     for (const v of message.netCodes) {
-      NetCode.encode(v!, writer.uint32(26).fork()).join();
+      NetCode.encode(v!, writer.uint32(26).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): GetItemsByNet {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGetItemsByNet();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGetItemsByNet()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.header = ItemHeader.decode(reader, reader.uint32());
-          continue;
+          message.header = ItemHeader.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag === 16) {
-            message.types.push(reader.int32() as any);
+            message.types.push(reader.int32() as any)
 
-            continue;
+            continue
           }
 
           if (tag === 18) {
-            const end2 = reader.uint32() + reader.pos;
+            const end2 = reader.uint32() + reader.pos
             while (reader.pos < end2) {
-              message.types.push(reader.int32() as any);
+              message.types.push(reader.int32() as any)
             }
 
-            continue;
+            continue
           }
 
-          break;
+          break
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.netCodes.push(NetCode.decode(reader, reader.uint32()));
-          continue;
+          message.netCodes.push(NetCode.decode(reader, reader.uint32()))
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GetItemsByNet {
     return {
-      header: isSet(object.header) ? ItemHeader.fromJSON(object.header) : undefined,
-      types: globalThis.Array.isArray(object?.types) ? object.types.map((e: any) => kiCadObjectTypeFromJSON(e)) : [],
+      header: isSet(object.header)
+        ? ItemHeader.fromJSON(object.header)
+        : undefined,
+      types: globalThis.Array.isArray(object?.types)
+        ? object.types.map((e: any) => kiCadObjectTypeFromJSON(e))
+        : [],
       netCodes: globalThis.Array.isArray(object?.netCodes)
         ? object.netCodes.map((e: any) => NetCode.fromJSON(e))
         : globalThis.Array.isArray(object?.net_codes)
-        ? object.net_codes.map((e: any) => NetCode.fromJSON(e))
-        : [],
-    };
+          ? object.net_codes.map((e: any) => NetCode.fromJSON(e))
+          : [],
+    }
   },
 
   toJSON(message: GetItemsByNet): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.header !== undefined) {
-      obj.header = ItemHeader.toJSON(message.header);
+      obj.header = ItemHeader.toJSON(message.header)
     }
     if (message.types?.length) {
-      obj.types = message.types.map((e) => kiCadObjectTypeToJSON(e));
+      obj.types = message.types.map((e) => kiCadObjectTypeToJSON(e))
     }
     if (message.netCodes?.length) {
-      obj.netCodes = message.netCodes.map((e) => NetCode.toJSON(e));
+      obj.netCodes = message.netCodes.map((e) => NetCode.toJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GetItemsByNet>): GetItemsByNet {
-    return GetItemsByNet.fromPartial(base ?? {});
+    return GetItemsByNet.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GetItemsByNet>): GetItemsByNet {
-    const message = createBaseGetItemsByNet();
-    message.header = (object.header !== undefined && object.header !== null)
-      ? ItemHeader.fromPartial(object.header)
-      : undefined;
-    message.types = object.types?.map((e) => e) || [];
-    message.netCodes = object.netCodes?.map((e) => NetCode.fromPartial(e)) || [];
-    return message;
+    const message = createBaseGetItemsByNet()
+    message.header =
+      object.header !== undefined && object.header !== null
+        ? ItemHeader.fromPartial(object.header)
+        : undefined
+    message.types = object.types?.map((e) => e) || []
+    message.netCodes = object.netCodes?.map((e) => NetCode.fromPartial(e)) || []
+    return message
   },
-};
+}
 
 function createBaseGetItemsByNetClass(): GetItemsByNetClass {
-  return { header: undefined, types: [], netClasses: [] };
+  return { header: undefined, types: [], netClasses: [] }
 }
 
 export const GetItemsByNetClass: MessageFns<GetItemsByNetClass> = {
-  encode(message: GetItemsByNetClass, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GetItemsByNetClass,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.header !== undefined) {
-      ItemHeader.encode(message.header, writer.uint32(10).fork()).join();
+      ItemHeader.encode(message.header, writer.uint32(10).fork()).join()
     }
-    writer.uint32(18).fork();
+    writer.uint32(18).fork()
     for (const v of message.types) {
-      writer.int32(v);
+      writer.int32(v)
     }
-    writer.join();
+    writer.join()
     for (const v of message.netClasses) {
-      writer.uint32(26).string(v!);
+      writer.uint32(26).string(v!)
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): GetItemsByNetClass {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGetItemsByNetClass();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): GetItemsByNetClass {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGetItemsByNetClass()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.header = ItemHeader.decode(reader, reader.uint32());
-          continue;
+          message.header = ItemHeader.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag === 16) {
-            message.types.push(reader.int32() as any);
+            message.types.push(reader.int32() as any)
 
-            continue;
+            continue
           }
 
           if (tag === 18) {
-            const end2 = reader.uint32() + reader.pos;
+            const end2 = reader.uint32() + reader.pos
             while (reader.pos < end2) {
-              message.types.push(reader.int32() as any);
+              message.types.push(reader.int32() as any)
             }
 
-            continue;
+            continue
           }
 
-          break;
+          break
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.netClasses.push(reader.string());
-          continue;
+          message.netClasses.push(reader.string())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GetItemsByNetClass {
     return {
-      header: isSet(object.header) ? ItemHeader.fromJSON(object.header) : undefined,
-      types: globalThis.Array.isArray(object?.types) ? object.types.map((e: any) => kiCadObjectTypeFromJSON(e)) : [],
+      header: isSet(object.header)
+        ? ItemHeader.fromJSON(object.header)
+        : undefined,
+      types: globalThis.Array.isArray(object?.types)
+        ? object.types.map((e: any) => kiCadObjectTypeFromJSON(e))
+        : [],
       netClasses: globalThis.Array.isArray(object?.netClasses)
         ? object.netClasses.map((e: any) => globalThis.String(e))
         : globalThis.Array.isArray(object?.net_classes)
-        ? object.net_classes.map((e: any) => globalThis.String(e))
-        : [],
-    };
+          ? object.net_classes.map((e: any) => globalThis.String(e))
+          : [],
+    }
   },
 
   toJSON(message: GetItemsByNetClass): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.header !== undefined) {
-      obj.header = ItemHeader.toJSON(message.header);
+      obj.header = ItemHeader.toJSON(message.header)
     }
     if (message.types?.length) {
-      obj.types = message.types.map((e) => kiCadObjectTypeToJSON(e));
+      obj.types = message.types.map((e) => kiCadObjectTypeToJSON(e))
     }
     if (message.netClasses?.length) {
-      obj.netClasses = message.netClasses;
+      obj.netClasses = message.netClasses
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GetItemsByNetClass>): GetItemsByNetClass {
-    return GetItemsByNetClass.fromPartial(base ?? {});
+    return GetItemsByNetClass.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GetItemsByNetClass>): GetItemsByNetClass {
-    const message = createBaseGetItemsByNetClass();
-    message.header = (object.header !== undefined && object.header !== null)
-      ? ItemHeader.fromPartial(object.header)
-      : undefined;
-    message.types = object.types?.map((e) => e) || [];
-    message.netClasses = object.netClasses?.map((e) => e) || [];
-    return message;
+    const message = createBaseGetItemsByNetClass()
+    message.header =
+      object.header !== undefined && object.header !== null
+        ? ItemHeader.fromPartial(object.header)
+        : undefined
+    message.types = object.types?.map((e) => e) || []
+    message.netClasses = object.netClasses?.map((e) => e) || []
+    return message
   },
-};
+}
 
 function createBaseGetNetClassForNets(): GetNetClassForNets {
-  return { net: [] };
+  return { net: [] }
 }
 
 export const GetNetClassForNets: MessageFns<GetNetClassForNets> = {
-  encode(message: GetNetClassForNets, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GetNetClassForNets,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     for (const v of message.net) {
-      Net.encode(v!, writer.uint32(10).fork()).join();
+      Net.encode(v!, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): GetNetClassForNets {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGetNetClassForNets();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): GetNetClassForNets {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGetNetClassForNets()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.net.push(Net.decode(reader, reader.uint32()));
-          continue;
+          message.net.push(Net.decode(reader, reader.uint32()))
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GetNetClassForNets {
-    return { net: globalThis.Array.isArray(object?.net) ? object.net.map((e: any) => Net.fromJSON(e)) : [] };
+    return {
+      net: globalThis.Array.isArray(object?.net)
+        ? object.net.map((e: any) => Net.fromJSON(e))
+        : [],
+    }
   },
 
   toJSON(message: GetNetClassForNets): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.net?.length) {
-      obj.net = message.net.map((e) => Net.toJSON(e));
+      obj.net = message.net.map((e) => Net.toJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GetNetClassForNets>): GetNetClassForNets {
-    return GetNetClassForNets.fromPartial(base ?? {});
+    return GetNetClassForNets.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GetNetClassForNets>): GetNetClassForNets {
-    const message = createBaseGetNetClassForNets();
-    message.net = object.net?.map((e) => Net.fromPartial(e)) || [];
-    return message;
+    const message = createBaseGetNetClassForNets()
+    message.net = object.net?.map((e) => Net.fromPartial(e)) || []
+    return message
   },
-};
+}
 
 function createBaseNetClassForNetsResponse(): NetClassForNetsResponse {
-  return { classes: {} };
+  return { classes: {} }
 }
 
 export const NetClassForNetsResponse: MessageFns<NetClassForNetsResponse> = {
-  encode(message: NetClassForNetsResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    globalThis.Object.entries(message.classes).forEach(([key, value]: [string, NetClass]) => {
-      NetClassForNetsResponse_ClassesEntry.encode({ key: key as any, value }, writer.uint32(10).fork()).join();
-    });
-    return writer;
+  encode(
+    message: NetClassForNetsResponse,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
+    globalThis.Object.entries(message.classes).forEach(
+      ([key, value]: [string, NetClass]) => {
+        NetClassForNetsResponse_ClassesEntry.encode(
+          { key: key as any, value },
+          writer.uint32(10).fork(),
+        ).join()
+      },
+    )
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): NetClassForNetsResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseNetClassForNetsResponse();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): NetClassForNetsResponse {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseNetClassForNetsResponse()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          const entry1 = NetClassForNetsResponse_ClassesEntry.decode(reader, reader.uint32());
+          const entry1 = NetClassForNetsResponse_ClassesEntry.decode(
+            reader,
+            reader.uint32(),
+          )
           if (entry1.value !== undefined) {
-            message.classes[entry1.key] = entry1.value;
+            message.classes[entry1.key] = entry1.value
           }
-          continue;
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): NetClassForNetsResponse {
     return {
       classes: isObject(object.classes)
         ? (globalThis.Object.entries(object.classes) as [string, any][]).reduce(
-          (acc: { [key: string]: NetClass }, [key, value]: [string, any]) => {
-            acc[key] = NetClass.fromJSON(value);
-            return acc;
-          },
-          {},
-        )
+            (acc: { [key: string]: NetClass }, [key, value]: [string, any]) => {
+              acc[key] = NetClass.fromJSON(value)
+              return acc
+            },
+            {},
+          )
         : {},
-    };
+    }
   },
 
   toJSON(message: NetClassForNetsResponse): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.classes) {
-      const entries = globalThis.Object.entries(message.classes) as [string, NetClass][];
+      const entries = globalThis.Object.entries(message.classes) as [
+        string,
+        NetClass,
+      ][]
       if (entries.length > 0) {
-        obj.classes = {};
+        obj.classes = {}
         entries.forEach(([k, v]) => {
-          obj.classes[k] = NetClass.toJSON(v);
-        });
+          obj.classes[k] = NetClass.toJSON(v)
+        })
       }
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<NetClassForNetsResponse>): NetClassForNetsResponse {
-    return NetClassForNetsResponse.fromPartial(base ?? {});
+    return NetClassForNetsResponse.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<NetClassForNetsResponse>): NetClassForNetsResponse {
-    const message = createBaseNetClassForNetsResponse();
-    message.classes = (globalThis.Object.entries(object.classes ?? {}) as [string, NetClass][]).reduce(
+  fromPartial(
+    object: DeepPartial<NetClassForNetsResponse>,
+  ): NetClassForNetsResponse {
+    const message = createBaseNetClassForNetsResponse()
+    message.classes = (
+      globalThis.Object.entries(object.classes ?? {}) as [string, NetClass][]
+    ).reduce(
       (acc: { [key: string]: NetClass }, [key, value]: [string, NetClass]) => {
         if (value !== undefined) {
-          acc[key] = NetClass.fromPartial(value);
+          acc[key] = NetClass.fromPartial(value)
         }
-        return acc;
+        return acc
       },
       {},
-    );
-    return message;
+    )
+    return message
   },
-};
-
-function createBaseNetClassForNetsResponse_ClassesEntry(): NetClassForNetsResponse_ClassesEntry {
-  return { key: "", value: undefined };
 }
 
-export const NetClassForNetsResponse_ClassesEntry: MessageFns<NetClassForNetsResponse_ClassesEntry> = {
-  encode(message: NetClassForNetsResponse_ClassesEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.key !== "") {
-      writer.uint32(10).string(message.key);
-    }
-    if (message.value !== undefined) {
-      NetClass.encode(message.value, writer.uint32(18).fork()).join();
-    }
-    return writer;
-  },
+function createBaseNetClassForNetsResponse_ClassesEntry(): NetClassForNetsResponse_ClassesEntry {
+  return { key: "", value: undefined }
+}
 
-  decode(input: BinaryReader | Uint8Array, length?: number): NetClassForNetsResponse_ClassesEntry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseNetClassForNetsResponse_ClassesEntry();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.key = reader.string();
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.value = NetClass.decode(reader, reader.uint32());
-          continue;
-        }
+export const NetClassForNetsResponse_ClassesEntry: MessageFns<NetClassForNetsResponse_ClassesEntry> =
+  {
+    encode(
+      message: NetClassForNetsResponse_ClassesEntry,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.key !== "") {
+        writer.uint32(10).string(message.key)
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      if (message.value !== undefined) {
+        NetClass.encode(message.value, writer.uint32(18).fork()).join()
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+      return writer
+    },
 
-  fromJSON(object: any): NetClassForNetsResponse_ClassesEntry {
-    return {
-      key: isSet(object.key) ? globalThis.String(object.key) : "",
-      value: isSet(object.value) ? NetClass.fromJSON(object.value) : undefined,
-    };
-  },
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): NetClassForNetsResponse_ClassesEntry {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseNetClassForNetsResponse_ClassesEntry()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break
+            }
 
-  toJSON(message: NetClassForNetsResponse_ClassesEntry): unknown {
-    const obj: any = {};
-    if (message.key !== "") {
-      obj.key = message.key;
-    }
-    if (message.value !== undefined) {
-      obj.value = NetClass.toJSON(message.value);
-    }
-    return obj;
-  },
+            message.key = reader.string()
+            continue
+          }
+          case 2: {
+            if (tag !== 18) {
+              break
+            }
 
-  create(base?: DeepPartial<NetClassForNetsResponse_ClassesEntry>): NetClassForNetsResponse_ClassesEntry {
-    return NetClassForNetsResponse_ClassesEntry.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<NetClassForNetsResponse_ClassesEntry>): NetClassForNetsResponse_ClassesEntry {
-    const message = createBaseNetClassForNetsResponse_ClassesEntry();
-    message.key = object.key ?? "";
-    message.value = (object.value !== undefined && object.value !== null)
-      ? NetClass.fromPartial(object.value)
-      : undefined;
-    return message;
-  },
-};
+            message.value = NetClass.decode(reader, reader.uint32())
+            continue
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
+      }
+      return message
+    },
+
+    fromJSON(object: any): NetClassForNetsResponse_ClassesEntry {
+      return {
+        key: isSet(object.key) ? globalThis.String(object.key) : "",
+        value: isSet(object.value)
+          ? NetClass.fromJSON(object.value)
+          : undefined,
+      }
+    },
+
+    toJSON(message: NetClassForNetsResponse_ClassesEntry): unknown {
+      const obj: any = {}
+      if (message.key !== "") {
+        obj.key = message.key
+      }
+      if (message.value !== undefined) {
+        obj.value = NetClass.toJSON(message.value)
+      }
+      return obj
+    },
+
+    create(
+      base?: DeepPartial<NetClassForNetsResponse_ClassesEntry>,
+    ): NetClassForNetsResponse_ClassesEntry {
+      return NetClassForNetsResponse_ClassesEntry.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<NetClassForNetsResponse_ClassesEntry>,
+    ): NetClassForNetsResponse_ClassesEntry {
+      const message = createBaseNetClassForNetsResponse_ClassesEntry()
+      message.key = object.key ?? ""
+      message.value =
+        object.value !== undefined && object.value !== null
+          ? NetClass.fromPartial(object.value)
+          : undefined
+      return message
+    },
+  }
 
 function createBaseRefillZones(): RefillZones {
-  return { board: undefined, zones: [] };
+  return { board: undefined, zones: [] }
 }
 
 export const RefillZones: MessageFns<RefillZones> = {
-  encode(message: RefillZones, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: RefillZones,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
     for (const v of message.zones) {
-      KIID.encode(v!, writer.uint32(18).fork()).join();
+      KIID.encode(v!, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): RefillZones {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseRefillZones();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseRefillZones()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.zones.push(KIID.decode(reader, reader.uint32()));
-          continue;
+          message.zones.push(KIID.decode(reader, reader.uint32()))
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): RefillZones {
     return {
-      board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined,
-      zones: globalThis.Array.isArray(object?.zones) ? object.zones.map((e: any) => KIID.fromJSON(e)) : [],
-    };
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
+      zones: globalThis.Array.isArray(object?.zones)
+        ? object.zones.map((e: any) => KIID.fromJSON(e))
+        : [],
+    }
   },
 
   toJSON(message: RefillZones): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
     if (message.zones?.length) {
-      obj.zones = message.zones.map((e) => KIID.toJSON(e));
+      obj.zones = message.zones.map((e) => KIID.toJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<RefillZones>): RefillZones {
-    return RefillZones.fromPartial(base ?? {});
+    return RefillZones.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<RefillZones>): RefillZones {
-    const message = createBaseRefillZones();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    message.zones = object.zones?.map((e) => KIID.fromPartial(e)) || [];
-    return message;
+    const message = createBaseRefillZones()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    message.zones = object.zones?.map((e) => KIID.fromPartial(e)) || []
+    return message
   },
-};
+}
 
 function createBaseGetPadShapeAsPolygon(): GetPadShapeAsPolygon {
-  return { board: undefined, pads: [], layer: 0 };
+  return { board: undefined, pads: [], layer: 0 }
 }
 
 export const GetPadShapeAsPolygon: MessageFns<GetPadShapeAsPolygon> = {
-  encode(message: GetPadShapeAsPolygon, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GetPadShapeAsPolygon,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
     for (const v of message.pads) {
-      KIID.encode(v!, writer.uint32(18).fork()).join();
+      KIID.encode(v!, writer.uint32(18).fork()).join()
     }
     if (message.layer !== 0) {
-      writer.uint32(24).int32(message.layer);
+      writer.uint32(24).int32(message.layer)
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): GetPadShapeAsPolygon {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGetPadShapeAsPolygon();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): GetPadShapeAsPolygon {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGetPadShapeAsPolygon()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.pads.push(KIID.decode(reader, reader.uint32()));
-          continue;
+          message.pads.push(KIID.decode(reader, reader.uint32()))
+          continue
         }
         case 3: {
           if (tag !== 24) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GetPadShapeAsPolygon {
     return {
-      board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined,
-      pads: globalThis.Array.isArray(object?.pads) ? object.pads.map((e: any) => KIID.fromJSON(e)) : [],
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
+      pads: globalThis.Array.isArray(object?.pads)
+        ? object.pads.map((e: any) => KIID.fromJSON(e))
+        : [],
       layer: isSet(object.layer) ? boardLayerFromJSON(object.layer) : 0,
-    };
+    }
   },
 
   toJSON(message: GetPadShapeAsPolygon): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
     if (message.pads?.length) {
-      obj.pads = message.pads.map((e) => KIID.toJSON(e));
+      obj.pads = message.pads.map((e) => KIID.toJSON(e))
     }
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GetPadShapeAsPolygon>): GetPadShapeAsPolygon {
-    return GetPadShapeAsPolygon.fromPartial(base ?? {});
+    return GetPadShapeAsPolygon.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GetPadShapeAsPolygon>): GetPadShapeAsPolygon {
-    const message = createBaseGetPadShapeAsPolygon();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    message.pads = object.pads?.map((e) => KIID.fromPartial(e)) || [];
-    message.layer = object.layer ?? 0;
-    return message;
+    const message = createBaseGetPadShapeAsPolygon()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    message.pads = object.pads?.map((e) => KIID.fromPartial(e)) || []
+    message.layer = object.layer ?? 0
+    return message
   },
-};
+}
 
 function createBasePadShapeAsPolygonResponse(): PadShapeAsPolygonResponse {
-  return { pads: [], polygons: [] };
+  return { pads: [], polygons: [] }
 }
 
-export const PadShapeAsPolygonResponse: MessageFns<PadShapeAsPolygonResponse> = {
-  encode(message: PadShapeAsPolygonResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    for (const v of message.pads) {
-      KIID.encode(v!, writer.uint32(10).fork()).join();
-    }
-    for (const v of message.polygons) {
-      PolygonWithHoles.encode(v!, writer.uint32(18).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): PadShapeAsPolygonResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBasePadShapeAsPolygonResponse();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.pads.push(KIID.decode(reader, reader.uint32()));
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.polygons.push(PolygonWithHoles.decode(reader, reader.uint32()));
-          continue;
-        }
+export const PadShapeAsPolygonResponse: MessageFns<PadShapeAsPolygonResponse> =
+  {
+    encode(
+      message: PadShapeAsPolygonResponse,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      for (const v of message.pads) {
+        KIID.encode(v!, writer.uint32(10).fork()).join()
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      for (const v of message.polygons) {
+        PolygonWithHoles.encode(v!, writer.uint32(18).fork()).join()
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+      return writer
+    },
 
-  fromJSON(object: any): PadShapeAsPolygonResponse {
-    return {
-      pads: globalThis.Array.isArray(object?.pads) ? object.pads.map((e: any) => KIID.fromJSON(e)) : [],
-      polygons: globalThis.Array.isArray(object?.polygons)
-        ? object.polygons.map((e: any) => PolygonWithHoles.fromJSON(e))
-        : [],
-    };
-  },
-
-  toJSON(message: PadShapeAsPolygonResponse): unknown {
-    const obj: any = {};
-    if (message.pads?.length) {
-      obj.pads = message.pads.map((e) => KIID.toJSON(e));
-    }
-    if (message.polygons?.length) {
-      obj.polygons = message.polygons.map((e) => PolygonWithHoles.toJSON(e));
-    }
-    return obj;
-  },
-
-  create(base?: DeepPartial<PadShapeAsPolygonResponse>): PadShapeAsPolygonResponse {
-    return PadShapeAsPolygonResponse.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<PadShapeAsPolygonResponse>): PadShapeAsPolygonResponse {
-    const message = createBasePadShapeAsPolygonResponse();
-    message.pads = object.pads?.map((e) => KIID.fromPartial(e)) || [];
-    message.polygons = object.polygons?.map((e) => PolygonWithHoles.fromPartial(e)) || [];
-    return message;
-  },
-};
-
-function createBaseCheckPadstackPresenceOnLayers(): CheckPadstackPresenceOnLayers {
-  return { board: undefined, items: [], layers: [] };
-}
-
-export const CheckPadstackPresenceOnLayers: MessageFns<CheckPadstackPresenceOnLayers> = {
-  encode(message: CheckPadstackPresenceOnLayers, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
-    }
-    for (const v of message.items) {
-      KIID.encode(v!, writer.uint32(18).fork()).join();
-    }
-    writer.uint32(26).fork();
-    for (const v of message.layers) {
-      writer.int32(v);
-    }
-    writer.join();
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): CheckPadstackPresenceOnLayers {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseCheckPadstackPresenceOnLayers();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.items.push(KIID.decode(reader, reader.uint32()));
-          continue;
-        }
-        case 3: {
-          if (tag === 24) {
-            message.layers.push(reader.int32() as any);
-
-            continue;
-          }
-
-          if (tag === 26) {
-            const end2 = reader.uint32() + reader.pos;
-            while (reader.pos < end2) {
-              message.layers.push(reader.int32() as any);
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): PadShapeAsPolygonResponse {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBasePadShapeAsPolygonResponse()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break
             }
 
-            continue;
+            message.pads.push(KIID.decode(reader, reader.uint32()))
+            continue
           }
+          case 2: {
+            if (tag !== 18) {
+              break
+            }
 
-          break;
+            message.polygons.push(
+              PolygonWithHoles.decode(reader, reader.uint32()),
+            )
+            continue
+          }
         }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      return message
+    },
+
+    fromJSON(object: any): PadShapeAsPolygonResponse {
+      return {
+        pads: globalThis.Array.isArray(object?.pads)
+          ? object.pads.map((e: any) => KIID.fromJSON(e))
+          : [],
+        polygons: globalThis.Array.isArray(object?.polygons)
+          ? object.polygons.map((e: any) => PolygonWithHoles.fromJSON(e))
+          : [],
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+    },
 
-  fromJSON(object: any): CheckPadstackPresenceOnLayers {
-    return {
-      board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined,
-      items: globalThis.Array.isArray(object?.items) ? object.items.map((e: any) => KIID.fromJSON(e)) : [],
-      layers: globalThis.Array.isArray(object?.layers) ? object.layers.map((e: any) => boardLayerFromJSON(e)) : [],
-    };
-  },
+    toJSON(message: PadShapeAsPolygonResponse): unknown {
+      const obj: any = {}
+      if (message.pads?.length) {
+        obj.pads = message.pads.map((e) => KIID.toJSON(e))
+      }
+      if (message.polygons?.length) {
+        obj.polygons = message.polygons.map((e) => PolygonWithHoles.toJSON(e))
+      }
+      return obj
+    },
 
-  toJSON(message: CheckPadstackPresenceOnLayers): unknown {
-    const obj: any = {};
-    if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
-    }
-    if (message.items?.length) {
-      obj.items = message.items.map((e) => KIID.toJSON(e));
-    }
-    if (message.layers?.length) {
-      obj.layers = message.layers.map((e) => boardLayerToJSON(e));
-    }
-    return obj;
-  },
+    create(
+      base?: DeepPartial<PadShapeAsPolygonResponse>,
+    ): PadShapeAsPolygonResponse {
+      return PadShapeAsPolygonResponse.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<PadShapeAsPolygonResponse>,
+    ): PadShapeAsPolygonResponse {
+      const message = createBasePadShapeAsPolygonResponse()
+      message.pads = object.pads?.map((e) => KIID.fromPartial(e)) || []
+      message.polygons =
+        object.polygons?.map((e) => PolygonWithHoles.fromPartial(e)) || []
+      return message
+    },
+  }
 
-  create(base?: DeepPartial<CheckPadstackPresenceOnLayers>): CheckPadstackPresenceOnLayers {
-    return CheckPadstackPresenceOnLayers.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<CheckPadstackPresenceOnLayers>): CheckPadstackPresenceOnLayers {
-    const message = createBaseCheckPadstackPresenceOnLayers();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    message.items = object.items?.map((e) => KIID.fromPartial(e)) || [];
-    message.layers = object.layers?.map((e) => e) || [];
-    return message;
-  },
-};
+function createBaseCheckPadstackPresenceOnLayers(): CheckPadstackPresenceOnLayers {
+  return { board: undefined, items: [], layers: [] }
+}
+
+export const CheckPadstackPresenceOnLayers: MessageFns<CheckPadstackPresenceOnLayers> =
+  {
+    encode(
+      message: CheckPadstackPresenceOnLayers,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.board !== undefined) {
+        DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
+      }
+      for (const v of message.items) {
+        KIID.encode(v!, writer.uint32(18).fork()).join()
+      }
+      writer.uint32(26).fork()
+      for (const v of message.layers) {
+        writer.int32(v)
+      }
+      writer.join()
+      return writer
+    },
+
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): CheckPadstackPresenceOnLayers {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseCheckPadstackPresenceOnLayers()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break
+            }
+
+            message.board = DocumentSpecifier.decode(reader, reader.uint32())
+            continue
+          }
+          case 2: {
+            if (tag !== 18) {
+              break
+            }
+
+            message.items.push(KIID.decode(reader, reader.uint32()))
+            continue
+          }
+          case 3: {
+            if (tag === 24) {
+              message.layers.push(reader.int32() as any)
+
+              continue
+            }
+
+            if (tag === 26) {
+              const end2 = reader.uint32() + reader.pos
+              while (reader.pos < end2) {
+                message.layers.push(reader.int32() as any)
+              }
+
+              continue
+            }
+
+            break
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
+      }
+      return message
+    },
+
+    fromJSON(object: any): CheckPadstackPresenceOnLayers {
+      return {
+        board: isSet(object.board)
+          ? DocumentSpecifier.fromJSON(object.board)
+          : undefined,
+        items: globalThis.Array.isArray(object?.items)
+          ? object.items.map((e: any) => KIID.fromJSON(e))
+          : [],
+        layers: globalThis.Array.isArray(object?.layers)
+          ? object.layers.map((e: any) => boardLayerFromJSON(e))
+          : [],
+      }
+    },
+
+    toJSON(message: CheckPadstackPresenceOnLayers): unknown {
+      const obj: any = {}
+      if (message.board !== undefined) {
+        obj.board = DocumentSpecifier.toJSON(message.board)
+      }
+      if (message.items?.length) {
+        obj.items = message.items.map((e) => KIID.toJSON(e))
+      }
+      if (message.layers?.length) {
+        obj.layers = message.layers.map((e) => boardLayerToJSON(e))
+      }
+      return obj
+    },
+
+    create(
+      base?: DeepPartial<CheckPadstackPresenceOnLayers>,
+    ): CheckPadstackPresenceOnLayers {
+      return CheckPadstackPresenceOnLayers.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<CheckPadstackPresenceOnLayers>,
+    ): CheckPadstackPresenceOnLayers {
+      const message = createBaseCheckPadstackPresenceOnLayers()
+      message.board =
+        object.board !== undefined && object.board !== null
+          ? DocumentSpecifier.fromPartial(object.board)
+          : undefined
+      message.items = object.items?.map((e) => KIID.fromPartial(e)) || []
+      message.layers = object.layers?.map((e) => e) || []
+      return message
+    },
+  }
 
 function createBasePadstackPresenceEntry(): PadstackPresenceEntry {
-  return { item: undefined, layer: 0, presence: 0 };
+  return { item: undefined, layer: 0, presence: 0 }
 }
 
 export const PadstackPresenceEntry: MessageFns<PadstackPresenceEntry> = {
-  encode(message: PadstackPresenceEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: PadstackPresenceEntry,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.item !== undefined) {
-      KIID.encode(message.item, writer.uint32(10).fork()).join();
+      KIID.encode(message.item, writer.uint32(10).fork()).join()
     }
     if (message.layer !== 0) {
-      writer.uint32(16).int32(message.layer);
+      writer.uint32(16).int32(message.layer)
     }
     if (message.presence !== 0) {
-      writer.uint32(24).int32(message.presence);
+      writer.uint32(24).int32(message.presence)
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): PadstackPresenceEntry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBasePadstackPresenceEntry();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): PadstackPresenceEntry {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBasePadstackPresenceEntry()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.item = KIID.decode(reader, reader.uint32());
-          continue;
+          message.item = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
         case 3: {
           if (tag !== 24) {
-            break;
+            break
           }
 
-          message.presence = reader.int32() as any;
-          continue;
+          message.presence = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): PadstackPresenceEntry {
     return {
       item: isSet(object.item) ? KIID.fromJSON(object.item) : undefined,
       layer: isSet(object.layer) ? boardLayerFromJSON(object.layer) : 0,
-      presence: isSet(object.presence) ? padstackPresenceFromJSON(object.presence) : 0,
-    };
+      presence: isSet(object.presence)
+        ? padstackPresenceFromJSON(object.presence)
+        : 0,
+    }
   },
 
   toJSON(message: PadstackPresenceEntry): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.item !== undefined) {
-      obj.item = KIID.toJSON(message.item);
+      obj.item = KIID.toJSON(message.item)
     }
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
     if (message.presence !== 0) {
-      obj.presence = padstackPresenceToJSON(message.presence);
+      obj.presence = padstackPresenceToJSON(message.presence)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<PadstackPresenceEntry>): PadstackPresenceEntry {
-    return PadstackPresenceEntry.fromPartial(base ?? {});
+    return PadstackPresenceEntry.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<PadstackPresenceEntry>): PadstackPresenceEntry {
-    const message = createBasePadstackPresenceEntry();
-    message.item = (object.item !== undefined && object.item !== null) ? KIID.fromPartial(object.item) : undefined;
-    message.layer = object.layer ?? 0;
-    message.presence = object.presence ?? 0;
-    return message;
+  fromPartial(
+    object: DeepPartial<PadstackPresenceEntry>,
+  ): PadstackPresenceEntry {
+    const message = createBasePadstackPresenceEntry()
+    message.item =
+      object.item !== undefined && object.item !== null
+        ? KIID.fromPartial(object.item)
+        : undefined
+    message.layer = object.layer ?? 0
+    message.presence = object.presence ?? 0
+    return message
   },
-};
+}
 
 function createBasePadstackPresenceResponse(): PadstackPresenceResponse {
-  return { entries: [] };
+  return { entries: [] }
 }
 
 export const PadstackPresenceResponse: MessageFns<PadstackPresenceResponse> = {
-  encode(message: PadstackPresenceResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: PadstackPresenceResponse,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     for (const v of message.entries) {
-      PadstackPresenceEntry.encode(v!, writer.uint32(10).fork()).join();
+      PadstackPresenceEntry.encode(v!, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): PadstackPresenceResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBasePadstackPresenceResponse();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): PadstackPresenceResponse {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBasePadstackPresenceResponse()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.entries.push(PadstackPresenceEntry.decode(reader, reader.uint32()));
-          continue;
+          message.entries.push(
+            PadstackPresenceEntry.decode(reader, reader.uint32()),
+          )
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): PadstackPresenceResponse {
@@ -2442,959 +2734,1120 @@ export const PadstackPresenceResponse: MessageFns<PadstackPresenceResponse> = {
       entries: globalThis.Array.isArray(object?.entries)
         ? object.entries.map((e: any) => PadstackPresenceEntry.fromJSON(e))
         : [],
-    };
+    }
   },
 
   toJSON(message: PadstackPresenceResponse): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.entries?.length) {
-      obj.entries = message.entries.map((e) => PadstackPresenceEntry.toJSON(e));
+      obj.entries = message.entries.map((e) => PadstackPresenceEntry.toJSON(e))
     }
-    return obj;
+    return obj
   },
 
-  create(base?: DeepPartial<PadstackPresenceResponse>): PadstackPresenceResponse {
-    return PadstackPresenceResponse.fromPartial(base ?? {});
+  create(
+    base?: DeepPartial<PadstackPresenceResponse>,
+  ): PadstackPresenceResponse {
+    return PadstackPresenceResponse.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<PadstackPresenceResponse>): PadstackPresenceResponse {
-    const message = createBasePadstackPresenceResponse();
-    message.entries = object.entries?.map((e) => PadstackPresenceEntry.fromPartial(e)) || [];
-    return message;
+  fromPartial(
+    object: DeepPartial<PadstackPresenceResponse>,
+  ): PadstackPresenceResponse {
+    const message = createBasePadstackPresenceResponse()
+    message.entries =
+      object.entries?.map((e) => PadstackPresenceEntry.fromPartial(e)) || []
+    return message
   },
-};
+}
 
 function createBaseInjectDrcError(): InjectDrcError {
-  return { board: undefined, severity: 0, message: "", position: undefined, items: [] };
+  return {
+    board: undefined,
+    severity: 0,
+    message: "",
+    position: undefined,
+    items: [],
+  }
 }
 
 export const InjectDrcError: MessageFns<InjectDrcError> = {
-  encode(message: InjectDrcError, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: InjectDrcError,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
     if (message.severity !== 0) {
-      writer.uint32(16).int32(message.severity);
+      writer.uint32(16).int32(message.severity)
     }
     if (message.message !== "") {
-      writer.uint32(26).string(message.message);
+      writer.uint32(26).string(message.message)
     }
     if (message.position !== undefined) {
-      Vector2.encode(message.position, writer.uint32(34).fork()).join();
+      Vector2.encode(message.position, writer.uint32(34).fork()).join()
     }
     for (const v of message.items) {
-      KIID.encode(v!, writer.uint32(42).fork()).join();
+      KIID.encode(v!, writer.uint32(42).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): InjectDrcError {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseInjectDrcError();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseInjectDrcError()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.severity = reader.int32() as any;
-          continue;
+          message.severity = reader.int32() as any
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.message = reader.string();
-          continue;
+          message.message = reader.string()
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.position = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.position = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 5: {
           if (tag !== 42) {
-            break;
+            break
           }
 
-          message.items.push(KIID.decode(reader, reader.uint32()));
-          continue;
+          message.items.push(KIID.decode(reader, reader.uint32()))
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): InjectDrcError {
     return {
-      board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined,
-      severity: isSet(object.severity) ? drcSeverityFromJSON(object.severity) : 0,
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
+      severity: isSet(object.severity)
+        ? drcSeverityFromJSON(object.severity)
+        : 0,
       message: isSet(object.message) ? globalThis.String(object.message) : "",
-      position: isSet(object.position) ? Vector2.fromJSON(object.position) : undefined,
-      items: globalThis.Array.isArray(object?.items) ? object.items.map((e: any) => KIID.fromJSON(e)) : [],
-    };
+      position: isSet(object.position)
+        ? Vector2.fromJSON(object.position)
+        : undefined,
+      items: globalThis.Array.isArray(object?.items)
+        ? object.items.map((e: any) => KIID.fromJSON(e))
+        : [],
+    }
   },
 
   toJSON(message: InjectDrcError): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
     if (message.severity !== 0) {
-      obj.severity = drcSeverityToJSON(message.severity);
+      obj.severity = drcSeverityToJSON(message.severity)
     }
     if (message.message !== "") {
-      obj.message = message.message;
+      obj.message = message.message
     }
     if (message.position !== undefined) {
-      obj.position = Vector2.toJSON(message.position);
+      obj.position = Vector2.toJSON(message.position)
     }
     if (message.items?.length) {
-      obj.items = message.items.map((e) => KIID.toJSON(e));
+      obj.items = message.items.map((e) => KIID.toJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<InjectDrcError>): InjectDrcError {
-    return InjectDrcError.fromPartial(base ?? {});
+    return InjectDrcError.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<InjectDrcError>): InjectDrcError {
-    const message = createBaseInjectDrcError();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    message.severity = object.severity ?? 0;
-    message.message = object.message ?? "";
-    message.position = (object.position !== undefined && object.position !== null)
-      ? Vector2.fromPartial(object.position)
-      : undefined;
-    message.items = object.items?.map((e) => KIID.fromPartial(e)) || [];
-    return message;
+    const message = createBaseInjectDrcError()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    message.severity = object.severity ?? 0
+    message.message = object.message ?? ""
+    message.position =
+      object.position !== undefined && object.position !== null
+        ? Vector2.fromPartial(object.position)
+        : undefined
+    message.items = object.items?.map((e) => KIID.fromPartial(e)) || []
+    return message
   },
-};
+}
 
 function createBaseInjectDrcErrorResponse(): InjectDrcErrorResponse {
-  return { marker: undefined };
+  return { marker: undefined }
 }
 
 export const InjectDrcErrorResponse: MessageFns<InjectDrcErrorResponse> = {
-  encode(message: InjectDrcErrorResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: InjectDrcErrorResponse,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.marker !== undefined) {
-      KIID.encode(message.marker, writer.uint32(10).fork()).join();
+      KIID.encode(message.marker, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): InjectDrcErrorResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseInjectDrcErrorResponse();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): InjectDrcErrorResponse {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseInjectDrcErrorResponse()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.marker = KIID.decode(reader, reader.uint32());
-          continue;
+          message.marker = KIID.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): InjectDrcErrorResponse {
-    return { marker: isSet(object.marker) ? KIID.fromJSON(object.marker) : undefined };
+    return {
+      marker: isSet(object.marker) ? KIID.fromJSON(object.marker) : undefined,
+    }
   },
 
   toJSON(message: InjectDrcErrorResponse): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.marker !== undefined) {
-      obj.marker = KIID.toJSON(message.marker);
+      obj.marker = KIID.toJSON(message.marker)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<InjectDrcErrorResponse>): InjectDrcErrorResponse {
-    return InjectDrcErrorResponse.fromPartial(base ?? {});
+    return InjectDrcErrorResponse.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<InjectDrcErrorResponse>): InjectDrcErrorResponse {
-    const message = createBaseInjectDrcErrorResponse();
-    message.marker = (object.marker !== undefined && object.marker !== null)
-      ? KIID.fromPartial(object.marker)
-      : undefined;
-    return message;
+  fromPartial(
+    object: DeepPartial<InjectDrcErrorResponse>,
+  ): InjectDrcErrorResponse {
+    const message = createBaseInjectDrcErrorResponse()
+    message.marker =
+      object.marker !== undefined && object.marker !== null
+        ? KIID.fromPartial(object.marker)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseGetVisibleLayers(): GetVisibleLayers {
-  return { board: undefined };
+  return { board: undefined }
 }
 
 export const GetVisibleLayers: MessageFns<GetVisibleLayers> = {
-  encode(message: GetVisibleLayers, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GetVisibleLayers,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): GetVisibleLayers {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGetVisibleLayers();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGetVisibleLayers()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GetVisibleLayers {
-    return { board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined };
+    return {
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
+    }
   },
 
   toJSON(message: GetVisibleLayers): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GetVisibleLayers>): GetVisibleLayers {
-    return GetVisibleLayers.fromPartial(base ?? {});
+    return GetVisibleLayers.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GetVisibleLayers>): GetVisibleLayers {
-    const message = createBaseGetVisibleLayers();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    return message;
+    const message = createBaseGetVisibleLayers()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseBoardLayerResponse(): BoardLayerResponse {
-  return { layer: 0 };
+  return { layer: 0 }
 }
 
 export const BoardLayerResponse: MessageFns<BoardLayerResponse> = {
-  encode(message: BoardLayerResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: BoardLayerResponse,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.layer !== 0) {
-      writer.uint32(8).int32(message.layer);
+      writer.uint32(8).int32(message.layer)
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): BoardLayerResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseBoardLayerResponse();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): BoardLayerResponse {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseBoardLayerResponse()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): BoardLayerResponse {
-    return { layer: isSet(object.layer) ? boardLayerFromJSON(object.layer) : 0 };
+    return { layer: isSet(object.layer) ? boardLayerFromJSON(object.layer) : 0 }
   },
 
   toJSON(message: BoardLayerResponse): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<BoardLayerResponse>): BoardLayerResponse {
-    return BoardLayerResponse.fromPartial(base ?? {});
+    return BoardLayerResponse.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<BoardLayerResponse>): BoardLayerResponse {
-    const message = createBaseBoardLayerResponse();
-    message.layer = object.layer ?? 0;
-    return message;
+    const message = createBaseBoardLayerResponse()
+    message.layer = object.layer ?? 0
+    return message
   },
-};
+}
 
 function createBaseBoardLayers(): BoardLayers {
-  return { layers: [] };
+  return { layers: [] }
 }
 
 export const BoardLayers: MessageFns<BoardLayers> = {
-  encode(message: BoardLayers, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    writer.uint32(10).fork();
+  encode(
+    message: BoardLayers,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
+    writer.uint32(10).fork()
     for (const v of message.layers) {
-      writer.int32(v);
+      writer.int32(v)
     }
-    writer.join();
-    return writer;
+    writer.join()
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): BoardLayers {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseBoardLayers();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseBoardLayers()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag === 8) {
-            message.layers.push(reader.int32() as any);
+            message.layers.push(reader.int32() as any)
 
-            continue;
+            continue
           }
 
           if (tag === 10) {
-            const end2 = reader.uint32() + reader.pos;
+            const end2 = reader.uint32() + reader.pos
             while (reader.pos < end2) {
-              message.layers.push(reader.int32() as any);
+              message.layers.push(reader.int32() as any)
             }
 
-            continue;
+            continue
           }
 
-          break;
+          break
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): BoardLayers {
     return {
-      layers: globalThis.Array.isArray(object?.layers) ? object.layers.map((e: any) => boardLayerFromJSON(e)) : [],
-    };
+      layers: globalThis.Array.isArray(object?.layers)
+        ? object.layers.map((e: any) => boardLayerFromJSON(e))
+        : [],
+    }
   },
 
   toJSON(message: BoardLayers): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.layers?.length) {
-      obj.layers = message.layers.map((e) => boardLayerToJSON(e));
+      obj.layers = message.layers.map((e) => boardLayerToJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<BoardLayers>): BoardLayers {
-    return BoardLayers.fromPartial(base ?? {});
+    return BoardLayers.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<BoardLayers>): BoardLayers {
-    const message = createBaseBoardLayers();
-    message.layers = object.layers?.map((e) => e) || [];
-    return message;
+    const message = createBaseBoardLayers()
+    message.layers = object.layers?.map((e) => e) || []
+    return message
   },
-};
+}
 
 function createBaseSetVisibleLayers(): SetVisibleLayers {
-  return { board: undefined, layers: [] };
+  return { board: undefined, layers: [] }
 }
 
 export const SetVisibleLayers: MessageFns<SetVisibleLayers> = {
-  encode(message: SetVisibleLayers, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: SetVisibleLayers,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
-    writer.uint32(18).fork();
+    writer.uint32(18).fork()
     for (const v of message.layers) {
-      writer.int32(v);
+      writer.int32(v)
     }
-    writer.join();
-    return writer;
+    writer.join()
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): SetVisibleLayers {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseSetVisibleLayers();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseSetVisibleLayers()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag === 16) {
-            message.layers.push(reader.int32() as any);
+            message.layers.push(reader.int32() as any)
 
-            continue;
+            continue
           }
 
           if (tag === 18) {
-            const end2 = reader.uint32() + reader.pos;
+            const end2 = reader.uint32() + reader.pos
             while (reader.pos < end2) {
-              message.layers.push(reader.int32() as any);
+              message.layers.push(reader.int32() as any)
             }
 
-            continue;
+            continue
           }
 
-          break;
+          break
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): SetVisibleLayers {
     return {
-      board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined,
-      layers: globalThis.Array.isArray(object?.layers) ? object.layers.map((e: any) => boardLayerFromJSON(e)) : [],
-    };
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
+      layers: globalThis.Array.isArray(object?.layers)
+        ? object.layers.map((e: any) => boardLayerFromJSON(e))
+        : [],
+    }
   },
 
   toJSON(message: SetVisibleLayers): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
     if (message.layers?.length) {
-      obj.layers = message.layers.map((e) => boardLayerToJSON(e));
+      obj.layers = message.layers.map((e) => boardLayerToJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<SetVisibleLayers>): SetVisibleLayers {
-    return SetVisibleLayers.fromPartial(base ?? {});
+    return SetVisibleLayers.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<SetVisibleLayers>): SetVisibleLayers {
-    const message = createBaseSetVisibleLayers();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    message.layers = object.layers?.map((e) => e) || [];
-    return message;
+    const message = createBaseSetVisibleLayers()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    message.layers = object.layers?.map((e) => e) || []
+    return message
   },
-};
+}
 
 function createBaseGetActiveLayer(): GetActiveLayer {
-  return { board: undefined };
+  return { board: undefined }
 }
 
 export const GetActiveLayer: MessageFns<GetActiveLayer> = {
-  encode(message: GetActiveLayer, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GetActiveLayer,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): GetActiveLayer {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGetActiveLayer();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGetActiveLayer()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GetActiveLayer {
-    return { board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined };
+    return {
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
+    }
   },
 
   toJSON(message: GetActiveLayer): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GetActiveLayer>): GetActiveLayer {
-    return GetActiveLayer.fromPartial(base ?? {});
+    return GetActiveLayer.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GetActiveLayer>): GetActiveLayer {
-    const message = createBaseGetActiveLayer();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    return message;
+    const message = createBaseGetActiveLayer()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseSetActiveLayer(): SetActiveLayer {
-  return { board: undefined, layer: 0 };
+  return { board: undefined, layer: 0 }
 }
 
 export const SetActiveLayer: MessageFns<SetActiveLayer> = {
-  encode(message: SetActiveLayer, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: SetActiveLayer,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
     if (message.layer !== 0) {
-      writer.uint32(16).int32(message.layer);
+      writer.uint32(16).int32(message.layer)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): SetActiveLayer {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseSetActiveLayer();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseSetActiveLayer()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): SetActiveLayer {
     return {
-      board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined,
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
       layer: isSet(object.layer) ? boardLayerFromJSON(object.layer) : 0,
-    };
+    }
   },
 
   toJSON(message: SetActiveLayer): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<SetActiveLayer>): SetActiveLayer {
-    return SetActiveLayer.fromPartial(base ?? {});
+    return SetActiveLayer.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<SetActiveLayer>): SetActiveLayer {
-    const message = createBaseSetActiveLayer();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    message.layer = object.layer ?? 0;
-    return message;
+    const message = createBaseSetActiveLayer()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    message.layer = object.layer ?? 0
+    return message
   },
-};
+}
 
 function createBaseBoardEditorAppearanceSettings(): BoardEditorAppearanceSettings {
-  return { inactiveLayerDisplay: 0, netColorDisplay: 0, boardFlip: 0, ratsnestDisplay: 0 };
+  return {
+    inactiveLayerDisplay: 0,
+    netColorDisplay: 0,
+    boardFlip: 0,
+    ratsnestDisplay: 0,
+  }
 }
 
-export const BoardEditorAppearanceSettings: MessageFns<BoardEditorAppearanceSettings> = {
-  encode(message: BoardEditorAppearanceSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.inactiveLayerDisplay !== 0) {
-      writer.uint32(8).int32(message.inactiveLayerDisplay);
-    }
-    if (message.netColorDisplay !== 0) {
-      writer.uint32(16).int32(message.netColorDisplay);
-    }
-    if (message.boardFlip !== 0) {
-      writer.uint32(24).int32(message.boardFlip);
-    }
-    if (message.ratsnestDisplay !== 0) {
-      writer.uint32(32).int32(message.ratsnestDisplay);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): BoardEditorAppearanceSettings {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseBoardEditorAppearanceSettings();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 8) {
-            break;
-          }
-
-          message.inactiveLayerDisplay = reader.int32() as any;
-          continue;
-        }
-        case 2: {
-          if (tag !== 16) {
-            break;
-          }
-
-          message.netColorDisplay = reader.int32() as any;
-          continue;
-        }
-        case 3: {
-          if (tag !== 24) {
-            break;
-          }
-
-          message.boardFlip = reader.int32() as any;
-          continue;
-        }
-        case 4: {
-          if (tag !== 32) {
-            break;
-          }
-
-          message.ratsnestDisplay = reader.int32() as any;
-          continue;
-        }
+export const BoardEditorAppearanceSettings: MessageFns<BoardEditorAppearanceSettings> =
+  {
+    encode(
+      message: BoardEditorAppearanceSettings,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.inactiveLayerDisplay !== 0) {
+        writer.uint32(8).int32(message.inactiveLayerDisplay)
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      if (message.netColorDisplay !== 0) {
+        writer.uint32(16).int32(message.netColorDisplay)
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+      if (message.boardFlip !== 0) {
+        writer.uint32(24).int32(message.boardFlip)
+      }
+      if (message.ratsnestDisplay !== 0) {
+        writer.uint32(32).int32(message.ratsnestDisplay)
+      }
+      return writer
+    },
 
-  fromJSON(object: any): BoardEditorAppearanceSettings {
-    return {
-      inactiveLayerDisplay: isSet(object.inactiveLayerDisplay)
-        ? inactiveLayerDisplayModeFromJSON(object.inactiveLayerDisplay)
-        : isSet(object.inactive_layer_display)
-        ? inactiveLayerDisplayModeFromJSON(object.inactive_layer_display)
-        : 0,
-      netColorDisplay: isSet(object.netColorDisplay)
-        ? netColorDisplayModeFromJSON(object.netColorDisplay)
-        : isSet(object.net_color_display)
-        ? netColorDisplayModeFromJSON(object.net_color_display)
-        : 0,
-      boardFlip: isSet(object.boardFlip)
-        ? boardFlipModeFromJSON(object.boardFlip)
-        : isSet(object.board_flip)
-        ? boardFlipModeFromJSON(object.board_flip)
-        : 0,
-      ratsnestDisplay: isSet(object.ratsnestDisplay)
-        ? ratsnestDisplayModeFromJSON(object.ratsnestDisplay)
-        : isSet(object.ratsnest_display)
-        ? ratsnestDisplayModeFromJSON(object.ratsnest_display)
-        : 0,
-    };
-  },
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): BoardEditorAppearanceSettings {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseBoardEditorAppearanceSettings()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break
+            }
 
-  toJSON(message: BoardEditorAppearanceSettings): unknown {
-    const obj: any = {};
-    if (message.inactiveLayerDisplay !== 0) {
-      obj.inactiveLayerDisplay = inactiveLayerDisplayModeToJSON(message.inactiveLayerDisplay);
-    }
-    if (message.netColorDisplay !== 0) {
-      obj.netColorDisplay = netColorDisplayModeToJSON(message.netColorDisplay);
-    }
-    if (message.boardFlip !== 0) {
-      obj.boardFlip = boardFlipModeToJSON(message.boardFlip);
-    }
-    if (message.ratsnestDisplay !== 0) {
-      obj.ratsnestDisplay = ratsnestDisplayModeToJSON(message.ratsnestDisplay);
-    }
-    return obj;
-  },
+            message.inactiveLayerDisplay = reader.int32() as any
+            continue
+          }
+          case 2: {
+            if (tag !== 16) {
+              break
+            }
 
-  create(base?: DeepPartial<BoardEditorAppearanceSettings>): BoardEditorAppearanceSettings {
-    return BoardEditorAppearanceSettings.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<BoardEditorAppearanceSettings>): BoardEditorAppearanceSettings {
-    const message = createBaseBoardEditorAppearanceSettings();
-    message.inactiveLayerDisplay = object.inactiveLayerDisplay ?? 0;
-    message.netColorDisplay = object.netColorDisplay ?? 0;
-    message.boardFlip = object.boardFlip ?? 0;
-    message.ratsnestDisplay = object.ratsnestDisplay ?? 0;
-    return message;
-  },
-};
+            message.netColorDisplay = reader.int32() as any
+            continue
+          }
+          case 3: {
+            if (tag !== 24) {
+              break
+            }
+
+            message.boardFlip = reader.int32() as any
+            continue
+          }
+          case 4: {
+            if (tag !== 32) {
+              break
+            }
+
+            message.ratsnestDisplay = reader.int32() as any
+            continue
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
+      }
+      return message
+    },
+
+    fromJSON(object: any): BoardEditorAppearanceSettings {
+      return {
+        inactiveLayerDisplay: isSet(object.inactiveLayerDisplay)
+          ? inactiveLayerDisplayModeFromJSON(object.inactiveLayerDisplay)
+          : isSet(object.inactive_layer_display)
+            ? inactiveLayerDisplayModeFromJSON(object.inactive_layer_display)
+            : 0,
+        netColorDisplay: isSet(object.netColorDisplay)
+          ? netColorDisplayModeFromJSON(object.netColorDisplay)
+          : isSet(object.net_color_display)
+            ? netColorDisplayModeFromJSON(object.net_color_display)
+            : 0,
+        boardFlip: isSet(object.boardFlip)
+          ? boardFlipModeFromJSON(object.boardFlip)
+          : isSet(object.board_flip)
+            ? boardFlipModeFromJSON(object.board_flip)
+            : 0,
+        ratsnestDisplay: isSet(object.ratsnestDisplay)
+          ? ratsnestDisplayModeFromJSON(object.ratsnestDisplay)
+          : isSet(object.ratsnest_display)
+            ? ratsnestDisplayModeFromJSON(object.ratsnest_display)
+            : 0,
+      }
+    },
+
+    toJSON(message: BoardEditorAppearanceSettings): unknown {
+      const obj: any = {}
+      if (message.inactiveLayerDisplay !== 0) {
+        obj.inactiveLayerDisplay = inactiveLayerDisplayModeToJSON(
+          message.inactiveLayerDisplay,
+        )
+      }
+      if (message.netColorDisplay !== 0) {
+        obj.netColorDisplay = netColorDisplayModeToJSON(message.netColorDisplay)
+      }
+      if (message.boardFlip !== 0) {
+        obj.boardFlip = boardFlipModeToJSON(message.boardFlip)
+      }
+      if (message.ratsnestDisplay !== 0) {
+        obj.ratsnestDisplay = ratsnestDisplayModeToJSON(message.ratsnestDisplay)
+      }
+      return obj
+    },
+
+    create(
+      base?: DeepPartial<BoardEditorAppearanceSettings>,
+    ): BoardEditorAppearanceSettings {
+      return BoardEditorAppearanceSettings.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<BoardEditorAppearanceSettings>,
+    ): BoardEditorAppearanceSettings {
+      const message = createBaseBoardEditorAppearanceSettings()
+      message.inactiveLayerDisplay = object.inactiveLayerDisplay ?? 0
+      message.netColorDisplay = object.netColorDisplay ?? 0
+      message.boardFlip = object.boardFlip ?? 0
+      message.ratsnestDisplay = object.ratsnestDisplay ?? 0
+      return message
+    },
+  }
 
 function createBaseGetBoardEditorAppearanceSettings(): GetBoardEditorAppearanceSettings {
-  return {};
+  return {}
 }
 
-export const GetBoardEditorAppearanceSettings: MessageFns<GetBoardEditorAppearanceSettings> = {
-  encode(_: GetBoardEditorAppearanceSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    return writer;
-  },
+export const GetBoardEditorAppearanceSettings: MessageFns<GetBoardEditorAppearanceSettings> =
+  {
+    encode(
+      _: GetBoardEditorAppearanceSettings,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      return writer
+    },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): GetBoardEditorAppearanceSettings {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGetBoardEditorAppearanceSettings();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): GetBoardEditorAppearanceSettings {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseGetBoardEditorAppearanceSettings()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
-      }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+      return message
+    },
 
-  fromJSON(_: any): GetBoardEditorAppearanceSettings {
-    return {};
-  },
+    fromJSON(_: any): GetBoardEditorAppearanceSettings {
+      return {}
+    },
 
-  toJSON(_: GetBoardEditorAppearanceSettings): unknown {
-    const obj: any = {};
-    return obj;
-  },
+    toJSON(_: GetBoardEditorAppearanceSettings): unknown {
+      const obj: any = {}
+      return obj
+    },
 
-  create(base?: DeepPartial<GetBoardEditorAppearanceSettings>): GetBoardEditorAppearanceSettings {
-    return GetBoardEditorAppearanceSettings.fromPartial(base ?? {});
-  },
-  fromPartial(_: DeepPartial<GetBoardEditorAppearanceSettings>): GetBoardEditorAppearanceSettings {
-    const message = createBaseGetBoardEditorAppearanceSettings();
-    return message;
-  },
-};
+    create(
+      base?: DeepPartial<GetBoardEditorAppearanceSettings>,
+    ): GetBoardEditorAppearanceSettings {
+      return GetBoardEditorAppearanceSettings.fromPartial(base ?? {})
+    },
+    fromPartial(
+      _: DeepPartial<GetBoardEditorAppearanceSettings>,
+    ): GetBoardEditorAppearanceSettings {
+      const message = createBaseGetBoardEditorAppearanceSettings()
+      return message
+    },
+  }
 
 function createBaseSetBoardEditorAppearanceSettings(): SetBoardEditorAppearanceSettings {
-  return { settings: undefined };
+  return { settings: undefined }
 }
 
-export const SetBoardEditorAppearanceSettings: MessageFns<SetBoardEditorAppearanceSettings> = {
-  encode(message: SetBoardEditorAppearanceSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.settings !== undefined) {
-      BoardEditorAppearanceSettings.encode(message.settings, writer.uint32(10).fork()).join();
-    }
-    return writer;
-  },
+export const SetBoardEditorAppearanceSettings: MessageFns<SetBoardEditorAppearanceSettings> =
+  {
+    encode(
+      message: SetBoardEditorAppearanceSettings,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.settings !== undefined) {
+        BoardEditorAppearanceSettings.encode(
+          message.settings,
+          writer.uint32(10).fork(),
+        ).join()
+      }
+      return writer
+    },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): SetBoardEditorAppearanceSettings {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseSetBoardEditorAppearanceSettings();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): SetBoardEditorAppearanceSettings {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseSetBoardEditorAppearanceSettings()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break
+            }
+
+            message.settings = BoardEditorAppearanceSettings.decode(
+              reader,
+              reader.uint32(),
+            )
+            continue
           }
-
-          message.settings = BoardEditorAppearanceSettings.decode(reader, reader.uint32());
-          continue;
         }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      return message
+    },
+
+    fromJSON(object: any): SetBoardEditorAppearanceSettings {
+      return {
+        settings: isSet(object.settings)
+          ? BoardEditorAppearanceSettings.fromJSON(object.settings)
+          : undefined,
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+    },
 
-  fromJSON(object: any): SetBoardEditorAppearanceSettings {
-    return { settings: isSet(object.settings) ? BoardEditorAppearanceSettings.fromJSON(object.settings) : undefined };
-  },
+    toJSON(message: SetBoardEditorAppearanceSettings): unknown {
+      const obj: any = {}
+      if (message.settings !== undefined) {
+        obj.settings = BoardEditorAppearanceSettings.toJSON(message.settings)
+      }
+      return obj
+    },
 
-  toJSON(message: SetBoardEditorAppearanceSettings): unknown {
-    const obj: any = {};
-    if (message.settings !== undefined) {
-      obj.settings = BoardEditorAppearanceSettings.toJSON(message.settings);
-    }
-    return obj;
-  },
-
-  create(base?: DeepPartial<SetBoardEditorAppearanceSettings>): SetBoardEditorAppearanceSettings {
-    return SetBoardEditorAppearanceSettings.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<SetBoardEditorAppearanceSettings>): SetBoardEditorAppearanceSettings {
-    const message = createBaseSetBoardEditorAppearanceSettings();
-    message.settings = (object.settings !== undefined && object.settings !== null)
-      ? BoardEditorAppearanceSettings.fromPartial(object.settings)
-      : undefined;
-    return message;
-  },
-};
+    create(
+      base?: DeepPartial<SetBoardEditorAppearanceSettings>,
+    ): SetBoardEditorAppearanceSettings {
+      return SetBoardEditorAppearanceSettings.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<SetBoardEditorAppearanceSettings>,
+    ): SetBoardEditorAppearanceSettings {
+      const message = createBaseSetBoardEditorAppearanceSettings()
+      message.settings =
+        object.settings !== undefined && object.settings !== null
+          ? BoardEditorAppearanceSettings.fromPartial(object.settings)
+          : undefined
+      return message
+    },
+  }
 
 function createBaseInteractiveMoveItems(): InteractiveMoveItems {
-  return { board: undefined, items: [] };
+  return { board: undefined, items: [] }
 }
 
 export const InteractiveMoveItems: MessageFns<InteractiveMoveItems> = {
-  encode(message: InteractiveMoveItems, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: InteractiveMoveItems,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.board !== undefined) {
-      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(message.board, writer.uint32(10).fork()).join()
     }
     for (const v of message.items) {
-      KIID.encode(v!, writer.uint32(18).fork()).join();
+      KIID.encode(v!, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): InteractiveMoveItems {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseInteractiveMoveItems();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): InteractiveMoveItems {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseInteractiveMoveItems()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.board = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.board = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.items.push(KIID.decode(reader, reader.uint32()));
-          continue;
+          message.items.push(KIID.decode(reader, reader.uint32()))
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): InteractiveMoveItems {
     return {
-      board: isSet(object.board) ? DocumentSpecifier.fromJSON(object.board) : undefined,
-      items: globalThis.Array.isArray(object?.items) ? object.items.map((e: any) => KIID.fromJSON(e)) : [],
-    };
+      board: isSet(object.board)
+        ? DocumentSpecifier.fromJSON(object.board)
+        : undefined,
+      items: globalThis.Array.isArray(object?.items)
+        ? object.items.map((e: any) => KIID.fromJSON(e))
+        : [],
+    }
   },
 
   toJSON(message: InteractiveMoveItems): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.board !== undefined) {
-      obj.board = DocumentSpecifier.toJSON(message.board);
+      obj.board = DocumentSpecifier.toJSON(message.board)
     }
     if (message.items?.length) {
-      obj.items = message.items.map((e) => KIID.toJSON(e));
+      obj.items = message.items.map((e) => KIID.toJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<InteractiveMoveItems>): InteractiveMoveItems {
-    return InteractiveMoveItems.fromPartial(base ?? {});
+    return InteractiveMoveItems.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<InteractiveMoveItems>): InteractiveMoveItems {
-    const message = createBaseInteractiveMoveItems();
-    message.board = (object.board !== undefined && object.board !== null)
-      ? DocumentSpecifier.fromPartial(object.board)
-      : undefined;
-    message.items = object.items?.map((e) => KIID.fromPartial(e)) || [];
-    return message;
+    const message = createBaseInteractiveMoveItems()
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? DocumentSpecifier.fromPartial(object.board)
+        : undefined
+    message.items = object.items?.map((e) => KIID.fromPartial(e)) || []
+    return message
   },
-};
+}
 
-type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
+type Builtin =
+  | Date
+  | Function
+  | Uint8Array
+  | string
+  | number
+  | boolean
+  | undefined
 
-export type DeepPartial<T> = T extends Builtin ? T
-  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
-  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
-  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
-  : Partial<T>;
+export type DeepPartial<T> = T extends Builtin
+  ? T
+  : T extends globalThis.Array<infer U>
+    ? globalThis.Array<DeepPartial<U>>
+    : T extends ReadonlyArray<infer U>
+      ? ReadonlyArray<DeepPartial<U>>
+      : T extends {}
+        ? { [K in keyof T]?: DeepPartial<T[K]> }
+        : Partial<T>
 
 function isObject(value: any): boolean {
-  return typeof value === "object" && value !== null;
+  return typeof value === "object" && value !== null
 }
 
 function isSet(value: any): boolean {
-  return value !== null && value !== undefined;
+  return value !== null && value !== undefined
 }
 
 export interface MessageFns<T> {
-  encode(message: T, writer?: BinaryWriter): BinaryWriter;
-  decode(input: BinaryReader | Uint8Array, length?: number): T;
-  fromJSON(object: any): T;
-  toJSON(message: T): unknown;
-  create(base?: DeepPartial<T>): T;
-  fromPartial(object: DeepPartial<T>): T;
+  encode(message: T, writer?: BinaryWriter): BinaryWriter
+  decode(input: BinaryReader | Uint8Array, length?: number): T
+  fromJSON(object: any): T
+  toJSON(message: T): unknown
+  create(base?: DeepPartial<T>): T
+  fromPartial(object: DeepPartial<T>): T
 }

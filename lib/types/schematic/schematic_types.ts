@@ -5,10 +5,10 @@
 // source: schematic/schematic_types.proto
 
 /* eslint-disable */
-import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
-import { KIID, Text as Text1, Vector2 } from "../common/types/base_types";
+import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire"
+import { KIID, Text as Text1, Vector2 } from "../common/types/base_types"
 
-export const protobufPackage = "kiapi.schematic.types";
+export const protobufPackage = "kiapi.schematic.types"
 
 export enum SchematicLayer {
   SL_UNKNOWN = 0,
@@ -19,130 +19,132 @@ export function schematicLayerFromJSON(object: any): SchematicLayer {
   switch (object) {
     case 0:
     case "SL_UNKNOWN":
-      return SchematicLayer.SL_UNKNOWN;
+      return SchematicLayer.SL_UNKNOWN
     case -1:
     case "UNRECOGNIZED":
     default:
-      return SchematicLayer.UNRECOGNIZED;
+      return SchematicLayer.UNRECOGNIZED
   }
 }
 
 export function schematicLayerToJSON(object: SchematicLayer): string {
   switch (object) {
     case SchematicLayer.SL_UNKNOWN:
-      return "SL_UNKNOWN";
+      return "SL_UNKNOWN"
     case SchematicLayer.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
 /** / Represents a schematic line segment, which may be a wire, bus, or graphical line */
 export interface Line {
-  id: KIID | undefined;
-  start: Vector2 | undefined;
-  end:
-    | Vector2
-    | undefined;
+  id: KIID | undefined
+  start: Vector2 | undefined
+  end: Vector2 | undefined
   /** One of: LAYER_BUS, LAYER_WIRE, LAYER_NOTES */
-  layer: SchematicLayer;
+  layer: SchematicLayer
 }
 
 export interface Text {
-  text: Text1 | undefined;
+  text: Text1 | undefined
 }
 
 export interface LocalLabel {
-  id: KIID | undefined;
-  position: Vector2 | undefined;
-  text: Text | undefined;
+  id: KIID | undefined
+  position: Vector2 | undefined
+  text: Text | undefined
 }
 
 export interface GlobalLabel {
-  id: KIID | undefined;
-  position: Vector2 | undefined;
-  text: Text | undefined;
+  id: KIID | undefined
+  position: Vector2 | undefined
+  text: Text | undefined
 }
 
 export interface HierarchicalLabel {
-  id: KIID | undefined;
-  position: Vector2 | undefined;
-  text: Text | undefined;
+  id: KIID | undefined
+  position: Vector2 | undefined
+  text: Text | undefined
 }
 
 export interface DirectiveLabel {
-  id: KIID | undefined;
-  position: Vector2 | undefined;
-  text: Text | undefined;
+  id: KIID | undefined
+  position: Vector2 | undefined
+  text: Text | undefined
 }
 
 function createBaseLine(): Line {
-  return { id: undefined, start: undefined, end: undefined, layer: 0 };
+  return { id: undefined, start: undefined, end: undefined, layer: 0 }
 }
 
 export const Line: MessageFns<Line> = {
-  encode(message: Line, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Line,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.start !== undefined) {
-      Vector2.encode(message.start, writer.uint32(18).fork()).join();
+      Vector2.encode(message.start, writer.uint32(18).fork()).join()
     }
     if (message.end !== undefined) {
-      Vector2.encode(message.end, writer.uint32(26).fork()).join();
+      Vector2.encode(message.end, writer.uint32(26).fork()).join()
     }
     if (message.layer !== 0) {
-      writer.uint32(32).int32(message.layer);
+      writer.uint32(32).int32(message.layer)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Line {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseLine();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseLine()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.start = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.start = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.end = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.end = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 32) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Line {
@@ -151,492 +153,571 @@ export const Line: MessageFns<Line> = {
       start: isSet(object.start) ? Vector2.fromJSON(object.start) : undefined,
       end: isSet(object.end) ? Vector2.fromJSON(object.end) : undefined,
       layer: isSet(object.layer) ? schematicLayerFromJSON(object.layer) : 0,
-    };
+    }
   },
 
   toJSON(message: Line): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.start !== undefined) {
-      obj.start = Vector2.toJSON(message.start);
+      obj.start = Vector2.toJSON(message.start)
     }
     if (message.end !== undefined) {
-      obj.end = Vector2.toJSON(message.end);
+      obj.end = Vector2.toJSON(message.end)
     }
     if (message.layer !== 0) {
-      obj.layer = schematicLayerToJSON(message.layer);
+      obj.layer = schematicLayerToJSON(message.layer)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Line>): Line {
-    return Line.fromPartial(base ?? {});
+    return Line.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Line>): Line {
-    const message = createBaseLine();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.start = (object.start !== undefined && object.start !== null)
-      ? Vector2.fromPartial(object.start)
-      : undefined;
-    message.end = (object.end !== undefined && object.end !== null) ? Vector2.fromPartial(object.end) : undefined;
-    message.layer = object.layer ?? 0;
-    return message;
+    const message = createBaseLine()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.start =
+      object.start !== undefined && object.start !== null
+        ? Vector2.fromPartial(object.start)
+        : undefined
+    message.end =
+      object.end !== undefined && object.end !== null
+        ? Vector2.fromPartial(object.end)
+        : undefined
+    message.layer = object.layer ?? 0
+    return message
   },
-};
+}
 
 function createBaseText(): Text {
-  return { text: undefined };
+  return { text: undefined }
 }
 
 export const Text: MessageFns<Text> = {
-  encode(message: Text, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Text,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.text !== undefined) {
-      Text1.encode(message.text, writer.uint32(10).fork()).join();
+      Text1.encode(message.text, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Text {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseText();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseText()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.text = Text1.decode(reader, reader.uint32());
-          continue;
+          message.text = Text1.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Text {
-    return { text: isSet(object.text) ? Text1.fromJSON(object.text) : undefined };
+    return {
+      text: isSet(object.text) ? Text1.fromJSON(object.text) : undefined,
+    }
   },
 
   toJSON(message: Text): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.text !== undefined) {
-      obj.text = Text1.toJSON(message.text);
+      obj.text = Text1.toJSON(message.text)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Text>): Text {
-    return Text.fromPartial(base ?? {});
+    return Text.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Text>): Text {
-    const message = createBaseText();
-    message.text = (object.text !== undefined && object.text !== null) ? Text1.fromPartial(object.text) : undefined;
-    return message;
+    const message = createBaseText()
+    message.text =
+      object.text !== undefined && object.text !== null
+        ? Text1.fromPartial(object.text)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseLocalLabel(): LocalLabel {
-  return { id: undefined, position: undefined, text: undefined };
+  return { id: undefined, position: undefined, text: undefined }
 }
 
 export const LocalLabel: MessageFns<LocalLabel> = {
-  encode(message: LocalLabel, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: LocalLabel,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.position !== undefined) {
-      Vector2.encode(message.position, writer.uint32(18).fork()).join();
+      Vector2.encode(message.position, writer.uint32(18).fork()).join()
     }
     if (message.text !== undefined) {
-      Text.encode(message.text, writer.uint32(26).fork()).join();
+      Text.encode(message.text, writer.uint32(26).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): LocalLabel {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseLocalLabel();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseLocalLabel()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.position = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.position = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.text = Text.decode(reader, reader.uint32());
-          continue;
+          message.text = Text.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): LocalLabel {
     return {
       id: isSet(object.id) ? KIID.fromJSON(object.id) : undefined,
-      position: isSet(object.position) ? Vector2.fromJSON(object.position) : undefined,
+      position: isSet(object.position)
+        ? Vector2.fromJSON(object.position)
+        : undefined,
       text: isSet(object.text) ? Text.fromJSON(object.text) : undefined,
-    };
+    }
   },
 
   toJSON(message: LocalLabel): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.position !== undefined) {
-      obj.position = Vector2.toJSON(message.position);
+      obj.position = Vector2.toJSON(message.position)
     }
     if (message.text !== undefined) {
-      obj.text = Text.toJSON(message.text);
+      obj.text = Text.toJSON(message.text)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<LocalLabel>): LocalLabel {
-    return LocalLabel.fromPartial(base ?? {});
+    return LocalLabel.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<LocalLabel>): LocalLabel {
-    const message = createBaseLocalLabel();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.position = (object.position !== undefined && object.position !== null)
-      ? Vector2.fromPartial(object.position)
-      : undefined;
-    message.text = (object.text !== undefined && object.text !== null) ? Text.fromPartial(object.text) : undefined;
-    return message;
+    const message = createBaseLocalLabel()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.position =
+      object.position !== undefined && object.position !== null
+        ? Vector2.fromPartial(object.position)
+        : undefined
+    message.text =
+      object.text !== undefined && object.text !== null
+        ? Text.fromPartial(object.text)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseGlobalLabel(): GlobalLabel {
-  return { id: undefined, position: undefined, text: undefined };
+  return { id: undefined, position: undefined, text: undefined }
 }
 
 export const GlobalLabel: MessageFns<GlobalLabel> = {
-  encode(message: GlobalLabel, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GlobalLabel,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.position !== undefined) {
-      Vector2.encode(message.position, writer.uint32(18).fork()).join();
+      Vector2.encode(message.position, writer.uint32(18).fork()).join()
     }
     if (message.text !== undefined) {
-      Text.encode(message.text, writer.uint32(26).fork()).join();
+      Text.encode(message.text, writer.uint32(26).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): GlobalLabel {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGlobalLabel();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGlobalLabel()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.position = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.position = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.text = Text.decode(reader, reader.uint32());
-          continue;
+          message.text = Text.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GlobalLabel {
     return {
       id: isSet(object.id) ? KIID.fromJSON(object.id) : undefined,
-      position: isSet(object.position) ? Vector2.fromJSON(object.position) : undefined,
+      position: isSet(object.position)
+        ? Vector2.fromJSON(object.position)
+        : undefined,
       text: isSet(object.text) ? Text.fromJSON(object.text) : undefined,
-    };
+    }
   },
 
   toJSON(message: GlobalLabel): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.position !== undefined) {
-      obj.position = Vector2.toJSON(message.position);
+      obj.position = Vector2.toJSON(message.position)
     }
     if (message.text !== undefined) {
-      obj.text = Text.toJSON(message.text);
+      obj.text = Text.toJSON(message.text)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GlobalLabel>): GlobalLabel {
-    return GlobalLabel.fromPartial(base ?? {});
+    return GlobalLabel.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GlobalLabel>): GlobalLabel {
-    const message = createBaseGlobalLabel();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.position = (object.position !== undefined && object.position !== null)
-      ? Vector2.fromPartial(object.position)
-      : undefined;
-    message.text = (object.text !== undefined && object.text !== null) ? Text.fromPartial(object.text) : undefined;
-    return message;
+    const message = createBaseGlobalLabel()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.position =
+      object.position !== undefined && object.position !== null
+        ? Vector2.fromPartial(object.position)
+        : undefined
+    message.text =
+      object.text !== undefined && object.text !== null
+        ? Text.fromPartial(object.text)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseHierarchicalLabel(): HierarchicalLabel {
-  return { id: undefined, position: undefined, text: undefined };
+  return { id: undefined, position: undefined, text: undefined }
 }
 
 export const HierarchicalLabel: MessageFns<HierarchicalLabel> = {
-  encode(message: HierarchicalLabel, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: HierarchicalLabel,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.position !== undefined) {
-      Vector2.encode(message.position, writer.uint32(18).fork()).join();
+      Vector2.encode(message.position, writer.uint32(18).fork()).join()
     }
     if (message.text !== undefined) {
-      Text.encode(message.text, writer.uint32(26).fork()).join();
+      Text.encode(message.text, writer.uint32(26).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): HierarchicalLabel {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseHierarchicalLabel();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseHierarchicalLabel()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.position = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.position = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.text = Text.decode(reader, reader.uint32());
-          continue;
+          message.text = Text.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): HierarchicalLabel {
     return {
       id: isSet(object.id) ? KIID.fromJSON(object.id) : undefined,
-      position: isSet(object.position) ? Vector2.fromJSON(object.position) : undefined,
+      position: isSet(object.position)
+        ? Vector2.fromJSON(object.position)
+        : undefined,
       text: isSet(object.text) ? Text.fromJSON(object.text) : undefined,
-    };
+    }
   },
 
   toJSON(message: HierarchicalLabel): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.position !== undefined) {
-      obj.position = Vector2.toJSON(message.position);
+      obj.position = Vector2.toJSON(message.position)
     }
     if (message.text !== undefined) {
-      obj.text = Text.toJSON(message.text);
+      obj.text = Text.toJSON(message.text)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<HierarchicalLabel>): HierarchicalLabel {
-    return HierarchicalLabel.fromPartial(base ?? {});
+    return HierarchicalLabel.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<HierarchicalLabel>): HierarchicalLabel {
-    const message = createBaseHierarchicalLabel();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.position = (object.position !== undefined && object.position !== null)
-      ? Vector2.fromPartial(object.position)
-      : undefined;
-    message.text = (object.text !== undefined && object.text !== null) ? Text.fromPartial(object.text) : undefined;
-    return message;
+    const message = createBaseHierarchicalLabel()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.position =
+      object.position !== undefined && object.position !== null
+        ? Vector2.fromPartial(object.position)
+        : undefined
+    message.text =
+      object.text !== undefined && object.text !== null
+        ? Text.fromPartial(object.text)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseDirectiveLabel(): DirectiveLabel {
-  return { id: undefined, position: undefined, text: undefined };
+  return { id: undefined, position: undefined, text: undefined }
 }
 
 export const DirectiveLabel: MessageFns<DirectiveLabel> = {
-  encode(message: DirectiveLabel, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: DirectiveLabel,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.position !== undefined) {
-      Vector2.encode(message.position, writer.uint32(18).fork()).join();
+      Vector2.encode(message.position, writer.uint32(18).fork()).join()
     }
     if (message.text !== undefined) {
-      Text.encode(message.text, writer.uint32(26).fork()).join();
+      Text.encode(message.text, writer.uint32(26).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): DirectiveLabel {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseDirectiveLabel();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseDirectiveLabel()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.position = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.position = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.text = Text.decode(reader, reader.uint32());
-          continue;
+          message.text = Text.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): DirectiveLabel {
     return {
       id: isSet(object.id) ? KIID.fromJSON(object.id) : undefined,
-      position: isSet(object.position) ? Vector2.fromJSON(object.position) : undefined,
+      position: isSet(object.position)
+        ? Vector2.fromJSON(object.position)
+        : undefined,
       text: isSet(object.text) ? Text.fromJSON(object.text) : undefined,
-    };
+    }
   },
 
   toJSON(message: DirectiveLabel): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.position !== undefined) {
-      obj.position = Vector2.toJSON(message.position);
+      obj.position = Vector2.toJSON(message.position)
     }
     if (message.text !== undefined) {
-      obj.text = Text.toJSON(message.text);
+      obj.text = Text.toJSON(message.text)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<DirectiveLabel>): DirectiveLabel {
-    return DirectiveLabel.fromPartial(base ?? {});
+    return DirectiveLabel.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<DirectiveLabel>): DirectiveLabel {
-    const message = createBaseDirectiveLabel();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.position = (object.position !== undefined && object.position !== null)
-      ? Vector2.fromPartial(object.position)
-      : undefined;
-    message.text = (object.text !== undefined && object.text !== null) ? Text.fromPartial(object.text) : undefined;
-    return message;
+    const message = createBaseDirectiveLabel()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.position =
+      object.position !== undefined && object.position !== null
+        ? Vector2.fromPartial(object.position)
+        : undefined
+    message.text =
+      object.text !== undefined && object.text !== null
+        ? Text.fromPartial(object.text)
+        : undefined
+    return message
   },
-};
+}
 
-type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
+type Builtin =
+  | Date
+  | Function
+  | Uint8Array
+  | string
+  | number
+  | boolean
+  | undefined
 
-export type DeepPartial<T> = T extends Builtin ? T
-  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
-  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
-  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
-  : Partial<T>;
+export type DeepPartial<T> = T extends Builtin
+  ? T
+  : T extends globalThis.Array<infer U>
+    ? globalThis.Array<DeepPartial<U>>
+    : T extends ReadonlyArray<infer U>
+      ? ReadonlyArray<DeepPartial<U>>
+      : T extends {}
+        ? { [K in keyof T]?: DeepPartial<T[K]> }
+        : Partial<T>
 
 function isSet(value: any): boolean {
-  return value !== null && value !== undefined;
+  return value !== null && value !== undefined
 }
 
 export interface MessageFns<T> {
-  encode(message: T, writer?: BinaryWriter): BinaryWriter;
-  decode(input: BinaryReader | Uint8Array, length?: number): T;
-  fromJSON(object: any): T;
-  toJSON(message: T): unknown;
-  create(base?: DeepPartial<T>): T;
-  fromPartial(object: DeepPartial<T>): T;
+  encode(message: T, writer?: BinaryWriter): BinaryWriter
+  decode(input: BinaryReader | Uint8Array, length?: number): T
+  fromJSON(object: any): T
+  toJSON(message: T): unknown
+  create(base?: DeepPartial<T>): T
+  fromPartial(object: DeepPartial<T>): T
 }

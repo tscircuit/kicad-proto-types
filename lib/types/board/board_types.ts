@@ -5,7 +5,7 @@
 // source: board/board_types.proto
 
 /* eslint-disable */
-import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
+import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire"
 import {
   Angle,
   AxisAlignment,
@@ -29,10 +29,10 @@ import {
   Time,
   Vector2,
   Vector3D,
-} from "../common/types/base_types";
-import { Any } from "../google/protobuf/any";
+} from "../common/types/base_types"
+import { Any } from "../google/protobuf/any"
 
-export const protobufPackage = "kiapi.board.types";
+export const protobufPackage = "kiapi.board.types"
 
 export enum BoardLayer {
   BL_UNKNOWN = 0,
@@ -141,511 +141,511 @@ export function boardLayerFromJSON(object: any): BoardLayer {
   switch (object) {
     case 0:
     case "BL_UNKNOWN":
-      return BoardLayer.BL_UNKNOWN;
+      return BoardLayer.BL_UNKNOWN
     case 1:
     case "BL_UNDEFINED":
-      return BoardLayer.BL_UNDEFINED;
+      return BoardLayer.BL_UNDEFINED
     case 2:
     case "BL_UNSELECTED":
-      return BoardLayer.BL_UNSELECTED;
+      return BoardLayer.BL_UNSELECTED
     case 3:
     case "BL_F_Cu":
-      return BoardLayer.BL_F_Cu;
+      return BoardLayer.BL_F_Cu
     case 4:
     case "BL_In1_Cu":
-      return BoardLayer.BL_In1_Cu;
+      return BoardLayer.BL_In1_Cu
     case 5:
     case "BL_In2_Cu":
-      return BoardLayer.BL_In2_Cu;
+      return BoardLayer.BL_In2_Cu
     case 6:
     case "BL_In3_Cu":
-      return BoardLayer.BL_In3_Cu;
+      return BoardLayer.BL_In3_Cu
     case 7:
     case "BL_In4_Cu":
-      return BoardLayer.BL_In4_Cu;
+      return BoardLayer.BL_In4_Cu
     case 8:
     case "BL_In5_Cu":
-      return BoardLayer.BL_In5_Cu;
+      return BoardLayer.BL_In5_Cu
     case 9:
     case "BL_In6_Cu":
-      return BoardLayer.BL_In6_Cu;
+      return BoardLayer.BL_In6_Cu
     case 10:
     case "BL_In7_Cu":
-      return BoardLayer.BL_In7_Cu;
+      return BoardLayer.BL_In7_Cu
     case 11:
     case "BL_In8_Cu":
-      return BoardLayer.BL_In8_Cu;
+      return BoardLayer.BL_In8_Cu
     case 12:
     case "BL_In9_Cu":
-      return BoardLayer.BL_In9_Cu;
+      return BoardLayer.BL_In9_Cu
     case 13:
     case "BL_In10_Cu":
-      return BoardLayer.BL_In10_Cu;
+      return BoardLayer.BL_In10_Cu
     case 14:
     case "BL_In11_Cu":
-      return BoardLayer.BL_In11_Cu;
+      return BoardLayer.BL_In11_Cu
     case 15:
     case "BL_In12_Cu":
-      return BoardLayer.BL_In12_Cu;
+      return BoardLayer.BL_In12_Cu
     case 16:
     case "BL_In13_Cu":
-      return BoardLayer.BL_In13_Cu;
+      return BoardLayer.BL_In13_Cu
     case 17:
     case "BL_In14_Cu":
-      return BoardLayer.BL_In14_Cu;
+      return BoardLayer.BL_In14_Cu
     case 18:
     case "BL_In15_Cu":
-      return BoardLayer.BL_In15_Cu;
+      return BoardLayer.BL_In15_Cu
     case 19:
     case "BL_In16_Cu":
-      return BoardLayer.BL_In16_Cu;
+      return BoardLayer.BL_In16_Cu
     case 20:
     case "BL_In17_Cu":
-      return BoardLayer.BL_In17_Cu;
+      return BoardLayer.BL_In17_Cu
     case 21:
     case "BL_In18_Cu":
-      return BoardLayer.BL_In18_Cu;
+      return BoardLayer.BL_In18_Cu
     case 22:
     case "BL_In19_Cu":
-      return BoardLayer.BL_In19_Cu;
+      return BoardLayer.BL_In19_Cu
     case 23:
     case "BL_In20_Cu":
-      return BoardLayer.BL_In20_Cu;
+      return BoardLayer.BL_In20_Cu
     case 24:
     case "BL_In21_Cu":
-      return BoardLayer.BL_In21_Cu;
+      return BoardLayer.BL_In21_Cu
     case 25:
     case "BL_In22_Cu":
-      return BoardLayer.BL_In22_Cu;
+      return BoardLayer.BL_In22_Cu
     case 26:
     case "BL_In23_Cu":
-      return BoardLayer.BL_In23_Cu;
+      return BoardLayer.BL_In23_Cu
     case 27:
     case "BL_In24_Cu":
-      return BoardLayer.BL_In24_Cu;
+      return BoardLayer.BL_In24_Cu
     case 28:
     case "BL_In25_Cu":
-      return BoardLayer.BL_In25_Cu;
+      return BoardLayer.BL_In25_Cu
     case 29:
     case "BL_In26_Cu":
-      return BoardLayer.BL_In26_Cu;
+      return BoardLayer.BL_In26_Cu
     case 30:
     case "BL_In27_Cu":
-      return BoardLayer.BL_In27_Cu;
+      return BoardLayer.BL_In27_Cu
     case 31:
     case "BL_In28_Cu":
-      return BoardLayer.BL_In28_Cu;
+      return BoardLayer.BL_In28_Cu
     case 32:
     case "BL_In29_Cu":
-      return BoardLayer.BL_In29_Cu;
+      return BoardLayer.BL_In29_Cu
     case 33:
     case "BL_In30_Cu":
-      return BoardLayer.BL_In30_Cu;
+      return BoardLayer.BL_In30_Cu
     case 34:
     case "BL_B_Cu":
-      return BoardLayer.BL_B_Cu;
+      return BoardLayer.BL_B_Cu
     case 35:
     case "BL_B_Adhes":
-      return BoardLayer.BL_B_Adhes;
+      return BoardLayer.BL_B_Adhes
     case 36:
     case "BL_F_Adhes":
-      return BoardLayer.BL_F_Adhes;
+      return BoardLayer.BL_F_Adhes
     case 37:
     case "BL_B_Paste":
-      return BoardLayer.BL_B_Paste;
+      return BoardLayer.BL_B_Paste
     case 38:
     case "BL_F_Paste":
-      return BoardLayer.BL_F_Paste;
+      return BoardLayer.BL_F_Paste
     case 39:
     case "BL_B_SilkS":
-      return BoardLayer.BL_B_SilkS;
+      return BoardLayer.BL_B_SilkS
     case 40:
     case "BL_F_SilkS":
-      return BoardLayer.BL_F_SilkS;
+      return BoardLayer.BL_F_SilkS
     case 41:
     case "BL_B_Mask":
-      return BoardLayer.BL_B_Mask;
+      return BoardLayer.BL_B_Mask
     case 42:
     case "BL_F_Mask":
-      return BoardLayer.BL_F_Mask;
+      return BoardLayer.BL_F_Mask
     case 43:
     case "BL_Dwgs_User":
-      return BoardLayer.BL_Dwgs_User;
+      return BoardLayer.BL_Dwgs_User
     case 44:
     case "BL_Cmts_User":
-      return BoardLayer.BL_Cmts_User;
+      return BoardLayer.BL_Cmts_User
     case 45:
     case "BL_Eco1_User":
-      return BoardLayer.BL_Eco1_User;
+      return BoardLayer.BL_Eco1_User
     case 46:
     case "BL_Eco2_User":
-      return BoardLayer.BL_Eco2_User;
+      return BoardLayer.BL_Eco2_User
     case 47:
     case "BL_Edge_Cuts":
-      return BoardLayer.BL_Edge_Cuts;
+      return BoardLayer.BL_Edge_Cuts
     case 48:
     case "BL_Margin":
-      return BoardLayer.BL_Margin;
+      return BoardLayer.BL_Margin
     case 49:
     case "BL_B_CrtYd":
-      return BoardLayer.BL_B_CrtYd;
+      return BoardLayer.BL_B_CrtYd
     case 50:
     case "BL_F_CrtYd":
-      return BoardLayer.BL_F_CrtYd;
+      return BoardLayer.BL_F_CrtYd
     case 51:
     case "BL_B_Fab":
-      return BoardLayer.BL_B_Fab;
+      return BoardLayer.BL_B_Fab
     case 52:
     case "BL_F_Fab":
-      return BoardLayer.BL_F_Fab;
+      return BoardLayer.BL_F_Fab
     case 53:
     case "BL_User_1":
-      return BoardLayer.BL_User_1;
+      return BoardLayer.BL_User_1
     case 54:
     case "BL_User_2":
-      return BoardLayer.BL_User_2;
+      return BoardLayer.BL_User_2
     case 55:
     case "BL_User_3":
-      return BoardLayer.BL_User_3;
+      return BoardLayer.BL_User_3
     case 56:
     case "BL_User_4":
-      return BoardLayer.BL_User_4;
+      return BoardLayer.BL_User_4
     case 57:
     case "BL_User_5":
-      return BoardLayer.BL_User_5;
+      return BoardLayer.BL_User_5
     case 58:
     case "BL_User_6":
-      return BoardLayer.BL_User_6;
+      return BoardLayer.BL_User_6
     case 59:
     case "BL_User_7":
-      return BoardLayer.BL_User_7;
+      return BoardLayer.BL_User_7
     case 60:
     case "BL_User_8":
-      return BoardLayer.BL_User_8;
+      return BoardLayer.BL_User_8
     case 61:
     case "BL_User_9":
-      return BoardLayer.BL_User_9;
+      return BoardLayer.BL_User_9
     case 62:
     case "BL_Rescue":
-      return BoardLayer.BL_Rescue;
+      return BoardLayer.BL_Rescue
     case 63:
     case "BL_User_10":
-      return BoardLayer.BL_User_10;
+      return BoardLayer.BL_User_10
     case 64:
     case "BL_User_11":
-      return BoardLayer.BL_User_11;
+      return BoardLayer.BL_User_11
     case 65:
     case "BL_User_12":
-      return BoardLayer.BL_User_12;
+      return BoardLayer.BL_User_12
     case 66:
     case "BL_User_13":
-      return BoardLayer.BL_User_13;
+      return BoardLayer.BL_User_13
     case 67:
     case "BL_User_14":
-      return BoardLayer.BL_User_14;
+      return BoardLayer.BL_User_14
     case 68:
     case "BL_User_15":
-      return BoardLayer.BL_User_15;
+      return BoardLayer.BL_User_15
     case 69:
     case "BL_User_16":
-      return BoardLayer.BL_User_16;
+      return BoardLayer.BL_User_16
     case 70:
     case "BL_User_17":
-      return BoardLayer.BL_User_17;
+      return BoardLayer.BL_User_17
     case 71:
     case "BL_User_18":
-      return BoardLayer.BL_User_18;
+      return BoardLayer.BL_User_18
     case 72:
     case "BL_User_19":
-      return BoardLayer.BL_User_19;
+      return BoardLayer.BL_User_19
     case 73:
     case "BL_User_20":
-      return BoardLayer.BL_User_20;
+      return BoardLayer.BL_User_20
     case 74:
     case "BL_User_21":
-      return BoardLayer.BL_User_21;
+      return BoardLayer.BL_User_21
     case 75:
     case "BL_User_22":
-      return BoardLayer.BL_User_22;
+      return BoardLayer.BL_User_22
     case 76:
     case "BL_User_23":
-      return BoardLayer.BL_User_23;
+      return BoardLayer.BL_User_23
     case 77:
     case "BL_User_24":
-      return BoardLayer.BL_User_24;
+      return BoardLayer.BL_User_24
     case 78:
     case "BL_User_25":
-      return BoardLayer.BL_User_25;
+      return BoardLayer.BL_User_25
     case 79:
     case "BL_User_26":
-      return BoardLayer.BL_User_26;
+      return BoardLayer.BL_User_26
     case 80:
     case "BL_User_27":
-      return BoardLayer.BL_User_27;
+      return BoardLayer.BL_User_27
     case 81:
     case "BL_User_28":
-      return BoardLayer.BL_User_28;
+      return BoardLayer.BL_User_28
     case 82:
     case "BL_User_29":
-      return BoardLayer.BL_User_29;
+      return BoardLayer.BL_User_29
     case 83:
     case "BL_User_30":
-      return BoardLayer.BL_User_30;
+      return BoardLayer.BL_User_30
     case 84:
     case "BL_User_31":
-      return BoardLayer.BL_User_31;
+      return BoardLayer.BL_User_31
     case 85:
     case "BL_User_32":
-      return BoardLayer.BL_User_32;
+      return BoardLayer.BL_User_32
     case 86:
     case "BL_User_33":
-      return BoardLayer.BL_User_33;
+      return BoardLayer.BL_User_33
     case 87:
     case "BL_User_34":
-      return BoardLayer.BL_User_34;
+      return BoardLayer.BL_User_34
     case 88:
     case "BL_User_35":
-      return BoardLayer.BL_User_35;
+      return BoardLayer.BL_User_35
     case 89:
     case "BL_User_36":
-      return BoardLayer.BL_User_36;
+      return BoardLayer.BL_User_36
     case 90:
     case "BL_User_37":
-      return BoardLayer.BL_User_37;
+      return BoardLayer.BL_User_37
     case 91:
     case "BL_User_38":
-      return BoardLayer.BL_User_38;
+      return BoardLayer.BL_User_38
     case 92:
     case "BL_User_39":
-      return BoardLayer.BL_User_39;
+      return BoardLayer.BL_User_39
     case 93:
     case "BL_User_40":
-      return BoardLayer.BL_User_40;
+      return BoardLayer.BL_User_40
     case 94:
     case "BL_User_41":
-      return BoardLayer.BL_User_41;
+      return BoardLayer.BL_User_41
     case 95:
     case "BL_User_42":
-      return BoardLayer.BL_User_42;
+      return BoardLayer.BL_User_42
     case 96:
     case "BL_User_43":
-      return BoardLayer.BL_User_43;
+      return BoardLayer.BL_User_43
     case 97:
     case "BL_User_44":
-      return BoardLayer.BL_User_44;
+      return BoardLayer.BL_User_44
     case 98:
     case "BL_User_45":
-      return BoardLayer.BL_User_45;
+      return BoardLayer.BL_User_45
     case -1:
     case "UNRECOGNIZED":
     default:
-      return BoardLayer.UNRECOGNIZED;
+      return BoardLayer.UNRECOGNIZED
   }
 }
 
 export function boardLayerToJSON(object: BoardLayer): string {
   switch (object) {
     case BoardLayer.BL_UNKNOWN:
-      return "BL_UNKNOWN";
+      return "BL_UNKNOWN"
     case BoardLayer.BL_UNDEFINED:
-      return "BL_UNDEFINED";
+      return "BL_UNDEFINED"
     case BoardLayer.BL_UNSELECTED:
-      return "BL_UNSELECTED";
+      return "BL_UNSELECTED"
     case BoardLayer.BL_F_Cu:
-      return "BL_F_Cu";
+      return "BL_F_Cu"
     case BoardLayer.BL_In1_Cu:
-      return "BL_In1_Cu";
+      return "BL_In1_Cu"
     case BoardLayer.BL_In2_Cu:
-      return "BL_In2_Cu";
+      return "BL_In2_Cu"
     case BoardLayer.BL_In3_Cu:
-      return "BL_In3_Cu";
+      return "BL_In3_Cu"
     case BoardLayer.BL_In4_Cu:
-      return "BL_In4_Cu";
+      return "BL_In4_Cu"
     case BoardLayer.BL_In5_Cu:
-      return "BL_In5_Cu";
+      return "BL_In5_Cu"
     case BoardLayer.BL_In6_Cu:
-      return "BL_In6_Cu";
+      return "BL_In6_Cu"
     case BoardLayer.BL_In7_Cu:
-      return "BL_In7_Cu";
+      return "BL_In7_Cu"
     case BoardLayer.BL_In8_Cu:
-      return "BL_In8_Cu";
+      return "BL_In8_Cu"
     case BoardLayer.BL_In9_Cu:
-      return "BL_In9_Cu";
+      return "BL_In9_Cu"
     case BoardLayer.BL_In10_Cu:
-      return "BL_In10_Cu";
+      return "BL_In10_Cu"
     case BoardLayer.BL_In11_Cu:
-      return "BL_In11_Cu";
+      return "BL_In11_Cu"
     case BoardLayer.BL_In12_Cu:
-      return "BL_In12_Cu";
+      return "BL_In12_Cu"
     case BoardLayer.BL_In13_Cu:
-      return "BL_In13_Cu";
+      return "BL_In13_Cu"
     case BoardLayer.BL_In14_Cu:
-      return "BL_In14_Cu";
+      return "BL_In14_Cu"
     case BoardLayer.BL_In15_Cu:
-      return "BL_In15_Cu";
+      return "BL_In15_Cu"
     case BoardLayer.BL_In16_Cu:
-      return "BL_In16_Cu";
+      return "BL_In16_Cu"
     case BoardLayer.BL_In17_Cu:
-      return "BL_In17_Cu";
+      return "BL_In17_Cu"
     case BoardLayer.BL_In18_Cu:
-      return "BL_In18_Cu";
+      return "BL_In18_Cu"
     case BoardLayer.BL_In19_Cu:
-      return "BL_In19_Cu";
+      return "BL_In19_Cu"
     case BoardLayer.BL_In20_Cu:
-      return "BL_In20_Cu";
+      return "BL_In20_Cu"
     case BoardLayer.BL_In21_Cu:
-      return "BL_In21_Cu";
+      return "BL_In21_Cu"
     case BoardLayer.BL_In22_Cu:
-      return "BL_In22_Cu";
+      return "BL_In22_Cu"
     case BoardLayer.BL_In23_Cu:
-      return "BL_In23_Cu";
+      return "BL_In23_Cu"
     case BoardLayer.BL_In24_Cu:
-      return "BL_In24_Cu";
+      return "BL_In24_Cu"
     case BoardLayer.BL_In25_Cu:
-      return "BL_In25_Cu";
+      return "BL_In25_Cu"
     case BoardLayer.BL_In26_Cu:
-      return "BL_In26_Cu";
+      return "BL_In26_Cu"
     case BoardLayer.BL_In27_Cu:
-      return "BL_In27_Cu";
+      return "BL_In27_Cu"
     case BoardLayer.BL_In28_Cu:
-      return "BL_In28_Cu";
+      return "BL_In28_Cu"
     case BoardLayer.BL_In29_Cu:
-      return "BL_In29_Cu";
+      return "BL_In29_Cu"
     case BoardLayer.BL_In30_Cu:
-      return "BL_In30_Cu";
+      return "BL_In30_Cu"
     case BoardLayer.BL_B_Cu:
-      return "BL_B_Cu";
+      return "BL_B_Cu"
     case BoardLayer.BL_B_Adhes:
-      return "BL_B_Adhes";
+      return "BL_B_Adhes"
     case BoardLayer.BL_F_Adhes:
-      return "BL_F_Adhes";
+      return "BL_F_Adhes"
     case BoardLayer.BL_B_Paste:
-      return "BL_B_Paste";
+      return "BL_B_Paste"
     case BoardLayer.BL_F_Paste:
-      return "BL_F_Paste";
+      return "BL_F_Paste"
     case BoardLayer.BL_B_SilkS:
-      return "BL_B_SilkS";
+      return "BL_B_SilkS"
     case BoardLayer.BL_F_SilkS:
-      return "BL_F_SilkS";
+      return "BL_F_SilkS"
     case BoardLayer.BL_B_Mask:
-      return "BL_B_Mask";
+      return "BL_B_Mask"
     case BoardLayer.BL_F_Mask:
-      return "BL_F_Mask";
+      return "BL_F_Mask"
     case BoardLayer.BL_Dwgs_User:
-      return "BL_Dwgs_User";
+      return "BL_Dwgs_User"
     case BoardLayer.BL_Cmts_User:
-      return "BL_Cmts_User";
+      return "BL_Cmts_User"
     case BoardLayer.BL_Eco1_User:
-      return "BL_Eco1_User";
+      return "BL_Eco1_User"
     case BoardLayer.BL_Eco2_User:
-      return "BL_Eco2_User";
+      return "BL_Eco2_User"
     case BoardLayer.BL_Edge_Cuts:
-      return "BL_Edge_Cuts";
+      return "BL_Edge_Cuts"
     case BoardLayer.BL_Margin:
-      return "BL_Margin";
+      return "BL_Margin"
     case BoardLayer.BL_B_CrtYd:
-      return "BL_B_CrtYd";
+      return "BL_B_CrtYd"
     case BoardLayer.BL_F_CrtYd:
-      return "BL_F_CrtYd";
+      return "BL_F_CrtYd"
     case BoardLayer.BL_B_Fab:
-      return "BL_B_Fab";
+      return "BL_B_Fab"
     case BoardLayer.BL_F_Fab:
-      return "BL_F_Fab";
+      return "BL_F_Fab"
     case BoardLayer.BL_User_1:
-      return "BL_User_1";
+      return "BL_User_1"
     case BoardLayer.BL_User_2:
-      return "BL_User_2";
+      return "BL_User_2"
     case BoardLayer.BL_User_3:
-      return "BL_User_3";
+      return "BL_User_3"
     case BoardLayer.BL_User_4:
-      return "BL_User_4";
+      return "BL_User_4"
     case BoardLayer.BL_User_5:
-      return "BL_User_5";
+      return "BL_User_5"
     case BoardLayer.BL_User_6:
-      return "BL_User_6";
+      return "BL_User_6"
     case BoardLayer.BL_User_7:
-      return "BL_User_7";
+      return "BL_User_7"
     case BoardLayer.BL_User_8:
-      return "BL_User_8";
+      return "BL_User_8"
     case BoardLayer.BL_User_9:
-      return "BL_User_9";
+      return "BL_User_9"
     case BoardLayer.BL_Rescue:
-      return "BL_Rescue";
+      return "BL_Rescue"
     case BoardLayer.BL_User_10:
-      return "BL_User_10";
+      return "BL_User_10"
     case BoardLayer.BL_User_11:
-      return "BL_User_11";
+      return "BL_User_11"
     case BoardLayer.BL_User_12:
-      return "BL_User_12";
+      return "BL_User_12"
     case BoardLayer.BL_User_13:
-      return "BL_User_13";
+      return "BL_User_13"
     case BoardLayer.BL_User_14:
-      return "BL_User_14";
+      return "BL_User_14"
     case BoardLayer.BL_User_15:
-      return "BL_User_15";
+      return "BL_User_15"
     case BoardLayer.BL_User_16:
-      return "BL_User_16";
+      return "BL_User_16"
     case BoardLayer.BL_User_17:
-      return "BL_User_17";
+      return "BL_User_17"
     case BoardLayer.BL_User_18:
-      return "BL_User_18";
+      return "BL_User_18"
     case BoardLayer.BL_User_19:
-      return "BL_User_19";
+      return "BL_User_19"
     case BoardLayer.BL_User_20:
-      return "BL_User_20";
+      return "BL_User_20"
     case BoardLayer.BL_User_21:
-      return "BL_User_21";
+      return "BL_User_21"
     case BoardLayer.BL_User_22:
-      return "BL_User_22";
+      return "BL_User_22"
     case BoardLayer.BL_User_23:
-      return "BL_User_23";
+      return "BL_User_23"
     case BoardLayer.BL_User_24:
-      return "BL_User_24";
+      return "BL_User_24"
     case BoardLayer.BL_User_25:
-      return "BL_User_25";
+      return "BL_User_25"
     case BoardLayer.BL_User_26:
-      return "BL_User_26";
+      return "BL_User_26"
     case BoardLayer.BL_User_27:
-      return "BL_User_27";
+      return "BL_User_27"
     case BoardLayer.BL_User_28:
-      return "BL_User_28";
+      return "BL_User_28"
     case BoardLayer.BL_User_29:
-      return "BL_User_29";
+      return "BL_User_29"
     case BoardLayer.BL_User_30:
-      return "BL_User_30";
+      return "BL_User_30"
     case BoardLayer.BL_User_31:
-      return "BL_User_31";
+      return "BL_User_31"
     case BoardLayer.BL_User_32:
-      return "BL_User_32";
+      return "BL_User_32"
     case BoardLayer.BL_User_33:
-      return "BL_User_33";
+      return "BL_User_33"
     case BoardLayer.BL_User_34:
-      return "BL_User_34";
+      return "BL_User_34"
     case BoardLayer.BL_User_35:
-      return "BL_User_35";
+      return "BL_User_35"
     case BoardLayer.BL_User_36:
-      return "BL_User_36";
+      return "BL_User_36"
     case BoardLayer.BL_User_37:
-      return "BL_User_37";
+      return "BL_User_37"
     case BoardLayer.BL_User_38:
-      return "BL_User_38";
+      return "BL_User_38"
     case BoardLayer.BL_User_39:
-      return "BL_User_39";
+      return "BL_User_39"
     case BoardLayer.BL_User_40:
-      return "BL_User_40";
+      return "BL_User_40"
     case BoardLayer.BL_User_41:
-      return "BL_User_41";
+      return "BL_User_41"
     case BoardLayer.BL_User_42:
-      return "BL_User_42";
+      return "BL_User_42"
     case BoardLayer.BL_User_43:
-      return "BL_User_43";
+      return "BL_User_43"
     case BoardLayer.BL_User_44:
-      return "BL_User_44";
+      return "BL_User_44"
     case BoardLayer.BL_User_45:
-      return "BL_User_45";
+      return "BL_User_45"
     case BoardLayer.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -665,36 +665,36 @@ export function padStackTypeFromJSON(object: any): PadStackType {
   switch (object) {
     case 0:
     case "PST_UNKNOWN":
-      return PadStackType.PST_UNKNOWN;
+      return PadStackType.PST_UNKNOWN
     case 1:
     case "PST_NORMAL":
-      return PadStackType.PST_NORMAL;
+      return PadStackType.PST_NORMAL
     case 2:
     case "PST_FRONT_INNER_BACK":
-      return PadStackType.PST_FRONT_INNER_BACK;
+      return PadStackType.PST_FRONT_INNER_BACK
     case 3:
     case "PST_CUSTOM":
-      return PadStackType.PST_CUSTOM;
+      return PadStackType.PST_CUSTOM
     case -1:
     case "UNRECOGNIZED":
     default:
-      return PadStackType.UNRECOGNIZED;
+      return PadStackType.UNRECOGNIZED
   }
 }
 
 export function padStackTypeToJSON(object: PadStackType): string {
   switch (object) {
     case PadStackType.PST_UNKNOWN:
-      return "PST_UNKNOWN";
+      return "PST_UNKNOWN"
     case PadStackType.PST_NORMAL:
-      return "PST_NORMAL";
+      return "PST_NORMAL"
     case PadStackType.PST_FRONT_INNER_BACK:
-      return "PST_FRONT_INNER_BACK";
+      return "PST_FRONT_INNER_BACK"
     case PadStackType.PST_CUSTOM:
-      return "PST_CUSTOM";
+      return "PST_CUSTOM"
     case PadStackType.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -714,45 +714,49 @@ export enum UnconnectedLayerRemoval {
   UNRECOGNIZED = -1,
 }
 
-export function unconnectedLayerRemovalFromJSON(object: any): UnconnectedLayerRemoval {
+export function unconnectedLayerRemovalFromJSON(
+  object: any,
+): UnconnectedLayerRemoval {
   switch (object) {
     case 0:
     case "ULR_UNKNOWN":
-      return UnconnectedLayerRemoval.ULR_UNKNOWN;
+      return UnconnectedLayerRemoval.ULR_UNKNOWN
     case 1:
     case "ULR_KEEP":
-      return UnconnectedLayerRemoval.ULR_KEEP;
+      return UnconnectedLayerRemoval.ULR_KEEP
     case 2:
     case "ULR_REMOVE":
-      return UnconnectedLayerRemoval.ULR_REMOVE;
+      return UnconnectedLayerRemoval.ULR_REMOVE
     case 3:
     case "ULR_REMOVE_EXCEPT_START_AND_END":
-      return UnconnectedLayerRemoval.ULR_REMOVE_EXCEPT_START_AND_END;
+      return UnconnectedLayerRemoval.ULR_REMOVE_EXCEPT_START_AND_END
     case 4:
     case "ULR_START_END_ONLY":
-      return UnconnectedLayerRemoval.ULR_START_END_ONLY;
+      return UnconnectedLayerRemoval.ULR_START_END_ONLY
     case -1:
     case "UNRECOGNIZED":
     default:
-      return UnconnectedLayerRemoval.UNRECOGNIZED;
+      return UnconnectedLayerRemoval.UNRECOGNIZED
   }
 }
 
-export function unconnectedLayerRemovalToJSON(object: UnconnectedLayerRemoval): string {
+export function unconnectedLayerRemovalToJSON(
+  object: UnconnectedLayerRemoval,
+): string {
   switch (object) {
     case UnconnectedLayerRemoval.ULR_UNKNOWN:
-      return "ULR_UNKNOWN";
+      return "ULR_UNKNOWN"
     case UnconnectedLayerRemoval.ULR_KEEP:
-      return "ULR_KEEP";
+      return "ULR_KEEP"
     case UnconnectedLayerRemoval.ULR_REMOVE:
-      return "ULR_REMOVE";
+      return "ULR_REMOVE"
     case UnconnectedLayerRemoval.ULR_REMOVE_EXCEPT_START_AND_END:
-      return "ULR_REMOVE_EXCEPT_START_AND_END";
+      return "ULR_REMOVE_EXCEPT_START_AND_END"
     case UnconnectedLayerRemoval.ULR_START_END_ONLY:
-      return "ULR_START_END_ONLY";
+      return "ULR_START_END_ONLY"
     case UnconnectedLayerRemoval.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -773,56 +777,56 @@ export function padStackShapeFromJSON(object: any): PadStackShape {
   switch (object) {
     case 0:
     case "PSS_UNKNOWN":
-      return PadStackShape.PSS_UNKNOWN;
+      return PadStackShape.PSS_UNKNOWN
     case 1:
     case "PSS_CIRCLE":
-      return PadStackShape.PSS_CIRCLE;
+      return PadStackShape.PSS_CIRCLE
     case 2:
     case "PSS_RECTANGLE":
-      return PadStackShape.PSS_RECTANGLE;
+      return PadStackShape.PSS_RECTANGLE
     case 3:
     case "PSS_OVAL":
-      return PadStackShape.PSS_OVAL;
+      return PadStackShape.PSS_OVAL
     case 4:
     case "PSS_TRAPEZOID":
-      return PadStackShape.PSS_TRAPEZOID;
+      return PadStackShape.PSS_TRAPEZOID
     case 5:
     case "PSS_ROUNDRECT":
-      return PadStackShape.PSS_ROUNDRECT;
+      return PadStackShape.PSS_ROUNDRECT
     case 6:
     case "PSS_CHAMFEREDRECT":
-      return PadStackShape.PSS_CHAMFEREDRECT;
+      return PadStackShape.PSS_CHAMFEREDRECT
     case 7:
     case "PSS_CUSTOM":
-      return PadStackShape.PSS_CUSTOM;
+      return PadStackShape.PSS_CUSTOM
     case -1:
     case "UNRECOGNIZED":
     default:
-      return PadStackShape.UNRECOGNIZED;
+      return PadStackShape.UNRECOGNIZED
   }
 }
 
 export function padStackShapeToJSON(object: PadStackShape): string {
   switch (object) {
     case PadStackShape.PSS_UNKNOWN:
-      return "PSS_UNKNOWN";
+      return "PSS_UNKNOWN"
     case PadStackShape.PSS_CIRCLE:
-      return "PSS_CIRCLE";
+      return "PSS_CIRCLE"
     case PadStackShape.PSS_RECTANGLE:
-      return "PSS_RECTANGLE";
+      return "PSS_RECTANGLE"
     case PadStackShape.PSS_OVAL:
-      return "PSS_OVAL";
+      return "PSS_OVAL"
     case PadStackShape.PSS_TRAPEZOID:
-      return "PSS_TRAPEZOID";
+      return "PSS_TRAPEZOID"
     case PadStackShape.PSS_ROUNDRECT:
-      return "PSS_ROUNDRECT";
+      return "PSS_ROUNDRECT"
     case PadStackShape.PSS_CHAMFEREDRECT:
-      return "PSS_CHAMFEREDRECT";
+      return "PSS_CHAMFEREDRECT"
     case PadStackShape.PSS_CUSTOM:
-      return "PSS_CUSTOM";
+      return "PSS_CUSTOM"
     case PadStackShape.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -842,46 +846,46 @@ export function zoneConnectionStyleFromJSON(object: any): ZoneConnectionStyle {
   switch (object) {
     case 0:
     case "ZCS_UNKNOWN":
-      return ZoneConnectionStyle.ZCS_UNKNOWN;
+      return ZoneConnectionStyle.ZCS_UNKNOWN
     case 1:
     case "ZCS_INHERITED":
-      return ZoneConnectionStyle.ZCS_INHERITED;
+      return ZoneConnectionStyle.ZCS_INHERITED
     case 2:
     case "ZCS_NONE":
-      return ZoneConnectionStyle.ZCS_NONE;
+      return ZoneConnectionStyle.ZCS_NONE
     case 3:
     case "ZCS_THERMAL":
-      return ZoneConnectionStyle.ZCS_THERMAL;
+      return ZoneConnectionStyle.ZCS_THERMAL
     case 4:
     case "ZCS_FULL":
-      return ZoneConnectionStyle.ZCS_FULL;
+      return ZoneConnectionStyle.ZCS_FULL
     case 5:
     case "ZCS_PTH_THERMAL":
-      return ZoneConnectionStyle.ZCS_PTH_THERMAL;
+      return ZoneConnectionStyle.ZCS_PTH_THERMAL
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ZoneConnectionStyle.UNRECOGNIZED;
+      return ZoneConnectionStyle.UNRECOGNIZED
   }
 }
 
 export function zoneConnectionStyleToJSON(object: ZoneConnectionStyle): string {
   switch (object) {
     case ZoneConnectionStyle.ZCS_UNKNOWN:
-      return "ZCS_UNKNOWN";
+      return "ZCS_UNKNOWN"
     case ZoneConnectionStyle.ZCS_INHERITED:
-      return "ZCS_INHERITED";
+      return "ZCS_INHERITED"
     case ZoneConnectionStyle.ZCS_NONE:
-      return "ZCS_NONE";
+      return "ZCS_NONE"
     case ZoneConnectionStyle.ZCS_THERMAL:
-      return "ZCS_THERMAL";
+      return "ZCS_THERMAL"
     case ZoneConnectionStyle.ZCS_FULL:
-      return "ZCS_FULL";
+      return "ZCS_FULL"
     case ZoneConnectionStyle.ZCS_PTH_THERMAL:
-      return "ZCS_PTH_THERMAL";
+      return "ZCS_PTH_THERMAL"
     case ZoneConnectionStyle.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -897,36 +901,36 @@ export function solderMaskModeFromJSON(object: any): SolderMaskMode {
   switch (object) {
     case 0:
     case "SMM_UNKNOWN":
-      return SolderMaskMode.SMM_UNKNOWN;
+      return SolderMaskMode.SMM_UNKNOWN
     case 1:
     case "SMM_MASKED":
-      return SolderMaskMode.SMM_MASKED;
+      return SolderMaskMode.SMM_MASKED
     case 2:
     case "SMM_UNMASKED":
-      return SolderMaskMode.SMM_UNMASKED;
+      return SolderMaskMode.SMM_UNMASKED
     case 3:
     case "SMM_FROM_DESIGN_RULES":
-      return SolderMaskMode.SMM_FROM_DESIGN_RULES;
+      return SolderMaskMode.SMM_FROM_DESIGN_RULES
     case -1:
     case "UNRECOGNIZED":
     default:
-      return SolderMaskMode.UNRECOGNIZED;
+      return SolderMaskMode.UNRECOGNIZED
   }
 }
 
 export function solderMaskModeToJSON(object: SolderMaskMode): string {
   switch (object) {
     case SolderMaskMode.SMM_UNKNOWN:
-      return "SMM_UNKNOWN";
+      return "SMM_UNKNOWN"
     case SolderMaskMode.SMM_MASKED:
-      return "SMM_MASKED";
+      return "SMM_MASKED"
     case SolderMaskMode.SMM_UNMASKED:
-      return "SMM_UNMASKED";
+      return "SMM_UNMASKED"
     case SolderMaskMode.SMM_FROM_DESIGN_RULES:
-      return "SMM_FROM_DESIGN_RULES";
+      return "SMM_FROM_DESIGN_RULES"
     case SolderMaskMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -942,36 +946,36 @@ export function viaCoveringModeFromJSON(object: any): ViaCoveringMode {
   switch (object) {
     case 0:
     case "VCM_UNKNOWN":
-      return ViaCoveringMode.VCM_UNKNOWN;
+      return ViaCoveringMode.VCM_UNKNOWN
     case 1:
     case "VCM_COVERED":
-      return ViaCoveringMode.VCM_COVERED;
+      return ViaCoveringMode.VCM_COVERED
     case 2:
     case "VCM_UNCOVERED":
-      return ViaCoveringMode.VCM_UNCOVERED;
+      return ViaCoveringMode.VCM_UNCOVERED
     case 3:
     case "VCM_FROM_DESIGN_RULES":
-      return ViaCoveringMode.VCM_FROM_DESIGN_RULES;
+      return ViaCoveringMode.VCM_FROM_DESIGN_RULES
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ViaCoveringMode.UNRECOGNIZED;
+      return ViaCoveringMode.UNRECOGNIZED
   }
 }
 
 export function viaCoveringModeToJSON(object: ViaCoveringMode): string {
   switch (object) {
     case ViaCoveringMode.VCM_UNKNOWN:
-      return "VCM_UNKNOWN";
+      return "VCM_UNKNOWN"
     case ViaCoveringMode.VCM_COVERED:
-      return "VCM_COVERED";
+      return "VCM_COVERED"
     case ViaCoveringMode.VCM_UNCOVERED:
-      return "VCM_UNCOVERED";
+      return "VCM_UNCOVERED"
     case ViaCoveringMode.VCM_FROM_DESIGN_RULES:
-      return "VCM_FROM_DESIGN_RULES";
+      return "VCM_FROM_DESIGN_RULES"
     case ViaCoveringMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -987,36 +991,36 @@ export function viaPluggingModeFromJSON(object: any): ViaPluggingMode {
   switch (object) {
     case 0:
     case "VPM_UNKNOWN":
-      return ViaPluggingMode.VPM_UNKNOWN;
+      return ViaPluggingMode.VPM_UNKNOWN
     case 1:
     case "VPM_PLUGGED":
-      return ViaPluggingMode.VPM_PLUGGED;
+      return ViaPluggingMode.VPM_PLUGGED
     case 2:
     case "VPM_UNPLUGGED":
-      return ViaPluggingMode.VPM_UNPLUGGED;
+      return ViaPluggingMode.VPM_UNPLUGGED
     case 3:
     case "VPM_FROM_DESIGN_RULES":
-      return ViaPluggingMode.VPM_FROM_DESIGN_RULES;
+      return ViaPluggingMode.VPM_FROM_DESIGN_RULES
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ViaPluggingMode.UNRECOGNIZED;
+      return ViaPluggingMode.UNRECOGNIZED
   }
 }
 
 export function viaPluggingModeToJSON(object: ViaPluggingMode): string {
   switch (object) {
     case ViaPluggingMode.VPM_UNKNOWN:
-      return "VPM_UNKNOWN";
+      return "VPM_UNKNOWN"
     case ViaPluggingMode.VPM_PLUGGED:
-      return "VPM_PLUGGED";
+      return "VPM_PLUGGED"
     case ViaPluggingMode.VPM_UNPLUGGED:
-      return "VPM_UNPLUGGED";
+      return "VPM_UNPLUGGED"
     case ViaPluggingMode.VPM_FROM_DESIGN_RULES:
-      return "VPM_FROM_DESIGN_RULES";
+      return "VPM_FROM_DESIGN_RULES"
     case ViaPluggingMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1032,36 +1036,36 @@ export function solderPasteModeFromJSON(object: any): SolderPasteMode {
   switch (object) {
     case 0:
     case "SPM_UNKNOWN":
-      return SolderPasteMode.SPM_UNKNOWN;
+      return SolderPasteMode.SPM_UNKNOWN
     case 1:
     case "SPM_PASTE":
-      return SolderPasteMode.SPM_PASTE;
+      return SolderPasteMode.SPM_PASTE
     case 2:
     case "SPM_NO_PASTE":
-      return SolderPasteMode.SPM_NO_PASTE;
+      return SolderPasteMode.SPM_NO_PASTE
     case 3:
     case "SPM_FROM_DESIGN_RULES":
-      return SolderPasteMode.SPM_FROM_DESIGN_RULES;
+      return SolderPasteMode.SPM_FROM_DESIGN_RULES
     case -1:
     case "UNRECOGNIZED":
     default:
-      return SolderPasteMode.UNRECOGNIZED;
+      return SolderPasteMode.UNRECOGNIZED
   }
 }
 
 export function solderPasteModeToJSON(object: SolderPasteMode): string {
   switch (object) {
     case SolderPasteMode.SPM_UNKNOWN:
-      return "SPM_UNKNOWN";
+      return "SPM_UNKNOWN"
     case SolderPasteMode.SPM_PASTE:
-      return "SPM_PASTE";
+      return "SPM_PASTE"
     case SolderPasteMode.SPM_NO_PASTE:
-      return "SPM_NO_PASTE";
+      return "SPM_NO_PASTE"
     case SolderPasteMode.SPM_FROM_DESIGN_RULES:
-      return "SPM_FROM_DESIGN_RULES";
+      return "SPM_FROM_DESIGN_RULES"
     case SolderPasteMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1077,36 +1081,36 @@ export function drillShapeFromJSON(object: any): DrillShape {
   switch (object) {
     case 0:
     case "DS_UNKNOWN":
-      return DrillShape.DS_UNKNOWN;
+      return DrillShape.DS_UNKNOWN
     case 1:
     case "DS_CIRCLE":
-      return DrillShape.DS_CIRCLE;
+      return DrillShape.DS_CIRCLE
     case 2:
     case "DS_OBLONG":
-      return DrillShape.DS_OBLONG;
+      return DrillShape.DS_OBLONG
     case 3:
     case "DS_UNDEFINED":
-      return DrillShape.DS_UNDEFINED;
+      return DrillShape.DS_UNDEFINED
     case -1:
     case "UNRECOGNIZED":
     default:
-      return DrillShape.UNRECOGNIZED;
+      return DrillShape.UNRECOGNIZED
   }
 }
 
 export function drillShapeToJSON(object: DrillShape): string {
   switch (object) {
     case DrillShape.DS_UNKNOWN:
-      return "DS_UNKNOWN";
+      return "DS_UNKNOWN"
     case DrillShape.DS_CIRCLE:
-      return "DS_CIRCLE";
+      return "DS_CIRCLE"
     case DrillShape.DS_OBLONG:
-      return "DS_OBLONG";
+      return "DS_OBLONG"
     case DrillShape.DS_UNDEFINED:
-      return "DS_UNDEFINED";
+      return "DS_UNDEFINED"
     case DrillShape.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1122,36 +1126,36 @@ export function viaDrillCappingModeFromJSON(object: any): ViaDrillCappingMode {
   switch (object) {
     case 0:
     case "VDCM_UNKNOWN":
-      return ViaDrillCappingMode.VDCM_UNKNOWN;
+      return ViaDrillCappingMode.VDCM_UNKNOWN
     case 1:
     case "VDCM_CAPPED":
-      return ViaDrillCappingMode.VDCM_CAPPED;
+      return ViaDrillCappingMode.VDCM_CAPPED
     case 2:
     case "VDCM_UNCAPPED":
-      return ViaDrillCappingMode.VDCM_UNCAPPED;
+      return ViaDrillCappingMode.VDCM_UNCAPPED
     case 3:
     case "VDCM_FROM_DESIGN_RULES":
-      return ViaDrillCappingMode.VDCM_FROM_DESIGN_RULES;
+      return ViaDrillCappingMode.VDCM_FROM_DESIGN_RULES
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ViaDrillCappingMode.UNRECOGNIZED;
+      return ViaDrillCappingMode.UNRECOGNIZED
   }
 }
 
 export function viaDrillCappingModeToJSON(object: ViaDrillCappingMode): string {
   switch (object) {
     case ViaDrillCappingMode.VDCM_UNKNOWN:
-      return "VDCM_UNKNOWN";
+      return "VDCM_UNKNOWN"
     case ViaDrillCappingMode.VDCM_CAPPED:
-      return "VDCM_CAPPED";
+      return "VDCM_CAPPED"
     case ViaDrillCappingMode.VDCM_UNCAPPED:
-      return "VDCM_UNCAPPED";
+      return "VDCM_UNCAPPED"
     case ViaDrillCappingMode.VDCM_FROM_DESIGN_RULES:
-      return "VDCM_FROM_DESIGN_RULES";
+      return "VDCM_FROM_DESIGN_RULES"
     case ViaDrillCappingMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1167,36 +1171,36 @@ export function viaDrillFillingModeFromJSON(object: any): ViaDrillFillingMode {
   switch (object) {
     case 0:
     case "VDFM_UNKNOWN":
-      return ViaDrillFillingMode.VDFM_UNKNOWN;
+      return ViaDrillFillingMode.VDFM_UNKNOWN
     case 1:
     case "VDFM_FILLED":
-      return ViaDrillFillingMode.VDFM_FILLED;
+      return ViaDrillFillingMode.VDFM_FILLED
     case 2:
     case "VDFM_UNFILLED":
-      return ViaDrillFillingMode.VDFM_UNFILLED;
+      return ViaDrillFillingMode.VDFM_UNFILLED
     case 3:
     case "VDFM_FROM_DESIGN_RULES":
-      return ViaDrillFillingMode.VDFM_FROM_DESIGN_RULES;
+      return ViaDrillFillingMode.VDFM_FROM_DESIGN_RULES
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ViaDrillFillingMode.UNRECOGNIZED;
+      return ViaDrillFillingMode.UNRECOGNIZED
   }
 }
 
 export function viaDrillFillingModeToJSON(object: ViaDrillFillingMode): string {
   switch (object) {
     case ViaDrillFillingMode.VDFM_UNKNOWN:
-      return "VDFM_UNKNOWN";
+      return "VDFM_UNKNOWN"
     case ViaDrillFillingMode.VDFM_FILLED:
-      return "VDFM_FILLED";
+      return "VDFM_FILLED"
     case ViaDrillFillingMode.VDFM_UNFILLED:
-      return "VDFM_UNFILLED";
+      return "VDFM_UNFILLED"
     case ViaDrillFillingMode.VDFM_FROM_DESIGN_RULES:
-      return "VDFM_FROM_DESIGN_RULES";
+      return "VDFM_FROM_DESIGN_RULES"
     case ViaDrillFillingMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1208,40 +1212,44 @@ export enum ViaDrillPostMachiningMode {
   UNRECOGNIZED = -1,
 }
 
-export function viaDrillPostMachiningModeFromJSON(object: any): ViaDrillPostMachiningMode {
+export function viaDrillPostMachiningModeFromJSON(
+  object: any,
+): ViaDrillPostMachiningMode {
   switch (object) {
     case 0:
     case "VDPM_UNKNOWN":
-      return ViaDrillPostMachiningMode.VDPM_UNKNOWN;
+      return ViaDrillPostMachiningMode.VDPM_UNKNOWN
     case 1:
     case "VDPM_NOT_POST_MACHINED":
-      return ViaDrillPostMachiningMode.VDPM_NOT_POST_MACHINED;
+      return ViaDrillPostMachiningMode.VDPM_NOT_POST_MACHINED
     case 2:
     case "VDPM_COUNTERBORE":
-      return ViaDrillPostMachiningMode.VDPM_COUNTERBORE;
+      return ViaDrillPostMachiningMode.VDPM_COUNTERBORE
     case 3:
     case "VDPM_COUNTERSINK":
-      return ViaDrillPostMachiningMode.VDPM_COUNTERSINK;
+      return ViaDrillPostMachiningMode.VDPM_COUNTERSINK
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ViaDrillPostMachiningMode.UNRECOGNIZED;
+      return ViaDrillPostMachiningMode.UNRECOGNIZED
   }
 }
 
-export function viaDrillPostMachiningModeToJSON(object: ViaDrillPostMachiningMode): string {
+export function viaDrillPostMachiningModeToJSON(
+  object: ViaDrillPostMachiningMode,
+): string {
   switch (object) {
     case ViaDrillPostMachiningMode.VDPM_UNKNOWN:
-      return "VDPM_UNKNOWN";
+      return "VDPM_UNKNOWN"
     case ViaDrillPostMachiningMode.VDPM_NOT_POST_MACHINED:
-      return "VDPM_NOT_POST_MACHINED";
+      return "VDPM_NOT_POST_MACHINED"
     case ViaDrillPostMachiningMode.VDPM_COUNTERBORE:
-      return "VDPM_COUNTERBORE";
+      return "VDPM_COUNTERBORE"
     case ViaDrillPostMachiningMode.VDPM_COUNTERSINK:
-      return "VDPM_COUNTERSINK";
+      return "VDPM_COUNTERSINK"
     case ViaDrillPostMachiningMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1267,46 +1275,46 @@ export function viaTypeFromJSON(object: any): ViaType {
   switch (object) {
     case 0:
     case "VT_UNKNOWN":
-      return ViaType.VT_UNKNOWN;
+      return ViaType.VT_UNKNOWN
     case 1:
     case "VT_THROUGH":
-      return ViaType.VT_THROUGH;
+      return ViaType.VT_THROUGH
     case 2:
     case "VT_BLIND_BURIED":
-      return ViaType.VT_BLIND_BURIED;
+      return ViaType.VT_BLIND_BURIED
     case 3:
     case "VT_MICRO":
-      return ViaType.VT_MICRO;
+      return ViaType.VT_MICRO
     case 4:
     case "VT_BLIND":
-      return ViaType.VT_BLIND;
+      return ViaType.VT_BLIND
     case 5:
     case "VT_BURIED":
-      return ViaType.VT_BURIED;
+      return ViaType.VT_BURIED
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ViaType.UNRECOGNIZED;
+      return ViaType.UNRECOGNIZED
   }
 }
 
 export function viaTypeToJSON(object: ViaType): string {
   switch (object) {
     case ViaType.VT_UNKNOWN:
-      return "VT_UNKNOWN";
+      return "VT_UNKNOWN"
     case ViaType.VT_THROUGH:
-      return "VT_THROUGH";
+      return "VT_THROUGH"
     case ViaType.VT_BLIND_BURIED:
-      return "VT_BLIND_BURIED";
+      return "VT_BLIND_BURIED"
     case ViaType.VT_MICRO:
-      return "VT_MICRO";
+      return "VT_MICRO"
     case ViaType.VT_BLIND:
-      return "VT_BLIND";
+      return "VT_BLIND"
     case ViaType.VT_BURIED:
-      return "VT_BURIED";
+      return "VT_BURIED"
     case ViaType.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1330,41 +1338,41 @@ export function padTypeFromJSON(object: any): PadType {
   switch (object) {
     case 0:
     case "PT_UNKNOWN":
-      return PadType.PT_UNKNOWN;
+      return PadType.PT_UNKNOWN
     case 1:
     case "PT_PTH":
-      return PadType.PT_PTH;
+      return PadType.PT_PTH
     case 2:
     case "PT_SMD":
-      return PadType.PT_SMD;
+      return PadType.PT_SMD
     case 3:
     case "PT_EDGE_CONNECTOR":
-      return PadType.PT_EDGE_CONNECTOR;
+      return PadType.PT_EDGE_CONNECTOR
     case 4:
     case "PT_NPTH":
-      return PadType.PT_NPTH;
+      return PadType.PT_NPTH
     case -1:
     case "UNRECOGNIZED":
     default:
-      return PadType.UNRECOGNIZED;
+      return PadType.UNRECOGNIZED
   }
 }
 
 export function padTypeToJSON(object: PadType): string {
   switch (object) {
     case PadType.PT_UNKNOWN:
-      return "PT_UNKNOWN";
+      return "PT_UNKNOWN"
     case PadType.PT_PTH:
-      return "PT_PTH";
+      return "PT_PTH"
     case PadType.PT_SMD:
-      return "PT_SMD";
+      return "PT_SMD"
     case PadType.PT_EDGE_CONNECTOR:
-      return "PT_EDGE_CONNECTOR";
+      return "PT_EDGE_CONNECTOR"
     case PadType.PT_NPTH:
-      return "PT_NPTH";
+      return "PT_NPTH"
     case PadType.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1375,35 +1383,39 @@ export enum CustomPadShapeZoneFillStrategy {
   UNRECOGNIZED = -1,
 }
 
-export function customPadShapeZoneFillStrategyFromJSON(object: any): CustomPadShapeZoneFillStrategy {
+export function customPadShapeZoneFillStrategyFromJSON(
+  object: any,
+): CustomPadShapeZoneFillStrategy {
   switch (object) {
     case 0:
     case "CPSZ_UNKNOWN":
-      return CustomPadShapeZoneFillStrategy.CPSZ_UNKNOWN;
+      return CustomPadShapeZoneFillStrategy.CPSZ_UNKNOWN
     case 1:
     case "CPSZ_OUTLINE":
-      return CustomPadShapeZoneFillStrategy.CPSZ_OUTLINE;
+      return CustomPadShapeZoneFillStrategy.CPSZ_OUTLINE
     case 2:
     case "CPSZ_CONVEXHULL":
-      return CustomPadShapeZoneFillStrategy.CPSZ_CONVEXHULL;
+      return CustomPadShapeZoneFillStrategy.CPSZ_CONVEXHULL
     case -1:
     case "UNRECOGNIZED":
     default:
-      return CustomPadShapeZoneFillStrategy.UNRECOGNIZED;
+      return CustomPadShapeZoneFillStrategy.UNRECOGNIZED
   }
 }
 
-export function customPadShapeZoneFillStrategyToJSON(object: CustomPadShapeZoneFillStrategy): string {
+export function customPadShapeZoneFillStrategyToJSON(
+  object: CustomPadShapeZoneFillStrategy,
+): string {
   switch (object) {
     case CustomPadShapeZoneFillStrategy.CPSZ_UNKNOWN:
-      return "CPSZ_UNKNOWN";
+      return "CPSZ_UNKNOWN"
     case CustomPadShapeZoneFillStrategy.CPSZ_OUTLINE:
-      return "CPSZ_OUTLINE";
+      return "CPSZ_OUTLINE"
     case CustomPadShapeZoneFillStrategy.CPSZ_CONVEXHULL:
-      return "CPSZ_CONVEXHULL";
+      return "CPSZ_CONVEXHULL"
     case CustomPadShapeZoneFillStrategy.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1420,41 +1432,41 @@ export function zoneTypeFromJSON(object: any): ZoneType {
   switch (object) {
     case 0:
     case "ZT_UNKNOWN":
-      return ZoneType.ZT_UNKNOWN;
+      return ZoneType.ZT_UNKNOWN
     case 1:
     case "ZT_COPPER":
-      return ZoneType.ZT_COPPER;
+      return ZoneType.ZT_COPPER
     case 2:
     case "ZT_GRAPHICAL":
-      return ZoneType.ZT_GRAPHICAL;
+      return ZoneType.ZT_GRAPHICAL
     case 3:
     case "ZT_RULE_AREA":
-      return ZoneType.ZT_RULE_AREA;
+      return ZoneType.ZT_RULE_AREA
     case 4:
     case "ZT_TEARDROP":
-      return ZoneType.ZT_TEARDROP;
+      return ZoneType.ZT_TEARDROP
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ZoneType.UNRECOGNIZED;
+      return ZoneType.UNRECOGNIZED
   }
 }
 
 export function zoneTypeToJSON(object: ZoneType): string {
   switch (object) {
     case ZoneType.ZT_UNKNOWN:
-      return "ZT_UNKNOWN";
+      return "ZT_UNKNOWN"
     case ZoneType.ZT_COPPER:
-      return "ZT_COPPER";
+      return "ZT_COPPER"
     case ZoneType.ZT_GRAPHICAL:
-      return "ZT_GRAPHICAL";
+      return "ZT_GRAPHICAL"
     case ZoneType.ZT_RULE_AREA:
-      return "ZT_RULE_AREA";
+      return "ZT_RULE_AREA"
     case ZoneType.ZT_TEARDROP:
-      return "ZT_TEARDROP";
+      return "ZT_TEARDROP"
     case ZoneType.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1471,41 +1483,41 @@ export function teardropTypeFromJSON(object: any): TeardropType {
   switch (object) {
     case 0:
     case "TDT_UNKNOWN":
-      return TeardropType.TDT_UNKNOWN;
+      return TeardropType.TDT_UNKNOWN
     case 1:
     case "TDT_NONE":
-      return TeardropType.TDT_NONE;
+      return TeardropType.TDT_NONE
     case 2:
     case "TDT_UNSPECIFIED":
-      return TeardropType.TDT_UNSPECIFIED;
+      return TeardropType.TDT_UNSPECIFIED
     case 3:
     case "TDT_VIA_PAD":
-      return TeardropType.TDT_VIA_PAD;
+      return TeardropType.TDT_VIA_PAD
     case 4:
     case "TDT_TRACK_END":
-      return TeardropType.TDT_TRACK_END;
+      return TeardropType.TDT_TRACK_END
     case -1:
     case "UNRECOGNIZED":
     default:
-      return TeardropType.UNRECOGNIZED;
+      return TeardropType.UNRECOGNIZED
   }
 }
 
 export function teardropTypeToJSON(object: TeardropType): string {
   switch (object) {
     case TeardropType.TDT_UNKNOWN:
-      return "TDT_UNKNOWN";
+      return "TDT_UNKNOWN"
     case TeardropType.TDT_NONE:
-      return "TDT_NONE";
+      return "TDT_NONE"
     case TeardropType.TDT_UNSPECIFIED:
-      return "TDT_UNSPECIFIED";
+      return "TDT_UNSPECIFIED"
     case TeardropType.TDT_VIA_PAD:
-      return "TDT_VIA_PAD";
+      return "TDT_VIA_PAD"
     case TeardropType.TDT_TRACK_END:
-      return "TDT_TRACK_END";
+      return "TDT_TRACK_END"
     case TeardropType.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1521,36 +1533,36 @@ export function islandRemovalModeFromJSON(object: any): IslandRemovalMode {
   switch (object) {
     case 0:
     case "IRM_UNKNOWN":
-      return IslandRemovalMode.IRM_UNKNOWN;
+      return IslandRemovalMode.IRM_UNKNOWN
     case 1:
     case "IRM_ALWAYS":
-      return IslandRemovalMode.IRM_ALWAYS;
+      return IslandRemovalMode.IRM_ALWAYS
     case 2:
     case "IRM_NEVER":
-      return IslandRemovalMode.IRM_NEVER;
+      return IslandRemovalMode.IRM_NEVER
     case 3:
     case "IRM_AREA":
-      return IslandRemovalMode.IRM_AREA;
+      return IslandRemovalMode.IRM_AREA
     case -1:
     case "UNRECOGNIZED":
     default:
-      return IslandRemovalMode.UNRECOGNIZED;
+      return IslandRemovalMode.UNRECOGNIZED
   }
 }
 
 export function islandRemovalModeToJSON(object: IslandRemovalMode): string {
   switch (object) {
     case IslandRemovalMode.IRM_UNKNOWN:
-      return "IRM_UNKNOWN";
+      return "IRM_UNKNOWN"
     case IslandRemovalMode.IRM_ALWAYS:
-      return "IRM_ALWAYS";
+      return "IRM_ALWAYS"
     case IslandRemovalMode.IRM_NEVER:
-      return "IRM_NEVER";
+      return "IRM_NEVER"
     case IslandRemovalMode.IRM_AREA:
-      return "IRM_AREA";
+      return "IRM_AREA"
     case IslandRemovalMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1565,31 +1577,31 @@ export function zoneFillModeFromJSON(object: any): ZoneFillMode {
   switch (object) {
     case 0:
     case "ZFM_UNKNOWN":
-      return ZoneFillMode.ZFM_UNKNOWN;
+      return ZoneFillMode.ZFM_UNKNOWN
     case 1:
     case "ZFM_SOLID":
-      return ZoneFillMode.ZFM_SOLID;
+      return ZoneFillMode.ZFM_SOLID
     case 2:
     case "ZFM_HATCHED":
-      return ZoneFillMode.ZFM_HATCHED;
+      return ZoneFillMode.ZFM_HATCHED
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ZoneFillMode.UNRECOGNIZED;
+      return ZoneFillMode.UNRECOGNIZED
   }
 }
 
 export function zoneFillModeToJSON(object: ZoneFillMode): string {
   switch (object) {
     case ZoneFillMode.ZFM_UNKNOWN:
-      return "ZFM_UNKNOWN";
+      return "ZFM_UNKNOWN"
     case ZoneFillMode.ZFM_SOLID:
-      return "ZFM_SOLID";
+      return "ZFM_SOLID"
     case ZoneFillMode.ZFM_HATCHED:
-      return "ZFM_HATCHED";
+      return "ZFM_HATCHED"
     case ZoneFillMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1606,41 +1618,41 @@ export function zoneHatchSmoothingFromJSON(object: any): ZoneHatchSmoothing {
   switch (object) {
     case 0:
     case "ZHS_UNKNOWN":
-      return ZoneHatchSmoothing.ZHS_UNKNOWN;
+      return ZoneHatchSmoothing.ZHS_UNKNOWN
     case 1:
     case "ZHS_NONE":
-      return ZoneHatchSmoothing.ZHS_NONE;
+      return ZoneHatchSmoothing.ZHS_NONE
     case 2:
     case "ZHS_FILLET":
-      return ZoneHatchSmoothing.ZHS_FILLET;
+      return ZoneHatchSmoothing.ZHS_FILLET
     case 3:
     case "ZHS_ARC_LOW_DEF":
-      return ZoneHatchSmoothing.ZHS_ARC_LOW_DEF;
+      return ZoneHatchSmoothing.ZHS_ARC_LOW_DEF
     case 4:
     case "ZHS_ARC_HIGH_DEF":
-      return ZoneHatchSmoothing.ZHS_ARC_HIGH_DEF;
+      return ZoneHatchSmoothing.ZHS_ARC_HIGH_DEF
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ZoneHatchSmoothing.UNRECOGNIZED;
+      return ZoneHatchSmoothing.UNRECOGNIZED
   }
 }
 
 export function zoneHatchSmoothingToJSON(object: ZoneHatchSmoothing): string {
   switch (object) {
     case ZoneHatchSmoothing.ZHS_UNKNOWN:
-      return "ZHS_UNKNOWN";
+      return "ZHS_UNKNOWN"
     case ZoneHatchSmoothing.ZHS_NONE:
-      return "ZHS_NONE";
+      return "ZHS_NONE"
     case ZoneHatchSmoothing.ZHS_FILLET:
-      return "ZHS_FILLET";
+      return "ZHS_FILLET"
     case ZoneHatchSmoothing.ZHS_ARC_LOW_DEF:
-      return "ZHS_ARC_LOW_DEF";
+      return "ZHS_ARC_LOW_DEF"
     case ZoneHatchSmoothing.ZHS_ARC_HIGH_DEF:
-      return "ZHS_ARC_HIGH_DEF";
+      return "ZHS_ARC_HIGH_DEF"
     case ZoneHatchSmoothing.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1651,35 +1663,39 @@ export enum ZoneHatchFillBorderMode {
   UNRECOGNIZED = -1,
 }
 
-export function zoneHatchFillBorderModeFromJSON(object: any): ZoneHatchFillBorderMode {
+export function zoneHatchFillBorderModeFromJSON(
+  object: any,
+): ZoneHatchFillBorderMode {
   switch (object) {
     case 0:
     case "ZHFBM_UNKNOWN":
-      return ZoneHatchFillBorderMode.ZHFBM_UNKNOWN;
+      return ZoneHatchFillBorderMode.ZHFBM_UNKNOWN
     case 1:
     case "ZHFBM_USE_MIN_ZONE_THICKNESS":
-      return ZoneHatchFillBorderMode.ZHFBM_USE_MIN_ZONE_THICKNESS;
+      return ZoneHatchFillBorderMode.ZHFBM_USE_MIN_ZONE_THICKNESS
     case 2:
     case "ZHFBM_USE_HATCH_THICKNESS":
-      return ZoneHatchFillBorderMode.ZHFBM_USE_HATCH_THICKNESS;
+      return ZoneHatchFillBorderMode.ZHFBM_USE_HATCH_THICKNESS
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ZoneHatchFillBorderMode.UNRECOGNIZED;
+      return ZoneHatchFillBorderMode.UNRECOGNIZED
   }
 }
 
-export function zoneHatchFillBorderModeToJSON(object: ZoneHatchFillBorderMode): string {
+export function zoneHatchFillBorderModeToJSON(
+  object: ZoneHatchFillBorderMode,
+): string {
   switch (object) {
     case ZoneHatchFillBorderMode.ZHFBM_UNKNOWN:
-      return "ZHFBM_UNKNOWN";
+      return "ZHFBM_UNKNOWN"
     case ZoneHatchFillBorderMode.ZHFBM_USE_MIN_ZONE_THICKNESS:
-      return "ZHFBM_USE_MIN_ZONE_THICKNESS";
+      return "ZHFBM_USE_MIN_ZONE_THICKNESS"
     case ZoneHatchFillBorderMode.ZHFBM_USE_HATCH_THICKNESS:
-      return "ZHFBM_USE_HATCH_THICKNESS";
+      return "ZHFBM_USE_HATCH_THICKNESS"
     case ZoneHatchFillBorderMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1692,45 +1708,49 @@ export enum PlacementRuleSourceType {
   UNRECOGNIZED = -1,
 }
 
-export function placementRuleSourceTypeFromJSON(object: any): PlacementRuleSourceType {
+export function placementRuleSourceTypeFromJSON(
+  object: any,
+): PlacementRuleSourceType {
   switch (object) {
     case 0:
     case "PRST_UNKNOWN":
-      return PlacementRuleSourceType.PRST_UNKNOWN;
+      return PlacementRuleSourceType.PRST_UNKNOWN
     case 1:
     case "PRST_SHEET_NAME":
-      return PlacementRuleSourceType.PRST_SHEET_NAME;
+      return PlacementRuleSourceType.PRST_SHEET_NAME
     case 2:
     case "PRST_COMPONENT_CLASS":
-      return PlacementRuleSourceType.PRST_COMPONENT_CLASS;
+      return PlacementRuleSourceType.PRST_COMPONENT_CLASS
     case 3:
     case "PRST_GROUP":
-      return PlacementRuleSourceType.PRST_GROUP;
+      return PlacementRuleSourceType.PRST_GROUP
     case 4:
     case "PRST_DESIGN_BLOCK":
-      return PlacementRuleSourceType.PRST_DESIGN_BLOCK;
+      return PlacementRuleSourceType.PRST_DESIGN_BLOCK
     case -1:
     case "UNRECOGNIZED":
     default:
-      return PlacementRuleSourceType.UNRECOGNIZED;
+      return PlacementRuleSourceType.UNRECOGNIZED
   }
 }
 
-export function placementRuleSourceTypeToJSON(object: PlacementRuleSourceType): string {
+export function placementRuleSourceTypeToJSON(
+  object: PlacementRuleSourceType,
+): string {
   switch (object) {
     case PlacementRuleSourceType.PRST_UNKNOWN:
-      return "PRST_UNKNOWN";
+      return "PRST_UNKNOWN"
     case PlacementRuleSourceType.PRST_SHEET_NAME:
-      return "PRST_SHEET_NAME";
+      return "PRST_SHEET_NAME"
     case PlacementRuleSourceType.PRST_COMPONENT_CLASS:
-      return "PRST_COMPONENT_CLASS";
+      return "PRST_COMPONENT_CLASS"
     case PlacementRuleSourceType.PRST_GROUP:
-      return "PRST_GROUP";
+      return "PRST_GROUP"
     case PlacementRuleSourceType.PRST_DESIGN_BLOCK:
-      return "PRST_DESIGN_BLOCK";
+      return "PRST_DESIGN_BLOCK"
     case PlacementRuleSourceType.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1747,41 +1767,41 @@ export function zoneBorderStyleFromJSON(object: any): ZoneBorderStyle {
   switch (object) {
     case 0:
     case "ZBS_UNKNOWN":
-      return ZoneBorderStyle.ZBS_UNKNOWN;
+      return ZoneBorderStyle.ZBS_UNKNOWN
     case 1:
     case "ZBS_SOLID":
-      return ZoneBorderStyle.ZBS_SOLID;
+      return ZoneBorderStyle.ZBS_SOLID
     case 2:
     case "ZBS_DIAGONAL_FULL":
-      return ZoneBorderStyle.ZBS_DIAGONAL_FULL;
+      return ZoneBorderStyle.ZBS_DIAGONAL_FULL
     case 3:
     case "ZBS_DIAGONAL_EDGE":
-      return ZoneBorderStyle.ZBS_DIAGONAL_EDGE;
+      return ZoneBorderStyle.ZBS_DIAGONAL_EDGE
     case 4:
     case "ZBS_INVISIBLE":
-      return ZoneBorderStyle.ZBS_INVISIBLE;
+      return ZoneBorderStyle.ZBS_INVISIBLE
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ZoneBorderStyle.UNRECOGNIZED;
+      return ZoneBorderStyle.UNRECOGNIZED
   }
 }
 
 export function zoneBorderStyleToJSON(object: ZoneBorderStyle): string {
   switch (object) {
     case ZoneBorderStyle.ZBS_UNKNOWN:
-      return "ZBS_UNKNOWN";
+      return "ZBS_UNKNOWN"
     case ZoneBorderStyle.ZBS_SOLID:
-      return "ZBS_SOLID";
+      return "ZBS_SOLID"
     case ZoneBorderStyle.ZBS_DIAGONAL_FULL:
-      return "ZBS_DIAGONAL_FULL";
+      return "ZBS_DIAGONAL_FULL"
     case ZoneBorderStyle.ZBS_DIAGONAL_EDGE:
-      return "ZBS_DIAGONAL_EDGE";
+      return "ZBS_DIAGONAL_EDGE"
     case ZoneBorderStyle.ZBS_INVISIBLE:
-      return "ZBS_INVISIBLE";
+      return "ZBS_INVISIBLE"
     case ZoneBorderStyle.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1795,45 +1815,49 @@ export enum DimensionTextBorderStyle {
   UNRECOGNIZED = -1,
 }
 
-export function dimensionTextBorderStyleFromJSON(object: any): DimensionTextBorderStyle {
+export function dimensionTextBorderStyleFromJSON(
+  object: any,
+): DimensionTextBorderStyle {
   switch (object) {
     case 0:
     case "DTBS_UNKNOWN":
-      return DimensionTextBorderStyle.DTBS_UNKNOWN;
+      return DimensionTextBorderStyle.DTBS_UNKNOWN
     case 1:
     case "DTBS_NONE":
-      return DimensionTextBorderStyle.DTBS_NONE;
+      return DimensionTextBorderStyle.DTBS_NONE
     case 2:
     case "DTBS_RECTANGLE":
-      return DimensionTextBorderStyle.DTBS_RECTANGLE;
+      return DimensionTextBorderStyle.DTBS_RECTANGLE
     case 3:
     case "DTBS_CIRCLE":
-      return DimensionTextBorderStyle.DTBS_CIRCLE;
+      return DimensionTextBorderStyle.DTBS_CIRCLE
     case 4:
     case "DTBS_ROUNDRECT":
-      return DimensionTextBorderStyle.DTBS_ROUNDRECT;
+      return DimensionTextBorderStyle.DTBS_ROUNDRECT
     case -1:
     case "UNRECOGNIZED":
     default:
-      return DimensionTextBorderStyle.UNRECOGNIZED;
+      return DimensionTextBorderStyle.UNRECOGNIZED
   }
 }
 
-export function dimensionTextBorderStyleToJSON(object: DimensionTextBorderStyle): string {
+export function dimensionTextBorderStyleToJSON(
+  object: DimensionTextBorderStyle,
+): string {
   switch (object) {
     case DimensionTextBorderStyle.DTBS_UNKNOWN:
-      return "DTBS_UNKNOWN";
+      return "DTBS_UNKNOWN"
     case DimensionTextBorderStyle.DTBS_NONE:
-      return "DTBS_NONE";
+      return "DTBS_NONE"
     case DimensionTextBorderStyle.DTBS_RECTANGLE:
-      return "DTBS_RECTANGLE";
+      return "DTBS_RECTANGLE"
     case DimensionTextBorderStyle.DTBS_CIRCLE:
-      return "DTBS_CIRCLE";
+      return "DTBS_CIRCLE"
     case DimensionTextBorderStyle.DTBS_ROUNDRECT:
-      return "DTBS_ROUNDRECT";
+      return "DTBS_ROUNDRECT"
     case DimensionTextBorderStyle.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1849,36 +1873,36 @@ export function dimensionUnitFormatFromJSON(object: any): DimensionUnitFormat {
   switch (object) {
     case 0:
     case "DUF_UNKNOWN":
-      return DimensionUnitFormat.DUF_UNKNOWN;
+      return DimensionUnitFormat.DUF_UNKNOWN
     case 1:
     case "DUF_NO_SUFFIX":
-      return DimensionUnitFormat.DUF_NO_SUFFIX;
+      return DimensionUnitFormat.DUF_NO_SUFFIX
     case 2:
     case "DUF_BARE_SUFFIX":
-      return DimensionUnitFormat.DUF_BARE_SUFFIX;
+      return DimensionUnitFormat.DUF_BARE_SUFFIX
     case 3:
     case "DUF_PAREN_SUFFIX":
-      return DimensionUnitFormat.DUF_PAREN_SUFFIX;
+      return DimensionUnitFormat.DUF_PAREN_SUFFIX
     case -1:
     case "UNRECOGNIZED":
     default:
-      return DimensionUnitFormat.UNRECOGNIZED;
+      return DimensionUnitFormat.UNRECOGNIZED
   }
 }
 
 export function dimensionUnitFormatToJSON(object: DimensionUnitFormat): string {
   switch (object) {
     case DimensionUnitFormat.DUF_UNKNOWN:
-      return "DUF_UNKNOWN";
+      return "DUF_UNKNOWN"
     case DimensionUnitFormat.DUF_NO_SUFFIX:
-      return "DUF_NO_SUFFIX";
+      return "DUF_NO_SUFFIX"
     case DimensionUnitFormat.DUF_BARE_SUFFIX:
-      return "DUF_BARE_SUFFIX";
+      return "DUF_BARE_SUFFIX"
     case DimensionUnitFormat.DUF_PAREN_SUFFIX:
-      return "DUF_PAREN_SUFFIX";
+      return "DUF_PAREN_SUFFIX"
     case DimensionUnitFormat.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1889,35 +1913,39 @@ export enum DimensionArrowDirection {
   UNRECOGNIZED = -1,
 }
 
-export function dimensionArrowDirectionFromJSON(object: any): DimensionArrowDirection {
+export function dimensionArrowDirectionFromJSON(
+  object: any,
+): DimensionArrowDirection {
   switch (object) {
     case 0:
     case "DAD_UNKNOWN":
-      return DimensionArrowDirection.DAD_UNKNOWN;
+      return DimensionArrowDirection.DAD_UNKNOWN
     case 1:
     case "DAD_INWARD":
-      return DimensionArrowDirection.DAD_INWARD;
+      return DimensionArrowDirection.DAD_INWARD
     case 2:
     case "DAD_OUTWARD":
-      return DimensionArrowDirection.DAD_OUTWARD;
+      return DimensionArrowDirection.DAD_OUTWARD
     case -1:
     case "UNRECOGNIZED":
     default:
-      return DimensionArrowDirection.UNRECOGNIZED;
+      return DimensionArrowDirection.UNRECOGNIZED
   }
 }
 
-export function dimensionArrowDirectionToJSON(object: DimensionArrowDirection): string {
+export function dimensionArrowDirectionToJSON(
+  object: DimensionArrowDirection,
+): string {
   switch (object) {
     case DimensionArrowDirection.DAD_UNKNOWN:
-      return "DAD_UNKNOWN";
+      return "DAD_UNKNOWN"
     case DimensionArrowDirection.DAD_INWARD:
-      return "DAD_INWARD";
+      return "DAD_INWARD"
     case DimensionArrowDirection.DAD_OUTWARD:
-      return "DAD_OUTWARD";
+      return "DAD_OUTWARD"
     case DimensionArrowDirection.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -1950,71 +1978,71 @@ export function dimensionPrecisionFromJSON(object: any): DimensionPrecision {
   switch (object) {
     case 0:
     case "DP_UNKNOWN":
-      return DimensionPrecision.DP_UNKNOWN;
+      return DimensionPrecision.DP_UNKNOWN
     case 1:
     case "DP_FIXED_0":
-      return DimensionPrecision.DP_FIXED_0;
+      return DimensionPrecision.DP_FIXED_0
     case 2:
     case "DP_FIXED_1":
-      return DimensionPrecision.DP_FIXED_1;
+      return DimensionPrecision.DP_FIXED_1
     case 3:
     case "DP_FIXED_2":
-      return DimensionPrecision.DP_FIXED_2;
+      return DimensionPrecision.DP_FIXED_2
     case 4:
     case "DP_FIXED_3":
-      return DimensionPrecision.DP_FIXED_3;
+      return DimensionPrecision.DP_FIXED_3
     case 5:
     case "DP_FIXED_4":
-      return DimensionPrecision.DP_FIXED_4;
+      return DimensionPrecision.DP_FIXED_4
     case 6:
     case "DP_FIXED_5":
-      return DimensionPrecision.DP_FIXED_5;
+      return DimensionPrecision.DP_FIXED_5
     case 7:
     case "DP_SCALED_IN_2":
-      return DimensionPrecision.DP_SCALED_IN_2;
+      return DimensionPrecision.DP_SCALED_IN_2
     case 8:
     case "DP_SCALED_IN_3":
-      return DimensionPrecision.DP_SCALED_IN_3;
+      return DimensionPrecision.DP_SCALED_IN_3
     case 9:
     case "DP_SCALED_IN_4":
-      return DimensionPrecision.DP_SCALED_IN_4;
+      return DimensionPrecision.DP_SCALED_IN_4
     case 10:
     case "DP_SCALED_IN_5":
-      return DimensionPrecision.DP_SCALED_IN_5;
+      return DimensionPrecision.DP_SCALED_IN_5
     case -1:
     case "UNRECOGNIZED":
     default:
-      return DimensionPrecision.UNRECOGNIZED;
+      return DimensionPrecision.UNRECOGNIZED
   }
 }
 
 export function dimensionPrecisionToJSON(object: DimensionPrecision): string {
   switch (object) {
     case DimensionPrecision.DP_UNKNOWN:
-      return "DP_UNKNOWN";
+      return "DP_UNKNOWN"
     case DimensionPrecision.DP_FIXED_0:
-      return "DP_FIXED_0";
+      return "DP_FIXED_0"
     case DimensionPrecision.DP_FIXED_1:
-      return "DP_FIXED_1";
+      return "DP_FIXED_1"
     case DimensionPrecision.DP_FIXED_2:
-      return "DP_FIXED_2";
+      return "DP_FIXED_2"
     case DimensionPrecision.DP_FIXED_3:
-      return "DP_FIXED_3";
+      return "DP_FIXED_3"
     case DimensionPrecision.DP_FIXED_4:
-      return "DP_FIXED_4";
+      return "DP_FIXED_4"
     case DimensionPrecision.DP_FIXED_5:
-      return "DP_FIXED_5";
+      return "DP_FIXED_5"
     case DimensionPrecision.DP_SCALED_IN_2:
-      return "DP_SCALED_IN_2";
+      return "DP_SCALED_IN_2"
     case DimensionPrecision.DP_SCALED_IN_3:
-      return "DP_SCALED_IN_3";
+      return "DP_SCALED_IN_3"
     case DimensionPrecision.DP_SCALED_IN_4:
-      return "DP_SCALED_IN_4";
+      return "DP_SCALED_IN_4"
     case DimensionPrecision.DP_SCALED_IN_5:
-      return "DP_SCALED_IN_5";
+      return "DP_SCALED_IN_5"
     case DimensionPrecision.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -2026,40 +2054,44 @@ export enum DimensionTextPosition {
   UNRECOGNIZED = -1,
 }
 
-export function dimensionTextPositionFromJSON(object: any): DimensionTextPosition {
+export function dimensionTextPositionFromJSON(
+  object: any,
+): DimensionTextPosition {
   switch (object) {
     case 0:
     case "DTP_UNKNOWN":
-      return DimensionTextPosition.DTP_UNKNOWN;
+      return DimensionTextPosition.DTP_UNKNOWN
     case 1:
     case "DTP_OUTSIDE":
-      return DimensionTextPosition.DTP_OUTSIDE;
+      return DimensionTextPosition.DTP_OUTSIDE
     case 2:
     case "DTP_INLINE":
-      return DimensionTextPosition.DTP_INLINE;
+      return DimensionTextPosition.DTP_INLINE
     case 3:
     case "DTP_MANUAL":
-      return DimensionTextPosition.DTP_MANUAL;
+      return DimensionTextPosition.DTP_MANUAL
     case -1:
     case "UNRECOGNIZED":
     default:
-      return DimensionTextPosition.UNRECOGNIZED;
+      return DimensionTextPosition.UNRECOGNIZED
   }
 }
 
-export function dimensionTextPositionToJSON(object: DimensionTextPosition): string {
+export function dimensionTextPositionToJSON(
+  object: DimensionTextPosition,
+): string {
   switch (object) {
     case DimensionTextPosition.DTP_UNKNOWN:
-      return "DTP_UNKNOWN";
+      return "DTP_UNKNOWN"
     case DimensionTextPosition.DTP_OUTSIDE:
-      return "DTP_OUTSIDE";
+      return "DTP_OUTSIDE"
     case DimensionTextPosition.DTP_INLINE:
-      return "DTP_INLINE";
+      return "DTP_INLINE"
     case DimensionTextPosition.DTP_MANUAL:
-      return "DTP_MANUAL";
+      return "DTP_MANUAL"
     case DimensionTextPosition.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -2076,41 +2108,41 @@ export function dimensionUnitFromJSON(object: any): DimensionUnit {
   switch (object) {
     case 0:
     case "DU_UNKNOWN":
-      return DimensionUnit.DU_UNKNOWN;
+      return DimensionUnit.DU_UNKNOWN
     case 1:
     case "DU_INCHES":
-      return DimensionUnit.DU_INCHES;
+      return DimensionUnit.DU_INCHES
     case 2:
     case "DU_MILS":
-      return DimensionUnit.DU_MILS;
+      return DimensionUnit.DU_MILS
     case 3:
     case "DU_MILLIMETERS":
-      return DimensionUnit.DU_MILLIMETERS;
+      return DimensionUnit.DU_MILLIMETERS
     case 4:
     case "DU_AUTOMATIC":
-      return DimensionUnit.DU_AUTOMATIC;
+      return DimensionUnit.DU_AUTOMATIC
     case -1:
     case "UNRECOGNIZED":
     default:
-      return DimensionUnit.UNRECOGNIZED;
+      return DimensionUnit.UNRECOGNIZED
   }
 }
 
 export function dimensionUnitToJSON(object: DimensionUnit): string {
   switch (object) {
     case DimensionUnit.DU_UNKNOWN:
-      return "DU_UNKNOWN";
+      return "DU_UNKNOWN"
     case DimensionUnit.DU_INCHES:
-      return "DU_INCHES";
+      return "DU_INCHES"
     case DimensionUnit.DU_MILS:
-      return "DU_MILS";
+      return "DU_MILS"
     case DimensionUnit.DU_MILLIMETERS:
-      return "DU_MILLIMETERS";
+      return "DU_MILLIMETERS"
     case DimensionUnit.DU_AUTOMATIC:
-      return "DU_AUTOMATIC";
+      return "DU_AUTOMATIC"
     case DimensionUnit.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -2122,66 +2154,68 @@ export enum FootprintMountingStyle {
   UNRECOGNIZED = -1,
 }
 
-export function footprintMountingStyleFromJSON(object: any): FootprintMountingStyle {
+export function footprintMountingStyleFromJSON(
+  object: any,
+): FootprintMountingStyle {
   switch (object) {
     case 0:
     case "FMS_UNKNOWN":
-      return FootprintMountingStyle.FMS_UNKNOWN;
+      return FootprintMountingStyle.FMS_UNKNOWN
     case 1:
     case "FMS_THROUGH_HOLE":
-      return FootprintMountingStyle.FMS_THROUGH_HOLE;
+      return FootprintMountingStyle.FMS_THROUGH_HOLE
     case 2:
     case "FMS_SMD":
-      return FootprintMountingStyle.FMS_SMD;
+      return FootprintMountingStyle.FMS_SMD
     case 3:
     case "FMS_UNSPECIFIED":
-      return FootprintMountingStyle.FMS_UNSPECIFIED;
+      return FootprintMountingStyle.FMS_UNSPECIFIED
     case -1:
     case "UNRECOGNIZED":
     default:
-      return FootprintMountingStyle.UNRECOGNIZED;
+      return FootprintMountingStyle.UNRECOGNIZED
   }
 }
 
-export function footprintMountingStyleToJSON(object: FootprintMountingStyle): string {
+export function footprintMountingStyleToJSON(
+  object: FootprintMountingStyle,
+): string {
   switch (object) {
     case FootprintMountingStyle.FMS_UNKNOWN:
-      return "FMS_UNKNOWN";
+      return "FMS_UNKNOWN"
     case FootprintMountingStyle.FMS_THROUGH_HOLE:
-      return "FMS_THROUGH_HOLE";
+      return "FMS_THROUGH_HOLE"
     case FootprintMountingStyle.FMS_SMD:
-      return "FMS_SMD";
+      return "FMS_SMD"
     case FootprintMountingStyle.FMS_UNSPECIFIED:
-      return "FMS_UNSPECIFIED";
+      return "FMS_UNSPECIFIED"
     case FootprintMountingStyle.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
 export interface NetCode {
-  value: number;
+  value: number
 }
 
 /** Describes a copper item's net */
 export interface Net {
   /** A unique code representing this net */
-  code:
-    | NetCode
-    | undefined;
+  code: NetCode | undefined
   /** Human-readable net name */
-  name: string;
+  name: string
 }
 
 /** Represents a track segment on a board */
 export interface Track {
-  id: KIID | undefined;
-  start: Vector2 | undefined;
-  end: Vector2 | undefined;
-  width: Distance | undefined;
-  locked: LockedState;
-  layer: BoardLayer;
-  net: Net | undefined;
+  id: KIID | undefined
+  start: Vector2 | undefined
+  end: Vector2 | undefined
+  width: Distance | undefined
+  locked: LockedState
+  layer: BoardLayer
+  net: Net | undefined
 }
 
 /**
@@ -2190,378 +2224,324 @@ export interface Track {
  * All other values (center point, angles, etc) are inferred.
  */
 export interface Arc {
-  id: KIID | undefined;
-  start:
-    | Vector2
-    | undefined;
+  id: KIID | undefined
+  start: Vector2 | undefined
   /** Arc midpoint */
-  mid: Vector2 | undefined;
-  end: Vector2 | undefined;
-  width: Distance | undefined;
-  locked: LockedState;
-  layer: BoardLayer;
-  net: Net | undefined;
+  mid: Vector2 | undefined
+  end: Vector2 | undefined
+  width: Distance | undefined
+  locked: LockedState
+  layer: BoardLayer
+  net: Net | undefined
 }
 
 /** Which corners are chamfered in a PSS_CHAMFEREDRECT */
 export interface ChamferedRectCorners {
-  topLeft: boolean;
-  topRight: boolean;
-  bottomLeft: boolean;
-  bottomRight: boolean;
+  topLeft: boolean
+  topRight: boolean
+  bottomLeft: boolean
+  bottomRight: boolean
 }
 
 /** Controls for how copper zones connect to a pad */
 export interface ZoneConnectionSettings {
-  zoneConnection: ZoneConnectionStyle;
-  thermalSpokes: ThermalSpokeSettings | undefined;
+  zoneConnection: ZoneConnectionStyle
+  thermalSpokes: ThermalSpokeSettings | undefined
 }
 
 export interface SolderMaskOverrides {
   /** Solder mask expansion/contraction */
-  solderMaskMargin: Distance | undefined;
+  solderMaskMargin: Distance | undefined
 }
 
 export interface SolderPasteOverrides {
   /** Solder paste expansion/contraction */
-  solderPasteMargin:
-    | Distance
-    | undefined;
+  solderPasteMargin: Distance | undefined
   /** Solder paste expansion/contraction ratio */
-  solderPasteMarginRatio: Ratio | undefined;
+  solderPasteMarginRatio: Ratio | undefined
 }
 
 /** The defintion of a padstack on a single layer */
 export interface PadStackLayer {
   /** The board layer of this padstack entry.  For Front/Inner/Back padstacks, In1_Cu is used to represent inner layers. */
-  layer: BoardLayer;
+  layer: BoardLayer
   /** The shape of the pad on this layer */
-  shape: PadStackShape;
+  shape: PadStackShape
   /** The size (x and y) of the shape on this layer */
-  size:
-    | Vector2
-    | undefined;
+  size: Vector2 | undefined
   /**
    * How much to round the corners of the shape by, as a fraction of min(size.x, size.y)
    * Only used for PSS_ROUNDRECT or PSS_CHAMFEREDRECT
    */
-  cornerRoundingRatio: number;
+  cornerRoundingRatio: number
   /**
    * How much to round the corners of the shape by, as a fraction of min(size.x, size.y)
    * Only used for PSS_CHAMFEREDRECT
    */
-  chamferRatio: number;
-  chamferedCorners: ChamferedRectCorners | undefined;
-  customShapes: BoardGraphicShape[];
+  chamferRatio: number
+  chamferedCorners: ChamferedRectCorners | undefined
+  customShapes: BoardGraphicShape[]
   /** If shape == PSS_CUSTOM, defines the shape of the anchor (only PSS_CIRCLE and PSS_RECTANGLE supported at present) */
-  customAnchorShape: PadStackShape;
+  customAnchorShape: PadStackShape
   /** Reserved for future use -- at the moment, zone connection settings are not per-layer */
-  zoneSettings:
-    | ZoneConnectionSettings
-    | undefined;
+  zoneSettings: ZoneConnectionSettings | undefined
   /**
    * The difference in side length between the short and long pads in a trapezoid.  Only one of x or y may be nonzero.
    * Only used for PSS_TRAPEZOID
    */
-  trapezoidDelta:
-    | Vector2
-    | undefined;
+  trapezoidDelta: Vector2 | undefined
   /** The offset of the center of this shape from the center of the pad (which is defined as the hole center) */
-  offset: Vector2 | undefined;
+  offset: Vector2 | undefined
 }
 
 /** Properties for the outer technical layers of a padstack on the top or bottom of the stack */
 export interface PadStackOuterLayer {
-  solderMaskMode: SolderMaskMode;
-  solderPasteMode: SolderPasteMode;
+  solderMaskMode: SolderMaskMode
+  solderPasteMode: SolderPasteMode
   /** NOTE: At present, KiCad does not support different solder mask expansion settings for the top and bottom layers */
-  solderMaskSettings:
-    | SolderMaskOverrides
-    | undefined;
+  solderMaskSettings: SolderMaskOverrides | undefined
   /** NOTE: At present, KiCad does not support different solder paste expansion settings for the top and bottom layers */
-  solderPasteSettings: SolderPasteOverrides | undefined;
-  pluggingMode: ViaPluggingMode;
-  coveringMode: ViaCoveringMode;
+  solderPasteSettings: SolderPasteOverrides | undefined
+  pluggingMode: ViaPluggingMode
+  coveringMode: ViaCoveringMode
 }
 
 export interface DrillProperties {
   /** Lowest (closest to F_Cu) layer this drill exists on. */
-  startLayer: BoardLayer;
+  startLayer: BoardLayer
   /** Highest (closest to B_Cu) layer this drill exists on. */
-  endLayer: BoardLayer;
+  endLayer: BoardLayer
   /**
    * The diameter, in x and y, of the pad's drilled hole, if this pad has a hole.
    * x and y will be the same value if the hole is round.
    */
-  diameter: Vector2 | undefined;
-  shape: DrillShape;
-  capped: ViaDrillCappingMode;
-  filled: ViaDrillFillingMode;
+  diameter: Vector2 | undefined
+  shape: DrillShape
+  capped: ViaDrillCappingMode
+  filled: ViaDrillFillingMode
 }
 
 export interface PostMachiningProperties {
-  mode: ViaDrillPostMachiningMode;
-  size: number;
-  depth: number;
-  angle: number;
+  mode: ViaDrillPostMachiningMode
+  size: number
+  depth: number
+  angle: number
 }
 
 /** A pad stack definition for a multilayer pad or via. */
 export interface PadStack {
   /** What type of pad stack this represents. */
-  type: PadStackType;
+  type: PadStackType
   /** The set of board layers this padstack has a definition for */
-  layers: BoardLayer[];
+  layers: BoardLayer[]
   /** Properties of the drilled hole in this padstack, if it has one */
-  drill:
-    | DrillProperties
-    | undefined;
+  drill: DrillProperties | undefined
   /** How to treat pad shapes on unconnected layers. */
-  unconnectedLayerRemoval: UnconnectedLayerRemoval;
-  copperLayers: PadStackLayer[];
+  unconnectedLayerRemoval: UnconnectedLayerRemoval
+  copperLayers: PadStackLayer[]
   /** The overall rotation of this padstack (affects all layers) */
-  angle:
-    | Angle
-    | undefined;
+  angle: Angle | undefined
   /** Solder mask and paste settings for the front */
-  frontOuterLayers:
-    | PadStackOuterLayer
-    | undefined;
+  frontOuterLayers: PadStackOuterLayer | undefined
   /** Solder mask and paste settings for the back */
-  backOuterLayers:
-    | PadStackOuterLayer
-    | undefined;
+  backOuterLayers: PadStackOuterLayer | undefined
   /** Controls for how copper zones connect to the padstack */
-  zoneSettings:
-    | ZoneConnectionSettings
-    | undefined;
+  zoneSettings: ZoneConnectionSettings | undefined
   /** Optional secondary drill hit for backdrilling */
-  secondaryDrill:
-    | DrillProperties
-    | undefined;
+  secondaryDrill: DrillProperties | undefined
   /** Optional tertiary drill hit for backdrilling */
-  tertiaryDrill: DrillProperties | undefined;
-  frontPostMachining: PostMachiningProperties | undefined;
-  backPostMachining: PostMachiningProperties | undefined;
+  tertiaryDrill: DrillProperties | undefined
+  frontPostMachining: PostMachiningProperties | undefined
+  backPostMachining: PostMachiningProperties | undefined
 }
 
 /** Represents a via */
 export interface Via {
   /** The unique identifier of the via */
-  id:
-    | KIID
-    | undefined;
+  id: KIID | undefined
   /** The location of the via's center point */
-  position:
-    | Vector2
-    | undefined;
+  position: Vector2 | undefined
   /** The pad stack definition for this via. */
-  padStack: PadStack | undefined;
-  locked: LockedState;
-  net: Net | undefined;
-  type: ViaType;
+  padStack: PadStack | undefined
+  locked: LockedState
+  net: Net | undefined
+  type: ViaType
 }
 
 export interface BoardGraphicShape {
-  shape: GraphicShape | undefined;
-  layer: BoardLayer;
-  net: Net | undefined;
-  id: KIID | undefined;
-  locked: LockedState;
+  shape: GraphicShape | undefined
+  layer: BoardLayer
+  net: Net | undefined
+  id: KIID | undefined
+  locked: LockedState
 }
 
 /** A board-specific text object, existing on a board layer */
 export interface BoardText {
-  id: KIID | undefined;
-  text: Text | undefined;
-  layer: BoardLayer;
-  knockout: boolean;
-  locked: LockedState;
+  id: KIID | undefined
+  text: Text | undefined
+  layer: BoardLayer
+  knockout: boolean
+  locked: LockedState
 }
 
 /** A board-specific textbox, existing on a board layer */
 export interface BoardTextBox {
-  id: KIID | undefined;
-  textbox: TextBox | undefined;
-  layer: BoardLayer;
-  locked: LockedState;
+  id: KIID | undefined
+  textbox: TextBox | undefined
+  layer: BoardLayer
+  locked: LockedState
 }
 
 export interface ThermalSpokeSettings {
-  width: Distance | undefined;
-  angle: Angle | undefined;
-  gap: Distance | undefined;
+  width: Distance | undefined
+  angle: Angle | undefined
+  gap: Distance | undefined
 }
 
 export interface SymbolPinInfo {
   /** The pin name for the associated symbol pin, if one exists */
-  name: string;
+  name: string
   /** The electrical type of the associated symbol pin, if one exists (EPT_UNKNOWN if not) */
-  type: ElectricalPinType;
+  type: ElectricalPinType
   /** True if the pin is attached to a no-connect marker in the schematic */
-  noConnect: boolean;
+  noConnect: boolean
 }
 
 export interface Pad {
-  id: KIID | undefined;
-  locked: LockedState;
-  number: string;
-  net: Net | undefined;
-  type: PadType;
-  padStack:
-    | PadStack
-    | undefined;
+  id: KIID | undefined
+  locked: LockedState
+  number: string
+  net: Net | undefined
+  type: PadType
+  padStack: PadStack | undefined
   /** A pad's position is always relative to the parent footprint's origin */
-  position:
-    | Vector2
-    | undefined;
+  position: Vector2 | undefined
   /** Copper-to-copper clearance override */
-  copperClearanceOverride:
-    | Distance
-    | undefined;
+  copperClearanceOverride: Distance | undefined
   /** Since: 9.0.4 */
-  padToDieLength:
-    | Distance
-    | undefined;
+  padToDieLength: Distance | undefined
   /**
    * Information about the associated symbol pin, if one exists
    * Since: 9.0.7
    */
-  symbolPin:
-    | SymbolPinInfo
-    | undefined;
+  symbolPin: SymbolPinInfo | undefined
   /** Since: 10.0.0 */
-  padToDieDelay: Time | undefined;
+  padToDieDelay: Time | undefined
 }
 
 export interface HatchFillSettings {
-  thickness: Distance | undefined;
-  gap: Distance | undefined;
-  orientation: Angle | undefined;
-  hatchSmoothingRatio: number;
-  hatchHoleMinAreaRatio: number;
-  borderMode: ZoneHatchFillBorderMode;
+  thickness: Distance | undefined
+  gap: Distance | undefined
+  orientation: Angle | undefined
+  hatchSmoothingRatio: number
+  hatchHoleMinAreaRatio: number
+  borderMode: ZoneHatchFillBorderMode
 }
 
 export interface TeardropSettings {
-  type: TeardropType;
+  type: TeardropType
 }
 
 export interface CopperZoneSettings {
-  connection: ZoneConnectionSettings | undefined;
-  clearance: Distance | undefined;
-  minThickness: Distance | undefined;
-  islandMode: IslandRemovalMode;
-  minIslandArea: number;
-  fillMode: ZoneFillMode;
-  hatchSettings: HatchFillSettings | undefined;
-  net: Net | undefined;
-  teardrop: TeardropSettings | undefined;
+  connection: ZoneConnectionSettings | undefined
+  clearance: Distance | undefined
+  minThickness: Distance | undefined
+  islandMode: IslandRemovalMode
+  minIslandArea: number
+  fillMode: ZoneFillMode
+  hatchSettings: HatchFillSettings | undefined
+  net: Net | undefined
+  teardrop: TeardropSettings | undefined
 }
 
 export interface RuleAreaSettings {
-  keepoutCopper: boolean;
-  keepoutVias: boolean;
-  keepoutTracks: boolean;
-  keepoutPads: boolean;
-  keepoutFootprints: boolean;
-  placementEnabled: boolean;
-  placementSourceType: PlacementRuleSourceType;
-  placementSource: string;
+  keepoutCopper: boolean
+  keepoutVias: boolean
+  keepoutTracks: boolean
+  keepoutPads: boolean
+  keepoutFootprints: boolean
+  placementEnabled: boolean
+  placementSourceType: PlacementRuleSourceType
+  placementSource: string
 }
 
 export interface ZoneBorderSettings {
-  style: ZoneBorderStyle;
-  pitch: Distance | undefined;
+  style: ZoneBorderStyle
+  pitch: Distance | undefined
 }
 
 /** The set of filled polygons of a zone on a single board layer */
 export interface ZoneFilledPolygons {
-  layer: BoardLayer;
-  shapes: PolySet | undefined;
+  layer: BoardLayer
+  shapes: PolySet | undefined
 }
 
 export interface ZoneLayerProperties {
-  layer: BoardLayer;
-  hatchingOffset: Vector2 | undefined;
+  layer: BoardLayer
+  hatchingOffset: Vector2 | undefined
 }
 
 export interface Zone {
-  id: KIID | undefined;
-  type: ZoneType;
-  layers: BoardLayer[];
-  outline: PolySet | undefined;
-  name: string;
-  copperSettings?: CopperZoneSettings | undefined;
-  ruleAreaSettings?: RuleAreaSettings | undefined;
-  priority: number;
-  filled: boolean;
-  filledPolygons: ZoneFilledPolygons[];
-  border: ZoneBorderSettings | undefined;
-  locked: LockedState;
-  layerProperties: ZoneLayerProperties[];
+  id: KIID | undefined
+  type: ZoneType
+  layers: BoardLayer[]
+  outline: PolySet | undefined
+  name: string
+  copperSettings?: CopperZoneSettings | undefined
+  ruleAreaSettings?: RuleAreaSettings | undefined
+  priority: number
+  filled: boolean
+  filledPolygons: ZoneFilledPolygons[]
+  border: ZoneBorderSettings | undefined
+  locked: LockedState
+  layerProperties: ZoneLayerProperties[]
 }
 
 /** An aligned dimension is drawn parallel to the line segment between the start and end points */
 export interface AlignedDimensionAttributes {
-  start: Vector2 | undefined;
-  end:
-    | Vector2
-    | undefined;
+  start: Vector2 | undefined
+  end: Vector2 | undefined
   /** Perpendicular distance from dimension endpoints to crossbar */
-  height:
-    | Distance
-    | undefined;
+  height: Distance | undefined
   /** Length of extension lines past the crossbar */
-  extensionHeight: Distance | undefined;
+  extensionHeight: Distance | undefined
 }
 
 /** An orthogonal dimension is drawn parallel to the X or Y axis of the coordinate system */
 export interface OrthogonalDimensionAttributes {
-  start: Vector2 | undefined;
-  end:
-    | Vector2
-    | undefined;
+  start: Vector2 | undefined
+  end: Vector2 | undefined
   /** Perpendicular distance from dimension endpoints to crossbar */
-  height:
-    | Distance
-    | undefined;
+  height: Distance | undefined
   /** Length of extension lines past the crossbar */
-  extensionHeight:
-    | Distance
-    | undefined;
+  extensionHeight: Distance | undefined
   /** Which axis the dimension is parallel to */
-  alignment: AxisAlignment;
+  alignment: AxisAlignment
 }
 
 export interface RadialDimensionAttributes {
   /** The center of the dimensioned circle or arc */
-  center:
-    | Vector2
-    | undefined;
+  center: Vector2 | undefined
   /** A point on the radius of the circle or arc */
-  radiusPoint:
-    | Vector2
-    | undefined;
+  radiusPoint: Vector2 | undefined
   /**
    * The distance from radius_point to draw the first segment of the leader line.
    * The second segment is drawn from the end of the first segment to the text position.
    */
-  leaderLength: Distance | undefined;
+  leaderLength: Distance | undefined
 }
 
 export interface LeaderDimensionAttributes {
-  start: Vector2 | undefined;
-  end: Vector2 | undefined;
-  borderStyle: DimensionTextBorderStyle;
+  start: Vector2 | undefined
+  end: Vector2 | undefined
+  borderStyle: DimensionTextBorderStyle
 }
 
 export interface CenterDimensionAttributes {
-  center:
-    | Vector2
-    | undefined;
+  center: Vector2 | undefined
   /** A point on the end of one of the four radial spokes drawn from the center point */
-  end: Vector2 | undefined;
+  end: Vector2 | undefined
 }
 
 /**
@@ -2569,398 +2549,408 @@ export interface CenterDimensionAttributes {
  * To know the visual appearance of the dimension as rendered by KiCad, use GetTextAsShapes
  */
 export interface Dimension {
-  id: KIID | undefined;
-  locked: LockedState;
-  layer: BoardLayer;
-  text: Text | undefined;
-  aligned?: AlignedDimensionAttributes | undefined;
-  orthogonal?: OrthogonalDimensionAttributes | undefined;
-  radial?: RadialDimensionAttributes | undefined;
-  leader?: LeaderDimensionAttributes | undefined;
-  center?: CenterDimensionAttributes | undefined;
-  overrideTextEnabled: boolean;
-  overrideText: string;
-  prefix: string;
-  suffix: string;
-  unit: DimensionUnit;
-  unitFormat: DimensionUnitFormat;
-  arrowDirection: DimensionArrowDirection;
-  precision: DimensionPrecision;
-  suppressTrailingZeroes: boolean;
-  lineThickness: Distance | undefined;
-  arrowLength: Distance | undefined;
-  extensionOffset: Distance | undefined;
-  textPosition: DimensionTextPosition;
-  keepTextAligned: boolean;
+  id: KIID | undefined
+  locked: LockedState
+  layer: BoardLayer
+  text: Text | undefined
+  aligned?: AlignedDimensionAttributes | undefined
+  orthogonal?: OrthogonalDimensionAttributes | undefined
+  radial?: RadialDimensionAttributes | undefined
+  leader?: LeaderDimensionAttributes | undefined
+  center?: CenterDimensionAttributes | undefined
+  overrideTextEnabled: boolean
+  overrideText: string
+  prefix: string
+  suffix: string
+  unit: DimensionUnit
+  unitFormat: DimensionUnitFormat
+  arrowDirection: DimensionArrowDirection
+  precision: DimensionPrecision
+  suppressTrailingZeroes: boolean
+  lineThickness: Distance | undefined
+  arrowLength: Distance | undefined
+  extensionOffset: Distance | undefined
+  textPosition: DimensionTextPosition
+  keepTextAligned: boolean
 }
 
 /** TODO */
-export interface ReferenceImage {
-}
+export interface ReferenceImage {}
 
 export interface Group {
-  id: KIID | undefined;
-  name: string;
-  items: KIID[];
+  id: KIID | undefined
+  name: string
+  items: KIID[]
 }
 
 export interface FieldId {
-  id: number;
+  id: number
 }
 
 export interface Field {
-  id: FieldId | undefined;
-  name: string;
-  text:
-    | BoardText
-    | undefined;
+  id: FieldId | undefined
+  name: string
+  text: BoardText | undefined
   /** Since 9.0.1 */
-  visible: boolean;
+  visible: boolean
 }
 
 export interface FootprintAttributes {
-  description: string;
-  keywords: string;
-  notInSchematic: boolean;
-  excludeFromPositionFiles: boolean;
-  excludeFromBillOfMaterials: boolean;
-  exemptFromCourtyardRequirement: boolean;
-  doNotPopulate: boolean;
-  mountingStyle: FootprintMountingStyle;
+  description: string
+  keywords: string
+  notInSchematic: boolean
+  excludeFromPositionFiles: boolean
+  excludeFromBillOfMaterials: boolean
+  exemptFromCourtyardRequirement: boolean
+  doNotPopulate: boolean
+  mountingStyle: FootprintMountingStyle
   /** Since: 9.0.7 */
-  allowSoldermaskBridges: boolean;
+  allowSoldermaskBridges: boolean
 }
 
 export interface NetTieDefinition {
-  padNumber: string[];
+  padNumber: string[]
 }
 
 export interface FootprintDesignRuleOverrides {
-  solderMask: SolderMaskOverrides | undefined;
-  solderPaste: SolderPasteOverrides | undefined;
-  copperClearance: Distance | undefined;
-  zoneConnection: ZoneConnectionStyle;
+  solderMask: SolderMaskOverrides | undefined
+  solderPaste: SolderPasteOverrides | undefined
+  copperClearance: Distance | undefined
+  zoneConnection: ZoneConnectionStyle
 }
 
 export interface Footprint3DModel {
-  filename: string;
+  filename: string
   /** Scaling factor along each axis */
-  scale:
-    | Vector3D
-    | undefined;
+  scale: Vector3D | undefined
   /** Rotation around each axis, in degrees */
-  rotation:
-    | Vector3D
-    | undefined;
+  rotation: Vector3D | undefined
   /** Offset from footprint center */
-  offset: Vector3D | undefined;
-  visible: boolean;
-  opacity: number;
+  offset: Vector3D | undefined
+  visible: boolean
+  opacity: number
 }
 
 export interface JumperGroup {
-  padNames: string[];
+  padNames: string[]
 }
 
 export interface JumperSettings {
   /** / If true, duplicate pad names in this footprint are jumpered together */
-  duplicateNamesAreJumpered: boolean;
-  groups: JumperGroup[];
+  duplicateNamesAreJumpered: boolean
+  groups: JumperGroup[]
 }
 
 /** A footprint definition (i.e. what would be in a library) */
 export interface Footprint {
-  id: LibraryIdentifier | undefined;
-  anchor: Vector2 | undefined;
-  attributes: FootprintAttributes | undefined;
-  overrides: FootprintDesignRuleOverrides | undefined;
-  netTies: NetTieDefinition[];
-  privateLayers: BoardLayer[];
-  referenceField: Field | undefined;
-  valueField: Field | undefined;
-  datasheetField: Field | undefined;
-  descriptionField:
-    | Field
-    | undefined;
+  id: LibraryIdentifier | undefined
+  anchor: Vector2 | undefined
+  attributes: FootprintAttributes | undefined
+  overrides: FootprintDesignRuleOverrides | undefined
+  netTies: NetTieDefinition[]
+  privateLayers: BoardLayer[]
+  referenceField: Field | undefined
+  valueField: Field | undefined
+  datasheetField: Field | undefined
+  descriptionField: Field | undefined
   /** All footprint items except for mandatory fields */
-  items: Any[];
-  jumpers: JumperSettings | undefined;
+  items: Any[]
+  jumpers: JumperSettings | undefined
 }
 
 /** An instance of a footprint on a board */
 export interface FootprintInstance {
-  id: KIID | undefined;
-  position: Vector2 | undefined;
-  orientation: Angle | undefined;
-  layer: BoardLayer;
-  locked: LockedState;
-  definition: Footprint | undefined;
-  referenceField: Field | undefined;
-  valueField: Field | undefined;
-  datasheetField: Field | undefined;
-  descriptionField: Field | undefined;
-  attributes: FootprintAttributes | undefined;
-  overrides:
-    | FootprintDesignRuleOverrides
-    | undefined;
+  id: KIID | undefined
+  position: Vector2 | undefined
+  orientation: Angle | undefined
+  layer: BoardLayer
+  locked: LockedState
+  definition: Footprint | undefined
+  referenceField: Field | undefined
+  valueField: Field | undefined
+  datasheetField: Field | undefined
+  descriptionField: Field | undefined
+  attributes: FootprintAttributes | undefined
+  overrides: FootprintDesignRuleOverrides | undefined
   /** The sheet path to the associated symbol for this footprint instance, if one exists */
-  symbolPath:
-    | SheetPath
-    | undefined;
+  symbolPath: SheetPath | undefined
   /**
    * The name of the hierarchical sheet the associated symbol for this footprint exists on,
    * or the empty string if there is no associated symbol
    * Since: 9.0.7
    */
-  symbolSheetName: string;
+  symbolSheetName: string
   /**
    * The filename of the hierarchical sheet the associated symbol for this footprint exists on,
    * or the empty string if there is no associated symbol
    * Since: 9.0.7
    */
-  symbolSheetFilename: string;
+  symbolSheetFilename: string
   /**
    * The the footprint filters given by the symbol this footprint is associated with,
    * or the empty string if there is no associated symbol
    * Since: 9.0.7
    */
-  symbolFootprintFilters: string;
+  symbolFootprintFilters: string
 }
 
 function createBaseNetCode(): NetCode {
-  return { value: 0 };
+  return { value: 0 }
 }
 
 export const NetCode: MessageFns<NetCode> = {
-  encode(message: NetCode, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: NetCode,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.value !== 0) {
-      writer.uint32(8).int32(message.value);
+      writer.uint32(8).int32(message.value)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): NetCode {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseNetCode();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseNetCode()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.value = reader.int32();
-          continue;
+          message.value = reader.int32()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): NetCode {
-    return { value: isSet(object.value) ? globalThis.Number(object.value) : 0 };
+    return { value: isSet(object.value) ? globalThis.Number(object.value) : 0 }
   },
 
   toJSON(message: NetCode): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.value !== 0) {
-      obj.value = Math.round(message.value);
+      obj.value = Math.round(message.value)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<NetCode>): NetCode {
-    return NetCode.fromPartial(base ?? {});
+    return NetCode.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<NetCode>): NetCode {
-    const message = createBaseNetCode();
-    message.value = object.value ?? 0;
-    return message;
+    const message = createBaseNetCode()
+    message.value = object.value ?? 0
+    return message
   },
-};
+}
 
 function createBaseNet(): Net {
-  return { code: undefined, name: "" };
+  return { code: undefined, name: "" }
 }
 
 export const Net: MessageFns<Net> = {
-  encode(message: Net, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Net,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.code !== undefined) {
-      NetCode.encode(message.code, writer.uint32(10).fork()).join();
+      NetCode.encode(message.code, writer.uint32(10).fork()).join()
     }
     if (message.name !== "") {
-      writer.uint32(18).string(message.name);
+      writer.uint32(18).string(message.name)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Net {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseNet();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseNet()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.code = NetCode.decode(reader, reader.uint32());
-          continue;
+          message.code = NetCode.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.name = reader.string();
-          continue;
+          message.name = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Net {
     return {
       code: isSet(object.code) ? NetCode.fromJSON(object.code) : undefined,
       name: isSet(object.name) ? globalThis.String(object.name) : "",
-    };
+    }
   },
 
   toJSON(message: Net): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.code !== undefined) {
-      obj.code = NetCode.toJSON(message.code);
+      obj.code = NetCode.toJSON(message.code)
     }
     if (message.name !== "") {
-      obj.name = message.name;
+      obj.name = message.name
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Net>): Net {
-    return Net.fromPartial(base ?? {});
+    return Net.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Net>): Net {
-    const message = createBaseNet();
-    message.code = (object.code !== undefined && object.code !== null) ? NetCode.fromPartial(object.code) : undefined;
-    message.name = object.name ?? "";
-    return message;
+    const message = createBaseNet()
+    message.code =
+      object.code !== undefined && object.code !== null
+        ? NetCode.fromPartial(object.code)
+        : undefined
+    message.name = object.name ?? ""
+    return message
   },
-};
+}
 
 function createBaseTrack(): Track {
-  return { id: undefined, start: undefined, end: undefined, width: undefined, locked: 0, layer: 0, net: undefined };
+  return {
+    id: undefined,
+    start: undefined,
+    end: undefined,
+    width: undefined,
+    locked: 0,
+    layer: 0,
+    net: undefined,
+  }
 }
 
 export const Track: MessageFns<Track> = {
-  encode(message: Track, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Track,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.start !== undefined) {
-      Vector2.encode(message.start, writer.uint32(18).fork()).join();
+      Vector2.encode(message.start, writer.uint32(18).fork()).join()
     }
     if (message.end !== undefined) {
-      Vector2.encode(message.end, writer.uint32(26).fork()).join();
+      Vector2.encode(message.end, writer.uint32(26).fork()).join()
     }
     if (message.width !== undefined) {
-      Distance.encode(message.width, writer.uint32(34).fork()).join();
+      Distance.encode(message.width, writer.uint32(34).fork()).join()
     }
     if (message.locked !== 0) {
-      writer.uint32(40).int32(message.locked);
+      writer.uint32(40).int32(message.locked)
     }
     if (message.layer !== 0) {
-      writer.uint32(48).int32(message.layer);
+      writer.uint32(48).int32(message.layer)
     }
     if (message.net !== undefined) {
-      Net.encode(message.net, writer.uint32(58).fork()).join();
+      Net.encode(message.net, writer.uint32(58).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Track {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTrack();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseTrack()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.start = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.start = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.end = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.end = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.width = Distance.decode(reader, reader.uint32());
-          continue;
+          message.width = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 5: {
           if (tag !== 40) {
-            break;
+            break
           }
 
-          message.locked = reader.int32() as any;
-          continue;
+          message.locked = reader.int32() as any
+          continue
         }
         case 6: {
           if (tag !== 48) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
         case 7: {
           if (tag !== 58) {
-            break;
+            break
           }
 
-          message.net = Net.decode(reader, reader.uint32());
-          continue;
+          message.net = Net.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Track {
@@ -2972,54 +2962,65 @@ export const Track: MessageFns<Track> = {
       locked: isSet(object.locked) ? lockedStateFromJSON(object.locked) : 0,
       layer: isSet(object.layer) ? boardLayerFromJSON(object.layer) : 0,
       net: isSet(object.net) ? Net.fromJSON(object.net) : undefined,
-    };
+    }
   },
 
   toJSON(message: Track): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.start !== undefined) {
-      obj.start = Vector2.toJSON(message.start);
+      obj.start = Vector2.toJSON(message.start)
     }
     if (message.end !== undefined) {
-      obj.end = Vector2.toJSON(message.end);
+      obj.end = Vector2.toJSON(message.end)
     }
     if (message.width !== undefined) {
-      obj.width = Distance.toJSON(message.width);
+      obj.width = Distance.toJSON(message.width)
     }
     if (message.locked !== 0) {
-      obj.locked = lockedStateToJSON(message.locked);
+      obj.locked = lockedStateToJSON(message.locked)
     }
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
     if (message.net !== undefined) {
-      obj.net = Net.toJSON(message.net);
+      obj.net = Net.toJSON(message.net)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Track>): Track {
-    return Track.fromPartial(base ?? {});
+    return Track.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Track>): Track {
-    const message = createBaseTrack();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.start = (object.start !== undefined && object.start !== null)
-      ? Vector2.fromPartial(object.start)
-      : undefined;
-    message.end = (object.end !== undefined && object.end !== null) ? Vector2.fromPartial(object.end) : undefined;
-    message.width = (object.width !== undefined && object.width !== null)
-      ? Distance.fromPartial(object.width)
-      : undefined;
-    message.locked = object.locked ?? 0;
-    message.layer = object.layer ?? 0;
-    message.net = (object.net !== undefined && object.net !== null) ? Net.fromPartial(object.net) : undefined;
-    return message;
+    const message = createBaseTrack()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.start =
+      object.start !== undefined && object.start !== null
+        ? Vector2.fromPartial(object.start)
+        : undefined
+    message.end =
+      object.end !== undefined && object.end !== null
+        ? Vector2.fromPartial(object.end)
+        : undefined
+    message.width =
+      object.width !== undefined && object.width !== null
+        ? Distance.fromPartial(object.width)
+        : undefined
+    message.locked = object.locked ?? 0
+    message.layer = object.layer ?? 0
+    message.net =
+      object.net !== undefined && object.net !== null
+        ? Net.fromPartial(object.net)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseArc(): Arc {
   return {
@@ -3031,116 +3032,120 @@ function createBaseArc(): Arc {
     locked: 0,
     layer: 0,
     net: undefined,
-  };
+  }
 }
 
 export const Arc: MessageFns<Arc> = {
-  encode(message: Arc, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Arc,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.start !== undefined) {
-      Vector2.encode(message.start, writer.uint32(18).fork()).join();
+      Vector2.encode(message.start, writer.uint32(18).fork()).join()
     }
     if (message.mid !== undefined) {
-      Vector2.encode(message.mid, writer.uint32(26).fork()).join();
+      Vector2.encode(message.mid, writer.uint32(26).fork()).join()
     }
     if (message.end !== undefined) {
-      Vector2.encode(message.end, writer.uint32(34).fork()).join();
+      Vector2.encode(message.end, writer.uint32(34).fork()).join()
     }
     if (message.width !== undefined) {
-      Distance.encode(message.width, writer.uint32(42).fork()).join();
+      Distance.encode(message.width, writer.uint32(42).fork()).join()
     }
     if (message.locked !== 0) {
-      writer.uint32(48).int32(message.locked);
+      writer.uint32(48).int32(message.locked)
     }
     if (message.layer !== 0) {
-      writer.uint32(56).int32(message.layer);
+      writer.uint32(56).int32(message.layer)
     }
     if (message.net !== undefined) {
-      Net.encode(message.net, writer.uint32(66).fork()).join();
+      Net.encode(message.net, writer.uint32(66).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Arc {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseArc();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseArc()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.start = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.start = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.mid = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.mid = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.end = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.end = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 5: {
           if (tag !== 42) {
-            break;
+            break
           }
 
-          message.width = Distance.decode(reader, reader.uint32());
-          continue;
+          message.width = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 6: {
           if (tag !== 48) {
-            break;
+            break
           }
 
-          message.locked = reader.int32() as any;
-          continue;
+          message.locked = reader.int32() as any
+          continue
         }
         case 7: {
           if (tag !== 56) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
         case 8: {
           if (tag !== 66) {
-            break;
+            break
           }
 
-          message.net = Net.decode(reader, reader.uint32());
-          continue;
+          message.net = Net.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Arc {
@@ -3153,126 +3158,152 @@ export const Arc: MessageFns<Arc> = {
       locked: isSet(object.locked) ? lockedStateFromJSON(object.locked) : 0,
       layer: isSet(object.layer) ? boardLayerFromJSON(object.layer) : 0,
       net: isSet(object.net) ? Net.fromJSON(object.net) : undefined,
-    };
+    }
   },
 
   toJSON(message: Arc): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.start !== undefined) {
-      obj.start = Vector2.toJSON(message.start);
+      obj.start = Vector2.toJSON(message.start)
     }
     if (message.mid !== undefined) {
-      obj.mid = Vector2.toJSON(message.mid);
+      obj.mid = Vector2.toJSON(message.mid)
     }
     if (message.end !== undefined) {
-      obj.end = Vector2.toJSON(message.end);
+      obj.end = Vector2.toJSON(message.end)
     }
     if (message.width !== undefined) {
-      obj.width = Distance.toJSON(message.width);
+      obj.width = Distance.toJSON(message.width)
     }
     if (message.locked !== 0) {
-      obj.locked = lockedStateToJSON(message.locked);
+      obj.locked = lockedStateToJSON(message.locked)
     }
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
     if (message.net !== undefined) {
-      obj.net = Net.toJSON(message.net);
+      obj.net = Net.toJSON(message.net)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Arc>): Arc {
-    return Arc.fromPartial(base ?? {});
+    return Arc.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Arc>): Arc {
-    const message = createBaseArc();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.start = (object.start !== undefined && object.start !== null)
-      ? Vector2.fromPartial(object.start)
-      : undefined;
-    message.mid = (object.mid !== undefined && object.mid !== null) ? Vector2.fromPartial(object.mid) : undefined;
-    message.end = (object.end !== undefined && object.end !== null) ? Vector2.fromPartial(object.end) : undefined;
-    message.width = (object.width !== undefined && object.width !== null)
-      ? Distance.fromPartial(object.width)
-      : undefined;
-    message.locked = object.locked ?? 0;
-    message.layer = object.layer ?? 0;
-    message.net = (object.net !== undefined && object.net !== null) ? Net.fromPartial(object.net) : undefined;
-    return message;
+    const message = createBaseArc()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.start =
+      object.start !== undefined && object.start !== null
+        ? Vector2.fromPartial(object.start)
+        : undefined
+    message.mid =
+      object.mid !== undefined && object.mid !== null
+        ? Vector2.fromPartial(object.mid)
+        : undefined
+    message.end =
+      object.end !== undefined && object.end !== null
+        ? Vector2.fromPartial(object.end)
+        : undefined
+    message.width =
+      object.width !== undefined && object.width !== null
+        ? Distance.fromPartial(object.width)
+        : undefined
+    message.locked = object.locked ?? 0
+    message.layer = object.layer ?? 0
+    message.net =
+      object.net !== undefined && object.net !== null
+        ? Net.fromPartial(object.net)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseChamferedRectCorners(): ChamferedRectCorners {
-  return { topLeft: false, topRight: false, bottomLeft: false, bottomRight: false };
+  return {
+    topLeft: false,
+    topRight: false,
+    bottomLeft: false,
+    bottomRight: false,
+  }
 }
 
 export const ChamferedRectCorners: MessageFns<ChamferedRectCorners> = {
-  encode(message: ChamferedRectCorners, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ChamferedRectCorners,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.topLeft !== false) {
-      writer.uint32(8).bool(message.topLeft);
+      writer.uint32(8).bool(message.topLeft)
     }
     if (message.topRight !== false) {
-      writer.uint32(16).bool(message.topRight);
+      writer.uint32(16).bool(message.topRight)
     }
     if (message.bottomLeft !== false) {
-      writer.uint32(24).bool(message.bottomLeft);
+      writer.uint32(24).bool(message.bottomLeft)
     }
     if (message.bottomRight !== false) {
-      writer.uint32(32).bool(message.bottomRight);
+      writer.uint32(32).bool(message.bottomRight)
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): ChamferedRectCorners {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseChamferedRectCorners();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): ChamferedRectCorners {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseChamferedRectCorners()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.topLeft = reader.bool();
-          continue;
+          message.topLeft = reader.bool()
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.topRight = reader.bool();
-          continue;
+          message.topRight = reader.bool()
+          continue
         }
         case 3: {
           if (tag !== 24) {
-            break;
+            break
           }
 
-          message.bottomLeft = reader.bool();
-          continue;
+          message.bottomLeft = reader.bool()
+          continue
         }
         case 4: {
           if (tag !== 32) {
-            break;
+            break
           }
 
-          message.bottomRight = reader.bool();
-          continue;
+          message.bottomRight = reader.bool()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ChamferedRectCorners {
@@ -3280,101 +3311,114 @@ export const ChamferedRectCorners: MessageFns<ChamferedRectCorners> = {
       topLeft: isSet(object.topLeft)
         ? globalThis.Boolean(object.topLeft)
         : isSet(object.top_left)
-        ? globalThis.Boolean(object.top_left)
-        : false,
+          ? globalThis.Boolean(object.top_left)
+          : false,
       topRight: isSet(object.topRight)
         ? globalThis.Boolean(object.topRight)
         : isSet(object.top_right)
-        ? globalThis.Boolean(object.top_right)
-        : false,
+          ? globalThis.Boolean(object.top_right)
+          : false,
       bottomLeft: isSet(object.bottomLeft)
         ? globalThis.Boolean(object.bottomLeft)
         : isSet(object.bottom_left)
-        ? globalThis.Boolean(object.bottom_left)
-        : false,
+          ? globalThis.Boolean(object.bottom_left)
+          : false,
       bottomRight: isSet(object.bottomRight)
         ? globalThis.Boolean(object.bottomRight)
         : isSet(object.bottom_right)
-        ? globalThis.Boolean(object.bottom_right)
-        : false,
-    };
+          ? globalThis.Boolean(object.bottom_right)
+          : false,
+    }
   },
 
   toJSON(message: ChamferedRectCorners): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.topLeft !== false) {
-      obj.topLeft = message.topLeft;
+      obj.topLeft = message.topLeft
     }
     if (message.topRight !== false) {
-      obj.topRight = message.topRight;
+      obj.topRight = message.topRight
     }
     if (message.bottomLeft !== false) {
-      obj.bottomLeft = message.bottomLeft;
+      obj.bottomLeft = message.bottomLeft
     }
     if (message.bottomRight !== false) {
-      obj.bottomRight = message.bottomRight;
+      obj.bottomRight = message.bottomRight
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ChamferedRectCorners>): ChamferedRectCorners {
-    return ChamferedRectCorners.fromPartial(base ?? {});
+    return ChamferedRectCorners.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<ChamferedRectCorners>): ChamferedRectCorners {
-    const message = createBaseChamferedRectCorners();
-    message.topLeft = object.topLeft ?? false;
-    message.topRight = object.topRight ?? false;
-    message.bottomLeft = object.bottomLeft ?? false;
-    message.bottomRight = object.bottomRight ?? false;
-    return message;
+    const message = createBaseChamferedRectCorners()
+    message.topLeft = object.topLeft ?? false
+    message.topRight = object.topRight ?? false
+    message.bottomLeft = object.bottomLeft ?? false
+    message.bottomRight = object.bottomRight ?? false
+    return message
   },
-};
+}
 
 function createBaseZoneConnectionSettings(): ZoneConnectionSettings {
-  return { zoneConnection: 0, thermalSpokes: undefined };
+  return { zoneConnection: 0, thermalSpokes: undefined }
 }
 
 export const ZoneConnectionSettings: MessageFns<ZoneConnectionSettings> = {
-  encode(message: ZoneConnectionSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ZoneConnectionSettings,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.zoneConnection !== 0) {
-      writer.uint32(8).int32(message.zoneConnection);
+      writer.uint32(8).int32(message.zoneConnection)
     }
     if (message.thermalSpokes !== undefined) {
-      ThermalSpokeSettings.encode(message.thermalSpokes, writer.uint32(18).fork()).join();
+      ThermalSpokeSettings.encode(
+        message.thermalSpokes,
+        writer.uint32(18).fork(),
+      ).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): ZoneConnectionSettings {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseZoneConnectionSettings();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): ZoneConnectionSettings {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseZoneConnectionSettings()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.zoneConnection = reader.int32() as any;
-          continue;
+          message.zoneConnection = reader.int32() as any
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.thermalSpokes = ThermalSpokeSettings.decode(reader, reader.uint32());
-          continue;
+          message.thermalSpokes = ThermalSpokeSettings.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ZoneConnectionSettings {
@@ -3382,74 +3426,84 @@ export const ZoneConnectionSettings: MessageFns<ZoneConnectionSettings> = {
       zoneConnection: isSet(object.zoneConnection)
         ? zoneConnectionStyleFromJSON(object.zoneConnection)
         : isSet(object.zone_connection)
-        ? zoneConnectionStyleFromJSON(object.zone_connection)
-        : 0,
+          ? zoneConnectionStyleFromJSON(object.zone_connection)
+          : 0,
       thermalSpokes: isSet(object.thermalSpokes)
         ? ThermalSpokeSettings.fromJSON(object.thermalSpokes)
         : isSet(object.thermal_spokes)
-        ? ThermalSpokeSettings.fromJSON(object.thermal_spokes)
-        : undefined,
-    };
+          ? ThermalSpokeSettings.fromJSON(object.thermal_spokes)
+          : undefined,
+    }
   },
 
   toJSON(message: ZoneConnectionSettings): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.zoneConnection !== 0) {
-      obj.zoneConnection = zoneConnectionStyleToJSON(message.zoneConnection);
+      obj.zoneConnection = zoneConnectionStyleToJSON(message.zoneConnection)
     }
     if (message.thermalSpokes !== undefined) {
-      obj.thermalSpokes = ThermalSpokeSettings.toJSON(message.thermalSpokes);
+      obj.thermalSpokes = ThermalSpokeSettings.toJSON(message.thermalSpokes)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ZoneConnectionSettings>): ZoneConnectionSettings {
-    return ZoneConnectionSettings.fromPartial(base ?? {});
+    return ZoneConnectionSettings.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<ZoneConnectionSettings>): ZoneConnectionSettings {
-    const message = createBaseZoneConnectionSettings();
-    message.zoneConnection = object.zoneConnection ?? 0;
-    message.thermalSpokes = (object.thermalSpokes !== undefined && object.thermalSpokes !== null)
-      ? ThermalSpokeSettings.fromPartial(object.thermalSpokes)
-      : undefined;
-    return message;
+  fromPartial(
+    object: DeepPartial<ZoneConnectionSettings>,
+  ): ZoneConnectionSettings {
+    const message = createBaseZoneConnectionSettings()
+    message.zoneConnection = object.zoneConnection ?? 0
+    message.thermalSpokes =
+      object.thermalSpokes !== undefined && object.thermalSpokes !== null
+        ? ThermalSpokeSettings.fromPartial(object.thermalSpokes)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseSolderMaskOverrides(): SolderMaskOverrides {
-  return { solderMaskMargin: undefined };
+  return { solderMaskMargin: undefined }
 }
 
 export const SolderMaskOverrides: MessageFns<SolderMaskOverrides> = {
-  encode(message: SolderMaskOverrides, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: SolderMaskOverrides,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.solderMaskMargin !== undefined) {
-      Distance.encode(message.solderMaskMargin, writer.uint32(10).fork()).join();
+      Distance.encode(message.solderMaskMargin, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): SolderMaskOverrides {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseSolderMaskOverrides();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): SolderMaskOverrides {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseSolderMaskOverrides()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.solderMaskMargin = Distance.decode(reader, reader.uint32());
-          continue;
+          message.solderMaskMargin = Distance.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): SolderMaskOverrides {
@@ -3457,76 +3511,90 @@ export const SolderMaskOverrides: MessageFns<SolderMaskOverrides> = {
       solderMaskMargin: isSet(object.solderMaskMargin)
         ? Distance.fromJSON(object.solderMaskMargin)
         : isSet(object.solder_mask_margin)
-        ? Distance.fromJSON(object.solder_mask_margin)
-        : undefined,
-    };
+          ? Distance.fromJSON(object.solder_mask_margin)
+          : undefined,
+    }
   },
 
   toJSON(message: SolderMaskOverrides): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.solderMaskMargin !== undefined) {
-      obj.solderMaskMargin = Distance.toJSON(message.solderMaskMargin);
+      obj.solderMaskMargin = Distance.toJSON(message.solderMaskMargin)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<SolderMaskOverrides>): SolderMaskOverrides {
-    return SolderMaskOverrides.fromPartial(base ?? {});
+    return SolderMaskOverrides.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<SolderMaskOverrides>): SolderMaskOverrides {
-    const message = createBaseSolderMaskOverrides();
-    message.solderMaskMargin = (object.solderMaskMargin !== undefined && object.solderMaskMargin !== null)
-      ? Distance.fromPartial(object.solderMaskMargin)
-      : undefined;
-    return message;
+    const message = createBaseSolderMaskOverrides()
+    message.solderMaskMargin =
+      object.solderMaskMargin !== undefined && object.solderMaskMargin !== null
+        ? Distance.fromPartial(object.solderMaskMargin)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseSolderPasteOverrides(): SolderPasteOverrides {
-  return { solderPasteMargin: undefined, solderPasteMarginRatio: undefined };
+  return { solderPasteMargin: undefined, solderPasteMarginRatio: undefined }
 }
 
 export const SolderPasteOverrides: MessageFns<SolderPasteOverrides> = {
-  encode(message: SolderPasteOverrides, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: SolderPasteOverrides,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.solderPasteMargin !== undefined) {
-      Distance.encode(message.solderPasteMargin, writer.uint32(10).fork()).join();
+      Distance.encode(
+        message.solderPasteMargin,
+        writer.uint32(10).fork(),
+      ).join()
     }
     if (message.solderPasteMarginRatio !== undefined) {
-      Ratio.encode(message.solderPasteMarginRatio, writer.uint32(18).fork()).join();
+      Ratio.encode(
+        message.solderPasteMarginRatio,
+        writer.uint32(18).fork(),
+      ).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): SolderPasteOverrides {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseSolderPasteOverrides();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): SolderPasteOverrides {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseSolderPasteOverrides()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.solderPasteMargin = Distance.decode(reader, reader.uint32());
-          continue;
+          message.solderPasteMargin = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.solderPasteMarginRatio = Ratio.decode(reader, reader.uint32());
-          continue;
+          message.solderPasteMarginRatio = Ratio.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): SolderPasteOverrides {
@@ -3534,42 +3602,45 @@ export const SolderPasteOverrides: MessageFns<SolderPasteOverrides> = {
       solderPasteMargin: isSet(object.solderPasteMargin)
         ? Distance.fromJSON(object.solderPasteMargin)
         : isSet(object.solder_paste_margin)
-        ? Distance.fromJSON(object.solder_paste_margin)
-        : undefined,
+          ? Distance.fromJSON(object.solder_paste_margin)
+          : undefined,
       solderPasteMarginRatio: isSet(object.solderPasteMarginRatio)
         ? Ratio.fromJSON(object.solderPasteMarginRatio)
         : isSet(object.solder_paste_margin_ratio)
-        ? Ratio.fromJSON(object.solder_paste_margin_ratio)
-        : undefined,
-    };
+          ? Ratio.fromJSON(object.solder_paste_margin_ratio)
+          : undefined,
+    }
   },
 
   toJSON(message: SolderPasteOverrides): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.solderPasteMargin !== undefined) {
-      obj.solderPasteMargin = Distance.toJSON(message.solderPasteMargin);
+      obj.solderPasteMargin = Distance.toJSON(message.solderPasteMargin)
     }
     if (message.solderPasteMarginRatio !== undefined) {
-      obj.solderPasteMarginRatio = Ratio.toJSON(message.solderPasteMarginRatio);
+      obj.solderPasteMarginRatio = Ratio.toJSON(message.solderPasteMarginRatio)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<SolderPasteOverrides>): SolderPasteOverrides {
-    return SolderPasteOverrides.fromPartial(base ?? {});
+    return SolderPasteOverrides.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<SolderPasteOverrides>): SolderPasteOverrides {
-    const message = createBaseSolderPasteOverrides();
-    message.solderPasteMargin = (object.solderPasteMargin !== undefined && object.solderPasteMargin !== null)
-      ? Distance.fromPartial(object.solderPasteMargin)
-      : undefined;
+    const message = createBaseSolderPasteOverrides()
+    message.solderPasteMargin =
+      object.solderPasteMargin !== undefined &&
+      object.solderPasteMargin !== null
+        ? Distance.fromPartial(object.solderPasteMargin)
+        : undefined
     message.solderPasteMarginRatio =
-      (object.solderPasteMarginRatio !== undefined && object.solderPasteMarginRatio !== null)
+      object.solderPasteMarginRatio !== undefined &&
+      object.solderPasteMarginRatio !== null
         ? Ratio.fromPartial(object.solderPasteMarginRatio)
-        : undefined;
-    return message;
+        : undefined
+    return message
   },
-};
+}
 
 function createBasePadStackLayer(): PadStackLayer {
   return {
@@ -3584,149 +3655,167 @@ function createBasePadStackLayer(): PadStackLayer {
     zoneSettings: undefined,
     trapezoidDelta: undefined,
     offset: undefined,
-  };
+  }
 }
 
 export const PadStackLayer: MessageFns<PadStackLayer> = {
-  encode(message: PadStackLayer, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: PadStackLayer,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.layer !== 0) {
-      writer.uint32(8).int32(message.layer);
+      writer.uint32(8).int32(message.layer)
     }
     if (message.shape !== 0) {
-      writer.uint32(16).int32(message.shape);
+      writer.uint32(16).int32(message.shape)
     }
     if (message.size !== undefined) {
-      Vector2.encode(message.size, writer.uint32(26).fork()).join();
+      Vector2.encode(message.size, writer.uint32(26).fork()).join()
     }
     if (message.cornerRoundingRatio !== 0) {
-      writer.uint32(33).double(message.cornerRoundingRatio);
+      writer.uint32(33).double(message.cornerRoundingRatio)
     }
     if (message.chamferRatio !== 0) {
-      writer.uint32(41).double(message.chamferRatio);
+      writer.uint32(41).double(message.chamferRatio)
     }
     if (message.chamferedCorners !== undefined) {
-      ChamferedRectCorners.encode(message.chamferedCorners, writer.uint32(50).fork()).join();
+      ChamferedRectCorners.encode(
+        message.chamferedCorners,
+        writer.uint32(50).fork(),
+      ).join()
     }
     for (const v of message.customShapes) {
-      BoardGraphicShape.encode(v!, writer.uint32(58).fork()).join();
+      BoardGraphicShape.encode(v!, writer.uint32(58).fork()).join()
     }
     if (message.customAnchorShape !== 0) {
-      writer.uint32(64).int32(message.customAnchorShape);
+      writer.uint32(64).int32(message.customAnchorShape)
     }
     if (message.zoneSettings !== undefined) {
-      ZoneConnectionSettings.encode(message.zoneSettings, writer.uint32(74).fork()).join();
+      ZoneConnectionSettings.encode(
+        message.zoneSettings,
+        writer.uint32(74).fork(),
+      ).join()
     }
     if (message.trapezoidDelta !== undefined) {
-      Vector2.encode(message.trapezoidDelta, writer.uint32(82).fork()).join();
+      Vector2.encode(message.trapezoidDelta, writer.uint32(82).fork()).join()
     }
     if (message.offset !== undefined) {
-      Vector2.encode(message.offset, writer.uint32(90).fork()).join();
+      Vector2.encode(message.offset, writer.uint32(90).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): PadStackLayer {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBasePadStackLayer();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBasePadStackLayer()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.shape = reader.int32() as any;
-          continue;
+          message.shape = reader.int32() as any
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.size = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.size = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 33) {
-            break;
+            break
           }
 
-          message.cornerRoundingRatio = reader.double();
-          continue;
+          message.cornerRoundingRatio = reader.double()
+          continue
         }
         case 5: {
           if (tag !== 41) {
-            break;
+            break
           }
 
-          message.chamferRatio = reader.double();
-          continue;
+          message.chamferRatio = reader.double()
+          continue
         }
         case 6: {
           if (tag !== 50) {
-            break;
+            break
           }
 
-          message.chamferedCorners = ChamferedRectCorners.decode(reader, reader.uint32());
-          continue;
+          message.chamferedCorners = ChamferedRectCorners.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 7: {
           if (tag !== 58) {
-            break;
+            break
           }
 
-          message.customShapes.push(BoardGraphicShape.decode(reader, reader.uint32()));
-          continue;
+          message.customShapes.push(
+            BoardGraphicShape.decode(reader, reader.uint32()),
+          )
+          continue
         }
         case 8: {
           if (tag !== 64) {
-            break;
+            break
           }
 
-          message.customAnchorShape = reader.int32() as any;
-          continue;
+          message.customAnchorShape = reader.int32() as any
+          continue
         }
         case 9: {
           if (tag !== 74) {
-            break;
+            break
           }
 
-          message.zoneSettings = ZoneConnectionSettings.decode(reader, reader.uint32());
-          continue;
+          message.zoneSettings = ZoneConnectionSettings.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 10: {
           if (tag !== 82) {
-            break;
+            break
           }
 
-          message.trapezoidDelta = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.trapezoidDelta = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 11: {
           if (tag !== 90) {
-            break;
+            break
           }
 
-          message.offset = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.offset = Vector2.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): PadStackLayer {
@@ -3737,107 +3826,121 @@ export const PadStackLayer: MessageFns<PadStackLayer> = {
       cornerRoundingRatio: isSet(object.cornerRoundingRatio)
         ? globalThis.Number(object.cornerRoundingRatio)
         : isSet(object.corner_rounding_ratio)
-        ? globalThis.Number(object.corner_rounding_ratio)
-        : 0,
+          ? globalThis.Number(object.corner_rounding_ratio)
+          : 0,
       chamferRatio: isSet(object.chamferRatio)
         ? globalThis.Number(object.chamferRatio)
         : isSet(object.chamfer_ratio)
-        ? globalThis.Number(object.chamfer_ratio)
-        : 0,
+          ? globalThis.Number(object.chamfer_ratio)
+          : 0,
       chamferedCorners: isSet(object.chamferedCorners)
         ? ChamferedRectCorners.fromJSON(object.chamferedCorners)
         : isSet(object.chamfered_corners)
-        ? ChamferedRectCorners.fromJSON(object.chamfered_corners)
-        : undefined,
+          ? ChamferedRectCorners.fromJSON(object.chamfered_corners)
+          : undefined,
       customShapes: globalThis.Array.isArray(object?.customShapes)
         ? object.customShapes.map((e: any) => BoardGraphicShape.fromJSON(e))
         : globalThis.Array.isArray(object?.custom_shapes)
-        ? object.custom_shapes.map((e: any) => BoardGraphicShape.fromJSON(e))
-        : [],
+          ? object.custom_shapes.map((e: any) => BoardGraphicShape.fromJSON(e))
+          : [],
       customAnchorShape: isSet(object.customAnchorShape)
         ? padStackShapeFromJSON(object.customAnchorShape)
         : isSet(object.custom_anchor_shape)
-        ? padStackShapeFromJSON(object.custom_anchor_shape)
-        : 0,
+          ? padStackShapeFromJSON(object.custom_anchor_shape)
+          : 0,
       zoneSettings: isSet(object.zoneSettings)
         ? ZoneConnectionSettings.fromJSON(object.zoneSettings)
         : isSet(object.zone_settings)
-        ? ZoneConnectionSettings.fromJSON(object.zone_settings)
-        : undefined,
+          ? ZoneConnectionSettings.fromJSON(object.zone_settings)
+          : undefined,
       trapezoidDelta: isSet(object.trapezoidDelta)
         ? Vector2.fromJSON(object.trapezoidDelta)
         : isSet(object.trapezoid_delta)
-        ? Vector2.fromJSON(object.trapezoid_delta)
+          ? Vector2.fromJSON(object.trapezoid_delta)
+          : undefined,
+      offset: isSet(object.offset)
+        ? Vector2.fromJSON(object.offset)
         : undefined,
-      offset: isSet(object.offset) ? Vector2.fromJSON(object.offset) : undefined,
-    };
+    }
   },
 
   toJSON(message: PadStackLayer): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
     if (message.shape !== 0) {
-      obj.shape = padStackShapeToJSON(message.shape);
+      obj.shape = padStackShapeToJSON(message.shape)
     }
     if (message.size !== undefined) {
-      obj.size = Vector2.toJSON(message.size);
+      obj.size = Vector2.toJSON(message.size)
     }
     if (message.cornerRoundingRatio !== 0) {
-      obj.cornerRoundingRatio = message.cornerRoundingRatio;
+      obj.cornerRoundingRatio = message.cornerRoundingRatio
     }
     if (message.chamferRatio !== 0) {
-      obj.chamferRatio = message.chamferRatio;
+      obj.chamferRatio = message.chamferRatio
     }
     if (message.chamferedCorners !== undefined) {
-      obj.chamferedCorners = ChamferedRectCorners.toJSON(message.chamferedCorners);
+      obj.chamferedCorners = ChamferedRectCorners.toJSON(
+        message.chamferedCorners,
+      )
     }
     if (message.customShapes?.length) {
-      obj.customShapes = message.customShapes.map((e) => BoardGraphicShape.toJSON(e));
+      obj.customShapes = message.customShapes.map((e) =>
+        BoardGraphicShape.toJSON(e),
+      )
     }
     if (message.customAnchorShape !== 0) {
-      obj.customAnchorShape = padStackShapeToJSON(message.customAnchorShape);
+      obj.customAnchorShape = padStackShapeToJSON(message.customAnchorShape)
     }
     if (message.zoneSettings !== undefined) {
-      obj.zoneSettings = ZoneConnectionSettings.toJSON(message.zoneSettings);
+      obj.zoneSettings = ZoneConnectionSettings.toJSON(message.zoneSettings)
     }
     if (message.trapezoidDelta !== undefined) {
-      obj.trapezoidDelta = Vector2.toJSON(message.trapezoidDelta);
+      obj.trapezoidDelta = Vector2.toJSON(message.trapezoidDelta)
     }
     if (message.offset !== undefined) {
-      obj.offset = Vector2.toJSON(message.offset);
+      obj.offset = Vector2.toJSON(message.offset)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<PadStackLayer>): PadStackLayer {
-    return PadStackLayer.fromPartial(base ?? {});
+    return PadStackLayer.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<PadStackLayer>): PadStackLayer {
-    const message = createBasePadStackLayer();
-    message.layer = object.layer ?? 0;
-    message.shape = object.shape ?? 0;
-    message.size = (object.size !== undefined && object.size !== null) ? Vector2.fromPartial(object.size) : undefined;
-    message.cornerRoundingRatio = object.cornerRoundingRatio ?? 0;
-    message.chamferRatio = object.chamferRatio ?? 0;
-    message.chamferedCorners = (object.chamferedCorners !== undefined && object.chamferedCorners !== null)
-      ? ChamferedRectCorners.fromPartial(object.chamferedCorners)
-      : undefined;
-    message.customShapes = object.customShapes?.map((e) => BoardGraphicShape.fromPartial(e)) || [];
-    message.customAnchorShape = object.customAnchorShape ?? 0;
-    message.zoneSettings = (object.zoneSettings !== undefined && object.zoneSettings !== null)
-      ? ZoneConnectionSettings.fromPartial(object.zoneSettings)
-      : undefined;
-    message.trapezoidDelta = (object.trapezoidDelta !== undefined && object.trapezoidDelta !== null)
-      ? Vector2.fromPartial(object.trapezoidDelta)
-      : undefined;
-    message.offset = (object.offset !== undefined && object.offset !== null)
-      ? Vector2.fromPartial(object.offset)
-      : undefined;
-    return message;
+    const message = createBasePadStackLayer()
+    message.layer = object.layer ?? 0
+    message.shape = object.shape ?? 0
+    message.size =
+      object.size !== undefined && object.size !== null
+        ? Vector2.fromPartial(object.size)
+        : undefined
+    message.cornerRoundingRatio = object.cornerRoundingRatio ?? 0
+    message.chamferRatio = object.chamferRatio ?? 0
+    message.chamferedCorners =
+      object.chamferedCorners !== undefined && object.chamferedCorners !== null
+        ? ChamferedRectCorners.fromPartial(object.chamferedCorners)
+        : undefined
+    message.customShapes =
+      object.customShapes?.map((e) => BoardGraphicShape.fromPartial(e)) || []
+    message.customAnchorShape = object.customAnchorShape ?? 0
+    message.zoneSettings =
+      object.zoneSettings !== undefined && object.zoneSettings !== null
+        ? ZoneConnectionSettings.fromPartial(object.zoneSettings)
+        : undefined
+    message.trapezoidDelta =
+      object.trapezoidDelta !== undefined && object.trapezoidDelta !== null
+        ? Vector2.fromPartial(object.trapezoidDelta)
+        : undefined
+    message.offset =
+      object.offset !== undefined && object.offset !== null
+        ? Vector2.fromPartial(object.offset)
+        : undefined
+    return message
   },
-};
+}
 
 function createBasePadStackOuterLayer(): PadStackOuterLayer {
   return {
@@ -3847,94 +3950,113 @@ function createBasePadStackOuterLayer(): PadStackOuterLayer {
     solderPasteSettings: undefined,
     pluggingMode: 0,
     coveringMode: 0,
-  };
+  }
 }
 
 export const PadStackOuterLayer: MessageFns<PadStackOuterLayer> = {
-  encode(message: PadStackOuterLayer, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: PadStackOuterLayer,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.solderMaskMode !== 0) {
-      writer.uint32(8).int32(message.solderMaskMode);
+      writer.uint32(8).int32(message.solderMaskMode)
     }
     if (message.solderPasteMode !== 0) {
-      writer.uint32(16).int32(message.solderPasteMode);
+      writer.uint32(16).int32(message.solderPasteMode)
     }
     if (message.solderMaskSettings !== undefined) {
-      SolderMaskOverrides.encode(message.solderMaskSettings, writer.uint32(26).fork()).join();
+      SolderMaskOverrides.encode(
+        message.solderMaskSettings,
+        writer.uint32(26).fork(),
+      ).join()
     }
     if (message.solderPasteSettings !== undefined) {
-      SolderPasteOverrides.encode(message.solderPasteSettings, writer.uint32(34).fork()).join();
+      SolderPasteOverrides.encode(
+        message.solderPasteSettings,
+        writer.uint32(34).fork(),
+      ).join()
     }
     if (message.pluggingMode !== 0) {
-      writer.uint32(40).int32(message.pluggingMode);
+      writer.uint32(40).int32(message.pluggingMode)
     }
     if (message.coveringMode !== 0) {
-      writer.uint32(48).int32(message.coveringMode);
+      writer.uint32(48).int32(message.coveringMode)
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): PadStackOuterLayer {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBasePadStackOuterLayer();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): PadStackOuterLayer {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBasePadStackOuterLayer()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.solderMaskMode = reader.int32() as any;
-          continue;
+          message.solderMaskMode = reader.int32() as any
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.solderPasteMode = reader.int32() as any;
-          continue;
+          message.solderPasteMode = reader.int32() as any
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.solderMaskSettings = SolderMaskOverrides.decode(reader, reader.uint32());
-          continue;
+          message.solderMaskSettings = SolderMaskOverrides.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.solderPasteSettings = SolderPasteOverrides.decode(reader, reader.uint32());
-          continue;
+          message.solderPasteSettings = SolderPasteOverrides.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 5: {
           if (tag !== 40) {
-            break;
+            break
           }
 
-          message.pluggingMode = reader.int32() as any;
-          continue;
+          message.pluggingMode = reader.int32() as any
+          continue
         }
         case 6: {
           if (tag !== 48) {
-            break;
+            break
           }
 
-          message.coveringMode = reader.int32() as any;
-          continue;
+          message.coveringMode = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): PadStackOuterLayer {
@@ -3942,167 +4064,186 @@ export const PadStackOuterLayer: MessageFns<PadStackOuterLayer> = {
       solderMaskMode: isSet(object.solderMaskMode)
         ? solderMaskModeFromJSON(object.solderMaskMode)
         : isSet(object.solder_mask_mode)
-        ? solderMaskModeFromJSON(object.solder_mask_mode)
-        : 0,
+          ? solderMaskModeFromJSON(object.solder_mask_mode)
+          : 0,
       solderPasteMode: isSet(object.solderPasteMode)
         ? solderPasteModeFromJSON(object.solderPasteMode)
         : isSet(object.solder_paste_mode)
-        ? solderPasteModeFromJSON(object.solder_paste_mode)
-        : 0,
+          ? solderPasteModeFromJSON(object.solder_paste_mode)
+          : 0,
       solderMaskSettings: isSet(object.solderMaskSettings)
         ? SolderMaskOverrides.fromJSON(object.solderMaskSettings)
         : isSet(object.solder_mask_settings)
-        ? SolderMaskOverrides.fromJSON(object.solder_mask_settings)
-        : undefined,
+          ? SolderMaskOverrides.fromJSON(object.solder_mask_settings)
+          : undefined,
       solderPasteSettings: isSet(object.solderPasteSettings)
         ? SolderPasteOverrides.fromJSON(object.solderPasteSettings)
         : isSet(object.solder_paste_settings)
-        ? SolderPasteOverrides.fromJSON(object.solder_paste_settings)
-        : undefined,
+          ? SolderPasteOverrides.fromJSON(object.solder_paste_settings)
+          : undefined,
       pluggingMode: isSet(object.pluggingMode)
         ? viaPluggingModeFromJSON(object.pluggingMode)
         : isSet(object.plugging_mode)
-        ? viaPluggingModeFromJSON(object.plugging_mode)
-        : 0,
+          ? viaPluggingModeFromJSON(object.plugging_mode)
+          : 0,
       coveringMode: isSet(object.coveringMode)
         ? viaCoveringModeFromJSON(object.coveringMode)
         : isSet(object.covering_mode)
-        ? viaCoveringModeFromJSON(object.covering_mode)
-        : 0,
-    };
+          ? viaCoveringModeFromJSON(object.covering_mode)
+          : 0,
+    }
   },
 
   toJSON(message: PadStackOuterLayer): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.solderMaskMode !== 0) {
-      obj.solderMaskMode = solderMaskModeToJSON(message.solderMaskMode);
+      obj.solderMaskMode = solderMaskModeToJSON(message.solderMaskMode)
     }
     if (message.solderPasteMode !== 0) {
-      obj.solderPasteMode = solderPasteModeToJSON(message.solderPasteMode);
+      obj.solderPasteMode = solderPasteModeToJSON(message.solderPasteMode)
     }
     if (message.solderMaskSettings !== undefined) {
-      obj.solderMaskSettings = SolderMaskOverrides.toJSON(message.solderMaskSettings);
+      obj.solderMaskSettings = SolderMaskOverrides.toJSON(
+        message.solderMaskSettings,
+      )
     }
     if (message.solderPasteSettings !== undefined) {
-      obj.solderPasteSettings = SolderPasteOverrides.toJSON(message.solderPasteSettings);
+      obj.solderPasteSettings = SolderPasteOverrides.toJSON(
+        message.solderPasteSettings,
+      )
     }
     if (message.pluggingMode !== 0) {
-      obj.pluggingMode = viaPluggingModeToJSON(message.pluggingMode);
+      obj.pluggingMode = viaPluggingModeToJSON(message.pluggingMode)
     }
     if (message.coveringMode !== 0) {
-      obj.coveringMode = viaCoveringModeToJSON(message.coveringMode);
+      obj.coveringMode = viaCoveringModeToJSON(message.coveringMode)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<PadStackOuterLayer>): PadStackOuterLayer {
-    return PadStackOuterLayer.fromPartial(base ?? {});
+    return PadStackOuterLayer.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<PadStackOuterLayer>): PadStackOuterLayer {
-    const message = createBasePadStackOuterLayer();
-    message.solderMaskMode = object.solderMaskMode ?? 0;
-    message.solderPasteMode = object.solderPasteMode ?? 0;
-    message.solderMaskSettings = (object.solderMaskSettings !== undefined && object.solderMaskSettings !== null)
-      ? SolderMaskOverrides.fromPartial(object.solderMaskSettings)
-      : undefined;
-    message.solderPasteSettings = (object.solderPasteSettings !== undefined && object.solderPasteSettings !== null)
-      ? SolderPasteOverrides.fromPartial(object.solderPasteSettings)
-      : undefined;
-    message.pluggingMode = object.pluggingMode ?? 0;
-    message.coveringMode = object.coveringMode ?? 0;
-    return message;
+    const message = createBasePadStackOuterLayer()
+    message.solderMaskMode = object.solderMaskMode ?? 0
+    message.solderPasteMode = object.solderPasteMode ?? 0
+    message.solderMaskSettings =
+      object.solderMaskSettings !== undefined &&
+      object.solderMaskSettings !== null
+        ? SolderMaskOverrides.fromPartial(object.solderMaskSettings)
+        : undefined
+    message.solderPasteSettings =
+      object.solderPasteSettings !== undefined &&
+      object.solderPasteSettings !== null
+        ? SolderPasteOverrides.fromPartial(object.solderPasteSettings)
+        : undefined
+    message.pluggingMode = object.pluggingMode ?? 0
+    message.coveringMode = object.coveringMode ?? 0
+    return message
   },
-};
+}
 
 function createBaseDrillProperties(): DrillProperties {
-  return { startLayer: 0, endLayer: 0, diameter: undefined, shape: 0, capped: 0, filled: 0 };
+  return {
+    startLayer: 0,
+    endLayer: 0,
+    diameter: undefined,
+    shape: 0,
+    capped: 0,
+    filled: 0,
+  }
 }
 
 export const DrillProperties: MessageFns<DrillProperties> = {
-  encode(message: DrillProperties, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: DrillProperties,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.startLayer !== 0) {
-      writer.uint32(8).int32(message.startLayer);
+      writer.uint32(8).int32(message.startLayer)
     }
     if (message.endLayer !== 0) {
-      writer.uint32(16).int32(message.endLayer);
+      writer.uint32(16).int32(message.endLayer)
     }
     if (message.diameter !== undefined) {
-      Vector2.encode(message.diameter, writer.uint32(26).fork()).join();
+      Vector2.encode(message.diameter, writer.uint32(26).fork()).join()
     }
     if (message.shape !== 0) {
-      writer.uint32(32).int32(message.shape);
+      writer.uint32(32).int32(message.shape)
     }
     if (message.capped !== 0) {
-      writer.uint32(40).int32(message.capped);
+      writer.uint32(40).int32(message.capped)
     }
     if (message.filled !== 0) {
-      writer.uint32(48).int32(message.filled);
+      writer.uint32(48).int32(message.filled)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): DrillProperties {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseDrillProperties();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseDrillProperties()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.startLayer = reader.int32() as any;
-          continue;
+          message.startLayer = reader.int32() as any
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.endLayer = reader.int32() as any;
-          continue;
+          message.endLayer = reader.int32() as any
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.diameter = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.diameter = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 32) {
-            break;
+            break
           }
 
-          message.shape = reader.int32() as any;
-          continue;
+          message.shape = reader.int32() as any
+          continue
         }
         case 5: {
           if (tag !== 40) {
-            break;
+            break
           }
 
-          message.capped = reader.int32() as any;
-          continue;
+          message.capped = reader.int32() as any
+          continue
         }
         case 6: {
           if (tag !== 48) {
-            break;
+            break
           }
 
-          message.filled = reader.int32() as any;
-          continue;
+          message.filled = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): DrillProperties {
@@ -4110,167 +4251,185 @@ export const DrillProperties: MessageFns<DrillProperties> = {
       startLayer: isSet(object.startLayer)
         ? boardLayerFromJSON(object.startLayer)
         : isSet(object.start_layer)
-        ? boardLayerFromJSON(object.start_layer)
-        : 0,
+          ? boardLayerFromJSON(object.start_layer)
+          : 0,
       endLayer: isSet(object.endLayer)
         ? boardLayerFromJSON(object.endLayer)
         : isSet(object.end_layer)
-        ? boardLayerFromJSON(object.end_layer)
-        : 0,
-      diameter: isSet(object.diameter) ? Vector2.fromJSON(object.diameter) : undefined,
+          ? boardLayerFromJSON(object.end_layer)
+          : 0,
+      diameter: isSet(object.diameter)
+        ? Vector2.fromJSON(object.diameter)
+        : undefined,
       shape: isSet(object.shape) ? drillShapeFromJSON(object.shape) : 0,
-      capped: isSet(object.capped) ? viaDrillCappingModeFromJSON(object.capped) : 0,
-      filled: isSet(object.filled) ? viaDrillFillingModeFromJSON(object.filled) : 0,
-    };
+      capped: isSet(object.capped)
+        ? viaDrillCappingModeFromJSON(object.capped)
+        : 0,
+      filled: isSet(object.filled)
+        ? viaDrillFillingModeFromJSON(object.filled)
+        : 0,
+    }
   },
 
   toJSON(message: DrillProperties): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.startLayer !== 0) {
-      obj.startLayer = boardLayerToJSON(message.startLayer);
+      obj.startLayer = boardLayerToJSON(message.startLayer)
     }
     if (message.endLayer !== 0) {
-      obj.endLayer = boardLayerToJSON(message.endLayer);
+      obj.endLayer = boardLayerToJSON(message.endLayer)
     }
     if (message.diameter !== undefined) {
-      obj.diameter = Vector2.toJSON(message.diameter);
+      obj.diameter = Vector2.toJSON(message.diameter)
     }
     if (message.shape !== 0) {
-      obj.shape = drillShapeToJSON(message.shape);
+      obj.shape = drillShapeToJSON(message.shape)
     }
     if (message.capped !== 0) {
-      obj.capped = viaDrillCappingModeToJSON(message.capped);
+      obj.capped = viaDrillCappingModeToJSON(message.capped)
     }
     if (message.filled !== 0) {
-      obj.filled = viaDrillFillingModeToJSON(message.filled);
+      obj.filled = viaDrillFillingModeToJSON(message.filled)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<DrillProperties>): DrillProperties {
-    return DrillProperties.fromPartial(base ?? {});
+    return DrillProperties.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<DrillProperties>): DrillProperties {
-    const message = createBaseDrillProperties();
-    message.startLayer = object.startLayer ?? 0;
-    message.endLayer = object.endLayer ?? 0;
-    message.diameter = (object.diameter !== undefined && object.diameter !== null)
-      ? Vector2.fromPartial(object.diameter)
-      : undefined;
-    message.shape = object.shape ?? 0;
-    message.capped = object.capped ?? 0;
-    message.filled = object.filled ?? 0;
-    return message;
+    const message = createBaseDrillProperties()
+    message.startLayer = object.startLayer ?? 0
+    message.endLayer = object.endLayer ?? 0
+    message.diameter =
+      object.diameter !== undefined && object.diameter !== null
+        ? Vector2.fromPartial(object.diameter)
+        : undefined
+    message.shape = object.shape ?? 0
+    message.capped = object.capped ?? 0
+    message.filled = object.filled ?? 0
+    return message
   },
-};
+}
 
 function createBasePostMachiningProperties(): PostMachiningProperties {
-  return { mode: 0, size: 0, depth: 0, angle: 0 };
+  return { mode: 0, size: 0, depth: 0, angle: 0 }
 }
 
 export const PostMachiningProperties: MessageFns<PostMachiningProperties> = {
-  encode(message: PostMachiningProperties, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: PostMachiningProperties,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.mode !== 0) {
-      writer.uint32(8).int32(message.mode);
+      writer.uint32(8).int32(message.mode)
     }
     if (message.size !== 0) {
-      writer.uint32(16).int32(message.size);
+      writer.uint32(16).int32(message.size)
     }
     if (message.depth !== 0) {
-      writer.uint32(24).int32(message.depth);
+      writer.uint32(24).int32(message.depth)
     }
     if (message.angle !== 0) {
-      writer.uint32(32).int32(message.angle);
+      writer.uint32(32).int32(message.angle)
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): PostMachiningProperties {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBasePostMachiningProperties();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): PostMachiningProperties {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBasePostMachiningProperties()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.mode = reader.int32() as any;
-          continue;
+          message.mode = reader.int32() as any
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.size = reader.int32();
-          continue;
+          message.size = reader.int32()
+          continue
         }
         case 3: {
           if (tag !== 24) {
-            break;
+            break
           }
 
-          message.depth = reader.int32();
-          continue;
+          message.depth = reader.int32()
+          continue
         }
         case 4: {
           if (tag !== 32) {
-            break;
+            break
           }
 
-          message.angle = reader.int32();
-          continue;
+          message.angle = reader.int32()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): PostMachiningProperties {
     return {
-      mode: isSet(object.mode) ? viaDrillPostMachiningModeFromJSON(object.mode) : 0,
+      mode: isSet(object.mode)
+        ? viaDrillPostMachiningModeFromJSON(object.mode)
+        : 0,
       size: isSet(object.size) ? globalThis.Number(object.size) : 0,
       depth: isSet(object.depth) ? globalThis.Number(object.depth) : 0,
       angle: isSet(object.angle) ? globalThis.Number(object.angle) : 0,
-    };
+    }
   },
 
   toJSON(message: PostMachiningProperties): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.mode !== 0) {
-      obj.mode = viaDrillPostMachiningModeToJSON(message.mode);
+      obj.mode = viaDrillPostMachiningModeToJSON(message.mode)
     }
     if (message.size !== 0) {
-      obj.size = Math.round(message.size);
+      obj.size = Math.round(message.size)
     }
     if (message.depth !== 0) {
-      obj.depth = Math.round(message.depth);
+      obj.depth = Math.round(message.depth)
     }
     if (message.angle !== 0) {
-      obj.angle = Math.round(message.angle);
+      obj.angle = Math.round(message.angle)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<PostMachiningProperties>): PostMachiningProperties {
-    return PostMachiningProperties.fromPartial(base ?? {});
+    return PostMachiningProperties.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<PostMachiningProperties>): PostMachiningProperties {
-    const message = createBasePostMachiningProperties();
-    message.mode = object.mode ?? 0;
-    message.size = object.size ?? 0;
-    message.depth = object.depth ?? 0;
-    message.angle = object.angle ?? 0;
-    return message;
+  fromPartial(
+    object: DeepPartial<PostMachiningProperties>,
+  ): PostMachiningProperties {
+    const message = createBasePostMachiningProperties()
+    message.mode = object.mode ?? 0
+    message.size = object.size ?? 0
+    message.depth = object.depth ?? 0
+    message.angle = object.angle ?? 0
+    return message
   },
-};
+}
 
 function createBasePadStack(): PadStack {
   return {
@@ -4287,673 +4446,797 @@ function createBasePadStack(): PadStack {
     tertiaryDrill: undefined,
     frontPostMachining: undefined,
     backPostMachining: undefined,
-  };
+  }
 }
 
 export const PadStack: MessageFns<PadStack> = {
-  encode(message: PadStack, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: PadStack,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.type !== 0) {
-      writer.uint32(8).int32(message.type);
+      writer.uint32(8).int32(message.type)
     }
-    writer.uint32(18).fork();
+    writer.uint32(18).fork()
     for (const v of message.layers) {
-      writer.int32(v);
+      writer.int32(v)
     }
-    writer.join();
+    writer.join()
     if (message.drill !== undefined) {
-      DrillProperties.encode(message.drill, writer.uint32(26).fork()).join();
+      DrillProperties.encode(message.drill, writer.uint32(26).fork()).join()
     }
     if (message.unconnectedLayerRemoval !== 0) {
-      writer.uint32(32).int32(message.unconnectedLayerRemoval);
+      writer.uint32(32).int32(message.unconnectedLayerRemoval)
     }
     for (const v of message.copperLayers) {
-      PadStackLayer.encode(v!, writer.uint32(42).fork()).join();
+      PadStackLayer.encode(v!, writer.uint32(42).fork()).join()
     }
     if (message.angle !== undefined) {
-      Angle.encode(message.angle, writer.uint32(50).fork()).join();
+      Angle.encode(message.angle, writer.uint32(50).fork()).join()
     }
     if (message.frontOuterLayers !== undefined) {
-      PadStackOuterLayer.encode(message.frontOuterLayers, writer.uint32(58).fork()).join();
+      PadStackOuterLayer.encode(
+        message.frontOuterLayers,
+        writer.uint32(58).fork(),
+      ).join()
     }
     if (message.backOuterLayers !== undefined) {
-      PadStackOuterLayer.encode(message.backOuterLayers, writer.uint32(66).fork()).join();
+      PadStackOuterLayer.encode(
+        message.backOuterLayers,
+        writer.uint32(66).fork(),
+      ).join()
     }
     if (message.zoneSettings !== undefined) {
-      ZoneConnectionSettings.encode(message.zoneSettings, writer.uint32(74).fork()).join();
+      ZoneConnectionSettings.encode(
+        message.zoneSettings,
+        writer.uint32(74).fork(),
+      ).join()
     }
     if (message.secondaryDrill !== undefined) {
-      DrillProperties.encode(message.secondaryDrill, writer.uint32(82).fork()).join();
+      DrillProperties.encode(
+        message.secondaryDrill,
+        writer.uint32(82).fork(),
+      ).join()
     }
     if (message.tertiaryDrill !== undefined) {
-      DrillProperties.encode(message.tertiaryDrill, writer.uint32(90).fork()).join();
+      DrillProperties.encode(
+        message.tertiaryDrill,
+        writer.uint32(90).fork(),
+      ).join()
     }
     if (message.frontPostMachining !== undefined) {
-      PostMachiningProperties.encode(message.frontPostMachining, writer.uint32(98).fork()).join();
+      PostMachiningProperties.encode(
+        message.frontPostMachining,
+        writer.uint32(98).fork(),
+      ).join()
     }
     if (message.backPostMachining !== undefined) {
-      PostMachiningProperties.encode(message.backPostMachining, writer.uint32(106).fork()).join();
+      PostMachiningProperties.encode(
+        message.backPostMachining,
+        writer.uint32(106).fork(),
+      ).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): PadStack {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBasePadStack();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBasePadStack()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.type = reader.int32() as any;
-          continue;
+          message.type = reader.int32() as any
+          continue
         }
         case 2: {
           if (tag === 16) {
-            message.layers.push(reader.int32() as any);
+            message.layers.push(reader.int32() as any)
 
-            continue;
+            continue
           }
 
           if (tag === 18) {
-            const end2 = reader.uint32() + reader.pos;
+            const end2 = reader.uint32() + reader.pos
             while (reader.pos < end2) {
-              message.layers.push(reader.int32() as any);
+              message.layers.push(reader.int32() as any)
             }
 
-            continue;
+            continue
           }
 
-          break;
+          break
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.drill = DrillProperties.decode(reader, reader.uint32());
-          continue;
+          message.drill = DrillProperties.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 32) {
-            break;
+            break
           }
 
-          message.unconnectedLayerRemoval = reader.int32() as any;
-          continue;
+          message.unconnectedLayerRemoval = reader.int32() as any
+          continue
         }
         case 5: {
           if (tag !== 42) {
-            break;
+            break
           }
 
-          message.copperLayers.push(PadStackLayer.decode(reader, reader.uint32()));
-          continue;
+          message.copperLayers.push(
+            PadStackLayer.decode(reader, reader.uint32()),
+          )
+          continue
         }
         case 6: {
           if (tag !== 50) {
-            break;
+            break
           }
 
-          message.angle = Angle.decode(reader, reader.uint32());
-          continue;
+          message.angle = Angle.decode(reader, reader.uint32())
+          continue
         }
         case 7: {
           if (tag !== 58) {
-            break;
+            break
           }
 
-          message.frontOuterLayers = PadStackOuterLayer.decode(reader, reader.uint32());
-          continue;
+          message.frontOuterLayers = PadStackOuterLayer.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 8: {
           if (tag !== 66) {
-            break;
+            break
           }
 
-          message.backOuterLayers = PadStackOuterLayer.decode(reader, reader.uint32());
-          continue;
+          message.backOuterLayers = PadStackOuterLayer.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 9: {
           if (tag !== 74) {
-            break;
+            break
           }
 
-          message.zoneSettings = ZoneConnectionSettings.decode(reader, reader.uint32());
-          continue;
+          message.zoneSettings = ZoneConnectionSettings.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 10: {
           if (tag !== 82) {
-            break;
+            break
           }
 
-          message.secondaryDrill = DrillProperties.decode(reader, reader.uint32());
-          continue;
+          message.secondaryDrill = DrillProperties.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 11: {
           if (tag !== 90) {
-            break;
+            break
           }
 
-          message.tertiaryDrill = DrillProperties.decode(reader, reader.uint32());
-          continue;
+          message.tertiaryDrill = DrillProperties.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 12: {
           if (tag !== 98) {
-            break;
+            break
           }
 
-          message.frontPostMachining = PostMachiningProperties.decode(reader, reader.uint32());
-          continue;
+          message.frontPostMachining = PostMachiningProperties.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 13: {
           if (tag !== 106) {
-            break;
+            break
           }
 
-          message.backPostMachining = PostMachiningProperties.decode(reader, reader.uint32());
-          continue;
+          message.backPostMachining = PostMachiningProperties.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): PadStack {
     return {
       type: isSet(object.type) ? padStackTypeFromJSON(object.type) : 0,
-      layers: globalThis.Array.isArray(object?.layers) ? object.layers.map((e: any) => boardLayerFromJSON(e)) : [],
-      drill: isSet(object.drill) ? DrillProperties.fromJSON(object.drill) : undefined,
+      layers: globalThis.Array.isArray(object?.layers)
+        ? object.layers.map((e: any) => boardLayerFromJSON(e))
+        : [],
+      drill: isSet(object.drill)
+        ? DrillProperties.fromJSON(object.drill)
+        : undefined,
       unconnectedLayerRemoval: isSet(object.unconnectedLayerRemoval)
         ? unconnectedLayerRemovalFromJSON(object.unconnectedLayerRemoval)
         : isSet(object.unconnected_layer_removal)
-        ? unconnectedLayerRemovalFromJSON(object.unconnected_layer_removal)
-        : 0,
+          ? unconnectedLayerRemovalFromJSON(object.unconnected_layer_removal)
+          : 0,
       copperLayers: globalThis.Array.isArray(object?.copperLayers)
         ? object.copperLayers.map((e: any) => PadStackLayer.fromJSON(e))
         : globalThis.Array.isArray(object?.copper_layers)
-        ? object.copper_layers.map((e: any) => PadStackLayer.fromJSON(e))
-        : [],
+          ? object.copper_layers.map((e: any) => PadStackLayer.fromJSON(e))
+          : [],
       angle: isSet(object.angle) ? Angle.fromJSON(object.angle) : undefined,
       frontOuterLayers: isSet(object.frontOuterLayers)
         ? PadStackOuterLayer.fromJSON(object.frontOuterLayers)
         : isSet(object.front_outer_layers)
-        ? PadStackOuterLayer.fromJSON(object.front_outer_layers)
-        : undefined,
+          ? PadStackOuterLayer.fromJSON(object.front_outer_layers)
+          : undefined,
       backOuterLayers: isSet(object.backOuterLayers)
         ? PadStackOuterLayer.fromJSON(object.backOuterLayers)
         : isSet(object.back_outer_layers)
-        ? PadStackOuterLayer.fromJSON(object.back_outer_layers)
-        : undefined,
+          ? PadStackOuterLayer.fromJSON(object.back_outer_layers)
+          : undefined,
       zoneSettings: isSet(object.zoneSettings)
         ? ZoneConnectionSettings.fromJSON(object.zoneSettings)
         : isSet(object.zone_settings)
-        ? ZoneConnectionSettings.fromJSON(object.zone_settings)
-        : undefined,
+          ? ZoneConnectionSettings.fromJSON(object.zone_settings)
+          : undefined,
       secondaryDrill: isSet(object.secondaryDrill)
         ? DrillProperties.fromJSON(object.secondaryDrill)
         : isSet(object.secondary_drill)
-        ? DrillProperties.fromJSON(object.secondary_drill)
-        : undefined,
+          ? DrillProperties.fromJSON(object.secondary_drill)
+          : undefined,
       tertiaryDrill: isSet(object.tertiaryDrill)
         ? DrillProperties.fromJSON(object.tertiaryDrill)
         : isSet(object.tertiary_drill)
-        ? DrillProperties.fromJSON(object.tertiary_drill)
-        : undefined,
+          ? DrillProperties.fromJSON(object.tertiary_drill)
+          : undefined,
       frontPostMachining: isSet(object.frontPostMachining)
         ? PostMachiningProperties.fromJSON(object.frontPostMachining)
         : isSet(object.front_post_machining)
-        ? PostMachiningProperties.fromJSON(object.front_post_machining)
-        : undefined,
+          ? PostMachiningProperties.fromJSON(object.front_post_machining)
+          : undefined,
       backPostMachining: isSet(object.backPostMachining)
         ? PostMachiningProperties.fromJSON(object.backPostMachining)
         : isSet(object.back_post_machining)
-        ? PostMachiningProperties.fromJSON(object.back_post_machining)
-        : undefined,
-    };
+          ? PostMachiningProperties.fromJSON(object.back_post_machining)
+          : undefined,
+    }
   },
 
   toJSON(message: PadStack): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.type !== 0) {
-      obj.type = padStackTypeToJSON(message.type);
+      obj.type = padStackTypeToJSON(message.type)
     }
     if (message.layers?.length) {
-      obj.layers = message.layers.map((e) => boardLayerToJSON(e));
+      obj.layers = message.layers.map((e) => boardLayerToJSON(e))
     }
     if (message.drill !== undefined) {
-      obj.drill = DrillProperties.toJSON(message.drill);
+      obj.drill = DrillProperties.toJSON(message.drill)
     }
     if (message.unconnectedLayerRemoval !== 0) {
-      obj.unconnectedLayerRemoval = unconnectedLayerRemovalToJSON(message.unconnectedLayerRemoval);
+      obj.unconnectedLayerRemoval = unconnectedLayerRemovalToJSON(
+        message.unconnectedLayerRemoval,
+      )
     }
     if (message.copperLayers?.length) {
-      obj.copperLayers = message.copperLayers.map((e) => PadStackLayer.toJSON(e));
+      obj.copperLayers = message.copperLayers.map((e) =>
+        PadStackLayer.toJSON(e),
+      )
     }
     if (message.angle !== undefined) {
-      obj.angle = Angle.toJSON(message.angle);
+      obj.angle = Angle.toJSON(message.angle)
     }
     if (message.frontOuterLayers !== undefined) {
-      obj.frontOuterLayers = PadStackOuterLayer.toJSON(message.frontOuterLayers);
+      obj.frontOuterLayers = PadStackOuterLayer.toJSON(message.frontOuterLayers)
     }
     if (message.backOuterLayers !== undefined) {
-      obj.backOuterLayers = PadStackOuterLayer.toJSON(message.backOuterLayers);
+      obj.backOuterLayers = PadStackOuterLayer.toJSON(message.backOuterLayers)
     }
     if (message.zoneSettings !== undefined) {
-      obj.zoneSettings = ZoneConnectionSettings.toJSON(message.zoneSettings);
+      obj.zoneSettings = ZoneConnectionSettings.toJSON(message.zoneSettings)
     }
     if (message.secondaryDrill !== undefined) {
-      obj.secondaryDrill = DrillProperties.toJSON(message.secondaryDrill);
+      obj.secondaryDrill = DrillProperties.toJSON(message.secondaryDrill)
     }
     if (message.tertiaryDrill !== undefined) {
-      obj.tertiaryDrill = DrillProperties.toJSON(message.tertiaryDrill);
+      obj.tertiaryDrill = DrillProperties.toJSON(message.tertiaryDrill)
     }
     if (message.frontPostMachining !== undefined) {
-      obj.frontPostMachining = PostMachiningProperties.toJSON(message.frontPostMachining);
+      obj.frontPostMachining = PostMachiningProperties.toJSON(
+        message.frontPostMachining,
+      )
     }
     if (message.backPostMachining !== undefined) {
-      obj.backPostMachining = PostMachiningProperties.toJSON(message.backPostMachining);
+      obj.backPostMachining = PostMachiningProperties.toJSON(
+        message.backPostMachining,
+      )
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<PadStack>): PadStack {
-    return PadStack.fromPartial(base ?? {});
+    return PadStack.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<PadStack>): PadStack {
-    const message = createBasePadStack();
-    message.type = object.type ?? 0;
-    message.layers = object.layers?.map((e) => e) || [];
-    message.drill = (object.drill !== undefined && object.drill !== null)
-      ? DrillProperties.fromPartial(object.drill)
-      : undefined;
-    message.unconnectedLayerRemoval = object.unconnectedLayerRemoval ?? 0;
-    message.copperLayers = object.copperLayers?.map((e) => PadStackLayer.fromPartial(e)) || [];
-    message.angle = (object.angle !== undefined && object.angle !== null) ? Angle.fromPartial(object.angle) : undefined;
-    message.frontOuterLayers = (object.frontOuterLayers !== undefined && object.frontOuterLayers !== null)
-      ? PadStackOuterLayer.fromPartial(object.frontOuterLayers)
-      : undefined;
-    message.backOuterLayers = (object.backOuterLayers !== undefined && object.backOuterLayers !== null)
-      ? PadStackOuterLayer.fromPartial(object.backOuterLayers)
-      : undefined;
-    message.zoneSettings = (object.zoneSettings !== undefined && object.zoneSettings !== null)
-      ? ZoneConnectionSettings.fromPartial(object.zoneSettings)
-      : undefined;
-    message.secondaryDrill = (object.secondaryDrill !== undefined && object.secondaryDrill !== null)
-      ? DrillProperties.fromPartial(object.secondaryDrill)
-      : undefined;
-    message.tertiaryDrill = (object.tertiaryDrill !== undefined && object.tertiaryDrill !== null)
-      ? DrillProperties.fromPartial(object.tertiaryDrill)
-      : undefined;
-    message.frontPostMachining = (object.frontPostMachining !== undefined && object.frontPostMachining !== null)
-      ? PostMachiningProperties.fromPartial(object.frontPostMachining)
-      : undefined;
-    message.backPostMachining = (object.backPostMachining !== undefined && object.backPostMachining !== null)
-      ? PostMachiningProperties.fromPartial(object.backPostMachining)
-      : undefined;
-    return message;
+    const message = createBasePadStack()
+    message.type = object.type ?? 0
+    message.layers = object.layers?.map((e) => e) || []
+    message.drill =
+      object.drill !== undefined && object.drill !== null
+        ? DrillProperties.fromPartial(object.drill)
+        : undefined
+    message.unconnectedLayerRemoval = object.unconnectedLayerRemoval ?? 0
+    message.copperLayers =
+      object.copperLayers?.map((e) => PadStackLayer.fromPartial(e)) || []
+    message.angle =
+      object.angle !== undefined && object.angle !== null
+        ? Angle.fromPartial(object.angle)
+        : undefined
+    message.frontOuterLayers =
+      object.frontOuterLayers !== undefined && object.frontOuterLayers !== null
+        ? PadStackOuterLayer.fromPartial(object.frontOuterLayers)
+        : undefined
+    message.backOuterLayers =
+      object.backOuterLayers !== undefined && object.backOuterLayers !== null
+        ? PadStackOuterLayer.fromPartial(object.backOuterLayers)
+        : undefined
+    message.zoneSettings =
+      object.zoneSettings !== undefined && object.zoneSettings !== null
+        ? ZoneConnectionSettings.fromPartial(object.zoneSettings)
+        : undefined
+    message.secondaryDrill =
+      object.secondaryDrill !== undefined && object.secondaryDrill !== null
+        ? DrillProperties.fromPartial(object.secondaryDrill)
+        : undefined
+    message.tertiaryDrill =
+      object.tertiaryDrill !== undefined && object.tertiaryDrill !== null
+        ? DrillProperties.fromPartial(object.tertiaryDrill)
+        : undefined
+    message.frontPostMachining =
+      object.frontPostMachining !== undefined &&
+      object.frontPostMachining !== null
+        ? PostMachiningProperties.fromPartial(object.frontPostMachining)
+        : undefined
+    message.backPostMachining =
+      object.backPostMachining !== undefined &&
+      object.backPostMachining !== null
+        ? PostMachiningProperties.fromPartial(object.backPostMachining)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseVia(): Via {
-  return { id: undefined, position: undefined, padStack: undefined, locked: 0, net: undefined, type: 0 };
+  return {
+    id: undefined,
+    position: undefined,
+    padStack: undefined,
+    locked: 0,
+    net: undefined,
+    type: 0,
+  }
 }
 
 export const Via: MessageFns<Via> = {
-  encode(message: Via, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Via,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.position !== undefined) {
-      Vector2.encode(message.position, writer.uint32(18).fork()).join();
+      Vector2.encode(message.position, writer.uint32(18).fork()).join()
     }
     if (message.padStack !== undefined) {
-      PadStack.encode(message.padStack, writer.uint32(26).fork()).join();
+      PadStack.encode(message.padStack, writer.uint32(26).fork()).join()
     }
     if (message.locked !== 0) {
-      writer.uint32(32).int32(message.locked);
+      writer.uint32(32).int32(message.locked)
     }
     if (message.net !== undefined) {
-      Net.encode(message.net, writer.uint32(42).fork()).join();
+      Net.encode(message.net, writer.uint32(42).fork()).join()
     }
     if (message.type !== 0) {
-      writer.uint32(48).int32(message.type);
+      writer.uint32(48).int32(message.type)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Via {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseVia();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseVia()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.position = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.position = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.padStack = PadStack.decode(reader, reader.uint32());
-          continue;
+          message.padStack = PadStack.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 32) {
-            break;
+            break
           }
 
-          message.locked = reader.int32() as any;
-          continue;
+          message.locked = reader.int32() as any
+          continue
         }
         case 5: {
           if (tag !== 42) {
-            break;
+            break
           }
 
-          message.net = Net.decode(reader, reader.uint32());
-          continue;
+          message.net = Net.decode(reader, reader.uint32())
+          continue
         }
         case 6: {
           if (tag !== 48) {
-            break;
+            break
           }
 
-          message.type = reader.int32() as any;
-          continue;
+          message.type = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Via {
     return {
       id: isSet(object.id) ? KIID.fromJSON(object.id) : undefined,
-      position: isSet(object.position) ? Vector2.fromJSON(object.position) : undefined,
+      position: isSet(object.position)
+        ? Vector2.fromJSON(object.position)
+        : undefined,
       padStack: isSet(object.padStack)
         ? PadStack.fromJSON(object.padStack)
         : isSet(object.pad_stack)
-        ? PadStack.fromJSON(object.pad_stack)
-        : undefined,
+          ? PadStack.fromJSON(object.pad_stack)
+          : undefined,
       locked: isSet(object.locked) ? lockedStateFromJSON(object.locked) : 0,
       net: isSet(object.net) ? Net.fromJSON(object.net) : undefined,
       type: isSet(object.type) ? viaTypeFromJSON(object.type) : 0,
-    };
+    }
   },
 
   toJSON(message: Via): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.position !== undefined) {
-      obj.position = Vector2.toJSON(message.position);
+      obj.position = Vector2.toJSON(message.position)
     }
     if (message.padStack !== undefined) {
-      obj.padStack = PadStack.toJSON(message.padStack);
+      obj.padStack = PadStack.toJSON(message.padStack)
     }
     if (message.locked !== 0) {
-      obj.locked = lockedStateToJSON(message.locked);
+      obj.locked = lockedStateToJSON(message.locked)
     }
     if (message.net !== undefined) {
-      obj.net = Net.toJSON(message.net);
+      obj.net = Net.toJSON(message.net)
     }
     if (message.type !== 0) {
-      obj.type = viaTypeToJSON(message.type);
+      obj.type = viaTypeToJSON(message.type)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Via>): Via {
-    return Via.fromPartial(base ?? {});
+    return Via.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Via>): Via {
-    const message = createBaseVia();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.position = (object.position !== undefined && object.position !== null)
-      ? Vector2.fromPartial(object.position)
-      : undefined;
-    message.padStack = (object.padStack !== undefined && object.padStack !== null)
-      ? PadStack.fromPartial(object.padStack)
-      : undefined;
-    message.locked = object.locked ?? 0;
-    message.net = (object.net !== undefined && object.net !== null) ? Net.fromPartial(object.net) : undefined;
-    message.type = object.type ?? 0;
-    return message;
+    const message = createBaseVia()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.position =
+      object.position !== undefined && object.position !== null
+        ? Vector2.fromPartial(object.position)
+        : undefined
+    message.padStack =
+      object.padStack !== undefined && object.padStack !== null
+        ? PadStack.fromPartial(object.padStack)
+        : undefined
+    message.locked = object.locked ?? 0
+    message.net =
+      object.net !== undefined && object.net !== null
+        ? Net.fromPartial(object.net)
+        : undefined
+    message.type = object.type ?? 0
+    return message
   },
-};
+}
 
 function createBaseBoardGraphicShape(): BoardGraphicShape {
-  return { shape: undefined, layer: 0, net: undefined, id: undefined, locked: 0 };
+  return {
+    shape: undefined,
+    layer: 0,
+    net: undefined,
+    id: undefined,
+    locked: 0,
+  }
 }
 
 export const BoardGraphicShape: MessageFns<BoardGraphicShape> = {
-  encode(message: BoardGraphicShape, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: BoardGraphicShape,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.shape !== undefined) {
-      GraphicShape.encode(message.shape, writer.uint32(10).fork()).join();
+      GraphicShape.encode(message.shape, writer.uint32(10).fork()).join()
     }
     if (message.layer !== 0) {
-      writer.uint32(16).int32(message.layer);
+      writer.uint32(16).int32(message.layer)
     }
     if (message.net !== undefined) {
-      Net.encode(message.net, writer.uint32(26).fork()).join();
+      Net.encode(message.net, writer.uint32(26).fork()).join()
     }
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(34).fork()).join();
+      KIID.encode(message.id, writer.uint32(34).fork()).join()
     }
     if (message.locked !== 0) {
-      writer.uint32(40).int32(message.locked);
+      writer.uint32(40).int32(message.locked)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): BoardGraphicShape {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseBoardGraphicShape();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseBoardGraphicShape()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.shape = GraphicShape.decode(reader, reader.uint32());
-          continue;
+          message.shape = GraphicShape.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.net = Net.decode(reader, reader.uint32());
-          continue;
+          message.net = Net.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 5: {
           if (tag !== 40) {
-            break;
+            break
           }
 
-          message.locked = reader.int32() as any;
-          continue;
+          message.locked = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): BoardGraphicShape {
     return {
-      shape: isSet(object.shape) ? GraphicShape.fromJSON(object.shape) : undefined,
+      shape: isSet(object.shape)
+        ? GraphicShape.fromJSON(object.shape)
+        : undefined,
       layer: isSet(object.layer) ? boardLayerFromJSON(object.layer) : 0,
       net: isSet(object.net) ? Net.fromJSON(object.net) : undefined,
       id: isSet(object.id) ? KIID.fromJSON(object.id) : undefined,
       locked: isSet(object.locked) ? lockedStateFromJSON(object.locked) : 0,
-    };
+    }
   },
 
   toJSON(message: BoardGraphicShape): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.shape !== undefined) {
-      obj.shape = GraphicShape.toJSON(message.shape);
+      obj.shape = GraphicShape.toJSON(message.shape)
     }
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
     if (message.net !== undefined) {
-      obj.net = Net.toJSON(message.net);
+      obj.net = Net.toJSON(message.net)
     }
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.locked !== 0) {
-      obj.locked = lockedStateToJSON(message.locked);
+      obj.locked = lockedStateToJSON(message.locked)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<BoardGraphicShape>): BoardGraphicShape {
-    return BoardGraphicShape.fromPartial(base ?? {});
+    return BoardGraphicShape.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<BoardGraphicShape>): BoardGraphicShape {
-    const message = createBaseBoardGraphicShape();
-    message.shape = (object.shape !== undefined && object.shape !== null)
-      ? GraphicShape.fromPartial(object.shape)
-      : undefined;
-    message.layer = object.layer ?? 0;
-    message.net = (object.net !== undefined && object.net !== null) ? Net.fromPartial(object.net) : undefined;
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.locked = object.locked ?? 0;
-    return message;
+    const message = createBaseBoardGraphicShape()
+    message.shape =
+      object.shape !== undefined && object.shape !== null
+        ? GraphicShape.fromPartial(object.shape)
+        : undefined
+    message.layer = object.layer ?? 0
+    message.net =
+      object.net !== undefined && object.net !== null
+        ? Net.fromPartial(object.net)
+        : undefined
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.locked = object.locked ?? 0
+    return message
   },
-};
+}
 
 function createBaseBoardText(): BoardText {
-  return { id: undefined, text: undefined, layer: 0, knockout: false, locked: 0 };
+  return {
+    id: undefined,
+    text: undefined,
+    layer: 0,
+    knockout: false,
+    locked: 0,
+  }
 }
 
 export const BoardText: MessageFns<BoardText> = {
-  encode(message: BoardText, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: BoardText,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.text !== undefined) {
-      Text.encode(message.text, writer.uint32(18).fork()).join();
+      Text.encode(message.text, writer.uint32(18).fork()).join()
     }
     if (message.layer !== 0) {
-      writer.uint32(24).int32(message.layer);
+      writer.uint32(24).int32(message.layer)
     }
     if (message.knockout !== false) {
-      writer.uint32(32).bool(message.knockout);
+      writer.uint32(32).bool(message.knockout)
     }
     if (message.locked !== 0) {
-      writer.uint32(40).int32(message.locked);
+      writer.uint32(40).int32(message.locked)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): BoardText {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseBoardText();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseBoardText()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.text = Text.decode(reader, reader.uint32());
-          continue;
+          message.text = Text.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 24) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
         case 4: {
           if (tag !== 32) {
-            break;
+            break
           }
 
-          message.knockout = reader.bool();
-          continue;
+          message.knockout = reader.bool()
+          continue
         }
         case 5: {
           if (tag !== 40) {
-            break;
+            break
           }
 
-          message.locked = reader.int32() as any;
-          continue;
+          message.locked = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): BoardText {
@@ -4961,211 +5244,236 @@ export const BoardText: MessageFns<BoardText> = {
       id: isSet(object.id) ? KIID.fromJSON(object.id) : undefined,
       text: isSet(object.text) ? Text.fromJSON(object.text) : undefined,
       layer: isSet(object.layer) ? boardLayerFromJSON(object.layer) : 0,
-      knockout: isSet(object.knockout) ? globalThis.Boolean(object.knockout) : false,
+      knockout: isSet(object.knockout)
+        ? globalThis.Boolean(object.knockout)
+        : false,
       locked: isSet(object.locked) ? lockedStateFromJSON(object.locked) : 0,
-    };
+    }
   },
 
   toJSON(message: BoardText): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.text !== undefined) {
-      obj.text = Text.toJSON(message.text);
+      obj.text = Text.toJSON(message.text)
     }
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
     if (message.knockout !== false) {
-      obj.knockout = message.knockout;
+      obj.knockout = message.knockout
     }
     if (message.locked !== 0) {
-      obj.locked = lockedStateToJSON(message.locked);
+      obj.locked = lockedStateToJSON(message.locked)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<BoardText>): BoardText {
-    return BoardText.fromPartial(base ?? {});
+    return BoardText.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<BoardText>): BoardText {
-    const message = createBaseBoardText();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.text = (object.text !== undefined && object.text !== null) ? Text.fromPartial(object.text) : undefined;
-    message.layer = object.layer ?? 0;
-    message.knockout = object.knockout ?? false;
-    message.locked = object.locked ?? 0;
-    return message;
+    const message = createBaseBoardText()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.text =
+      object.text !== undefined && object.text !== null
+        ? Text.fromPartial(object.text)
+        : undefined
+    message.layer = object.layer ?? 0
+    message.knockout = object.knockout ?? false
+    message.locked = object.locked ?? 0
+    return message
   },
-};
+}
 
 function createBaseBoardTextBox(): BoardTextBox {
-  return { id: undefined, textbox: undefined, layer: 0, locked: 0 };
+  return { id: undefined, textbox: undefined, layer: 0, locked: 0 }
 }
 
 export const BoardTextBox: MessageFns<BoardTextBox> = {
-  encode(message: BoardTextBox, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: BoardTextBox,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.textbox !== undefined) {
-      TextBox.encode(message.textbox, writer.uint32(18).fork()).join();
+      TextBox.encode(message.textbox, writer.uint32(18).fork()).join()
     }
     if (message.layer !== 0) {
-      writer.uint32(24).int32(message.layer);
+      writer.uint32(24).int32(message.layer)
     }
     if (message.locked !== 0) {
-      writer.uint32(32).int32(message.locked);
+      writer.uint32(32).int32(message.locked)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): BoardTextBox {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseBoardTextBox();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseBoardTextBox()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.textbox = TextBox.decode(reader, reader.uint32());
-          continue;
+          message.textbox = TextBox.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 24) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
         case 4: {
           if (tag !== 32) {
-            break;
+            break
           }
 
-          message.locked = reader.int32() as any;
-          continue;
+          message.locked = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): BoardTextBox {
     return {
       id: isSet(object.id) ? KIID.fromJSON(object.id) : undefined,
-      textbox: isSet(object.textbox) ? TextBox.fromJSON(object.textbox) : undefined,
+      textbox: isSet(object.textbox)
+        ? TextBox.fromJSON(object.textbox)
+        : undefined,
       layer: isSet(object.layer) ? boardLayerFromJSON(object.layer) : 0,
       locked: isSet(object.locked) ? lockedStateFromJSON(object.locked) : 0,
-    };
+    }
   },
 
   toJSON(message: BoardTextBox): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.textbox !== undefined) {
-      obj.textbox = TextBox.toJSON(message.textbox);
+      obj.textbox = TextBox.toJSON(message.textbox)
     }
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
     if (message.locked !== 0) {
-      obj.locked = lockedStateToJSON(message.locked);
+      obj.locked = lockedStateToJSON(message.locked)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<BoardTextBox>): BoardTextBox {
-    return BoardTextBox.fromPartial(base ?? {});
+    return BoardTextBox.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<BoardTextBox>): BoardTextBox {
-    const message = createBaseBoardTextBox();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.textbox = (object.textbox !== undefined && object.textbox !== null)
-      ? TextBox.fromPartial(object.textbox)
-      : undefined;
-    message.layer = object.layer ?? 0;
-    message.locked = object.locked ?? 0;
-    return message;
+    const message = createBaseBoardTextBox()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.textbox =
+      object.textbox !== undefined && object.textbox !== null
+        ? TextBox.fromPartial(object.textbox)
+        : undefined
+    message.layer = object.layer ?? 0
+    message.locked = object.locked ?? 0
+    return message
   },
-};
+}
 
 function createBaseThermalSpokeSettings(): ThermalSpokeSettings {
-  return { width: undefined, angle: undefined, gap: undefined };
+  return { width: undefined, angle: undefined, gap: undefined }
 }
 
 export const ThermalSpokeSettings: MessageFns<ThermalSpokeSettings> = {
-  encode(message: ThermalSpokeSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ThermalSpokeSettings,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.width !== undefined) {
-      Distance.encode(message.width, writer.uint32(10).fork()).join();
+      Distance.encode(message.width, writer.uint32(10).fork()).join()
     }
     if (message.angle !== undefined) {
-      Angle.encode(message.angle, writer.uint32(18).fork()).join();
+      Angle.encode(message.angle, writer.uint32(18).fork()).join()
     }
     if (message.gap !== undefined) {
-      Distance.encode(message.gap, writer.uint32(26).fork()).join();
+      Distance.encode(message.gap, writer.uint32(26).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): ThermalSpokeSettings {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseThermalSpokeSettings();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): ThermalSpokeSettings {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseThermalSpokeSettings()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.width = Distance.decode(reader, reader.uint32());
-          continue;
+          message.width = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.angle = Angle.decode(reader, reader.uint32());
-          continue;
+          message.angle = Angle.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.gap = Distance.decode(reader, reader.uint32());
-          continue;
+          message.gap = Distance.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ThermalSpokeSettings {
@@ -5173,93 +5481,104 @@ export const ThermalSpokeSettings: MessageFns<ThermalSpokeSettings> = {
       width: isSet(object.width) ? Distance.fromJSON(object.width) : undefined,
       angle: isSet(object.angle) ? Angle.fromJSON(object.angle) : undefined,
       gap: isSet(object.gap) ? Distance.fromJSON(object.gap) : undefined,
-    };
+    }
   },
 
   toJSON(message: ThermalSpokeSettings): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.width !== undefined) {
-      obj.width = Distance.toJSON(message.width);
+      obj.width = Distance.toJSON(message.width)
     }
     if (message.angle !== undefined) {
-      obj.angle = Angle.toJSON(message.angle);
+      obj.angle = Angle.toJSON(message.angle)
     }
     if (message.gap !== undefined) {
-      obj.gap = Distance.toJSON(message.gap);
+      obj.gap = Distance.toJSON(message.gap)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ThermalSpokeSettings>): ThermalSpokeSettings {
-    return ThermalSpokeSettings.fromPartial(base ?? {});
+    return ThermalSpokeSettings.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<ThermalSpokeSettings>): ThermalSpokeSettings {
-    const message = createBaseThermalSpokeSettings();
-    message.width = (object.width !== undefined && object.width !== null)
-      ? Distance.fromPartial(object.width)
-      : undefined;
-    message.angle = (object.angle !== undefined && object.angle !== null) ? Angle.fromPartial(object.angle) : undefined;
-    message.gap = (object.gap !== undefined && object.gap !== null) ? Distance.fromPartial(object.gap) : undefined;
-    return message;
+    const message = createBaseThermalSpokeSettings()
+    message.width =
+      object.width !== undefined && object.width !== null
+        ? Distance.fromPartial(object.width)
+        : undefined
+    message.angle =
+      object.angle !== undefined && object.angle !== null
+        ? Angle.fromPartial(object.angle)
+        : undefined
+    message.gap =
+      object.gap !== undefined && object.gap !== null
+        ? Distance.fromPartial(object.gap)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseSymbolPinInfo(): SymbolPinInfo {
-  return { name: "", type: 0, noConnect: false };
+  return { name: "", type: 0, noConnect: false }
 }
 
 export const SymbolPinInfo: MessageFns<SymbolPinInfo> = {
-  encode(message: SymbolPinInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: SymbolPinInfo,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.name !== "") {
-      writer.uint32(10).string(message.name);
+      writer.uint32(10).string(message.name)
     }
     if (message.type !== 0) {
-      writer.uint32(16).int32(message.type);
+      writer.uint32(16).int32(message.type)
     }
     if (message.noConnect !== false) {
-      writer.uint32(24).bool(message.noConnect);
+      writer.uint32(24).bool(message.noConnect)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): SymbolPinInfo {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseSymbolPinInfo();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseSymbolPinInfo()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.name = reader.string();
-          continue;
+          message.name = reader.string()
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.type = reader.int32() as any;
-          continue;
+          message.type = reader.int32() as any
+          continue
         }
         case 3: {
           if (tag !== 24) {
-            break;
+            break
           }
 
-          message.noConnect = reader.bool();
-          continue;
+          message.noConnect = reader.bool()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): SymbolPinInfo {
@@ -5269,36 +5588,36 @@ export const SymbolPinInfo: MessageFns<SymbolPinInfo> = {
       noConnect: isSet(object.noConnect)
         ? globalThis.Boolean(object.noConnect)
         : isSet(object.no_connect)
-        ? globalThis.Boolean(object.no_connect)
-        : false,
-    };
+          ? globalThis.Boolean(object.no_connect)
+          : false,
+    }
   },
 
   toJSON(message: SymbolPinInfo): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.name !== "") {
-      obj.name = message.name;
+      obj.name = message.name
     }
     if (message.type !== 0) {
-      obj.type = electricalPinTypeToJSON(message.type);
+      obj.type = electricalPinTypeToJSON(message.type)
     }
     if (message.noConnect !== false) {
-      obj.noConnect = message.noConnect;
+      obj.noConnect = message.noConnect
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<SymbolPinInfo>): SymbolPinInfo {
-    return SymbolPinInfo.fromPartial(base ?? {});
+    return SymbolPinInfo.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<SymbolPinInfo>): SymbolPinInfo {
-    const message = createBaseSymbolPinInfo();
-    message.name = object.name ?? "";
-    message.type = object.type ?? 0;
-    message.noConnect = object.noConnect ?? false;
-    return message;
+    const message = createBaseSymbolPinInfo()
+    message.name = object.name ?? ""
+    message.type = object.type ?? 0
+    message.noConnect = object.noConnect ?? false
+    return message
   },
-};
+}
 
 function createBasePad(): Pad {
   return {
@@ -5313,149 +5632,159 @@ function createBasePad(): Pad {
     padToDieLength: undefined,
     symbolPin: undefined,
     padToDieDelay: undefined,
-  };
+  }
 }
 
 export const Pad: MessageFns<Pad> = {
-  encode(message: Pad, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Pad,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.locked !== 0) {
-      writer.uint32(16).int32(message.locked);
+      writer.uint32(16).int32(message.locked)
     }
     if (message.number !== "") {
-      writer.uint32(26).string(message.number);
+      writer.uint32(26).string(message.number)
     }
     if (message.net !== undefined) {
-      Net.encode(message.net, writer.uint32(34).fork()).join();
+      Net.encode(message.net, writer.uint32(34).fork()).join()
     }
     if (message.type !== 0) {
-      writer.uint32(40).int32(message.type);
+      writer.uint32(40).int32(message.type)
     }
     if (message.padStack !== undefined) {
-      PadStack.encode(message.padStack, writer.uint32(50).fork()).join();
+      PadStack.encode(message.padStack, writer.uint32(50).fork()).join()
     }
     if (message.position !== undefined) {
-      Vector2.encode(message.position, writer.uint32(58).fork()).join();
+      Vector2.encode(message.position, writer.uint32(58).fork()).join()
     }
     if (message.copperClearanceOverride !== undefined) {
-      Distance.encode(message.copperClearanceOverride, writer.uint32(66).fork()).join();
+      Distance.encode(
+        message.copperClearanceOverride,
+        writer.uint32(66).fork(),
+      ).join()
     }
     if (message.padToDieLength !== undefined) {
-      Distance.encode(message.padToDieLength, writer.uint32(74).fork()).join();
+      Distance.encode(message.padToDieLength, writer.uint32(74).fork()).join()
     }
     if (message.symbolPin !== undefined) {
-      SymbolPinInfo.encode(message.symbolPin, writer.uint32(82).fork()).join();
+      SymbolPinInfo.encode(message.symbolPin, writer.uint32(82).fork()).join()
     }
     if (message.padToDieDelay !== undefined) {
-      Time.encode(message.padToDieDelay, writer.uint32(90).fork()).join();
+      Time.encode(message.padToDieDelay, writer.uint32(90).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Pad {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBasePad();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBasePad()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.locked = reader.int32() as any;
-          continue;
+          message.locked = reader.int32() as any
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.number = reader.string();
-          continue;
+          message.number = reader.string()
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.net = Net.decode(reader, reader.uint32());
-          continue;
+          message.net = Net.decode(reader, reader.uint32())
+          continue
         }
         case 5: {
           if (tag !== 40) {
-            break;
+            break
           }
 
-          message.type = reader.int32() as any;
-          continue;
+          message.type = reader.int32() as any
+          continue
         }
         case 6: {
           if (tag !== 50) {
-            break;
+            break
           }
 
-          message.padStack = PadStack.decode(reader, reader.uint32());
-          continue;
+          message.padStack = PadStack.decode(reader, reader.uint32())
+          continue
         }
         case 7: {
           if (tag !== 58) {
-            break;
+            break
           }
 
-          message.position = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.position = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 8: {
           if (tag !== 66) {
-            break;
+            break
           }
 
-          message.copperClearanceOverride = Distance.decode(reader, reader.uint32());
-          continue;
+          message.copperClearanceOverride = Distance.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 9: {
           if (tag !== 74) {
-            break;
+            break
           }
 
-          message.padToDieLength = Distance.decode(reader, reader.uint32());
-          continue;
+          message.padToDieLength = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 10: {
           if (tag !== 82) {
-            break;
+            break
           }
 
-          message.symbolPin = SymbolPinInfo.decode(reader, reader.uint32());
-          continue;
+          message.symbolPin = SymbolPinInfo.decode(reader, reader.uint32())
+          continue
         }
         case 11: {
           if (tag !== 90) {
-            break;
+            break
           }
 
-          message.padToDieDelay = Time.decode(reader, reader.uint32());
-          continue;
+          message.padToDieDelay = Time.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Pad {
@@ -5468,102 +5797,118 @@ export const Pad: MessageFns<Pad> = {
       padStack: isSet(object.padStack)
         ? PadStack.fromJSON(object.padStack)
         : isSet(object.pad_stack)
-        ? PadStack.fromJSON(object.pad_stack)
+          ? PadStack.fromJSON(object.pad_stack)
+          : undefined,
+      position: isSet(object.position)
+        ? Vector2.fromJSON(object.position)
         : undefined,
-      position: isSet(object.position) ? Vector2.fromJSON(object.position) : undefined,
       copperClearanceOverride: isSet(object.copperClearanceOverride)
         ? Distance.fromJSON(object.copperClearanceOverride)
         : isSet(object.copper_clearance_override)
-        ? Distance.fromJSON(object.copper_clearance_override)
-        : undefined,
+          ? Distance.fromJSON(object.copper_clearance_override)
+          : undefined,
       padToDieLength: isSet(object.padToDieLength)
         ? Distance.fromJSON(object.padToDieLength)
         : isSet(object.pad_to_die_length)
-        ? Distance.fromJSON(object.pad_to_die_length)
-        : undefined,
+          ? Distance.fromJSON(object.pad_to_die_length)
+          : undefined,
       symbolPin: isSet(object.symbolPin)
         ? SymbolPinInfo.fromJSON(object.symbolPin)
         : isSet(object.symbol_pin)
-        ? SymbolPinInfo.fromJSON(object.symbol_pin)
-        : undefined,
+          ? SymbolPinInfo.fromJSON(object.symbol_pin)
+          : undefined,
       padToDieDelay: isSet(object.padToDieDelay)
         ? Time.fromJSON(object.padToDieDelay)
         : isSet(object.pad_to_die_delay)
-        ? Time.fromJSON(object.pad_to_die_delay)
-        : undefined,
-    };
+          ? Time.fromJSON(object.pad_to_die_delay)
+          : undefined,
+    }
   },
 
   toJSON(message: Pad): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.locked !== 0) {
-      obj.locked = lockedStateToJSON(message.locked);
+      obj.locked = lockedStateToJSON(message.locked)
     }
     if (message.number !== "") {
-      obj.number = message.number;
+      obj.number = message.number
     }
     if (message.net !== undefined) {
-      obj.net = Net.toJSON(message.net);
+      obj.net = Net.toJSON(message.net)
     }
     if (message.type !== 0) {
-      obj.type = padTypeToJSON(message.type);
+      obj.type = padTypeToJSON(message.type)
     }
     if (message.padStack !== undefined) {
-      obj.padStack = PadStack.toJSON(message.padStack);
+      obj.padStack = PadStack.toJSON(message.padStack)
     }
     if (message.position !== undefined) {
-      obj.position = Vector2.toJSON(message.position);
+      obj.position = Vector2.toJSON(message.position)
     }
     if (message.copperClearanceOverride !== undefined) {
-      obj.copperClearanceOverride = Distance.toJSON(message.copperClearanceOverride);
+      obj.copperClearanceOverride = Distance.toJSON(
+        message.copperClearanceOverride,
+      )
     }
     if (message.padToDieLength !== undefined) {
-      obj.padToDieLength = Distance.toJSON(message.padToDieLength);
+      obj.padToDieLength = Distance.toJSON(message.padToDieLength)
     }
     if (message.symbolPin !== undefined) {
-      obj.symbolPin = SymbolPinInfo.toJSON(message.symbolPin);
+      obj.symbolPin = SymbolPinInfo.toJSON(message.symbolPin)
     }
     if (message.padToDieDelay !== undefined) {
-      obj.padToDieDelay = Time.toJSON(message.padToDieDelay);
+      obj.padToDieDelay = Time.toJSON(message.padToDieDelay)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Pad>): Pad {
-    return Pad.fromPartial(base ?? {});
+    return Pad.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Pad>): Pad {
-    const message = createBasePad();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.locked = object.locked ?? 0;
-    message.number = object.number ?? "";
-    message.net = (object.net !== undefined && object.net !== null) ? Net.fromPartial(object.net) : undefined;
-    message.type = object.type ?? 0;
-    message.padStack = (object.padStack !== undefined && object.padStack !== null)
-      ? PadStack.fromPartial(object.padStack)
-      : undefined;
-    message.position = (object.position !== undefined && object.position !== null)
-      ? Vector2.fromPartial(object.position)
-      : undefined;
+    const message = createBasePad()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.locked = object.locked ?? 0
+    message.number = object.number ?? ""
+    message.net =
+      object.net !== undefined && object.net !== null
+        ? Net.fromPartial(object.net)
+        : undefined
+    message.type = object.type ?? 0
+    message.padStack =
+      object.padStack !== undefined && object.padStack !== null
+        ? PadStack.fromPartial(object.padStack)
+        : undefined
+    message.position =
+      object.position !== undefined && object.position !== null
+        ? Vector2.fromPartial(object.position)
+        : undefined
     message.copperClearanceOverride =
-      (object.copperClearanceOverride !== undefined && object.copperClearanceOverride !== null)
+      object.copperClearanceOverride !== undefined &&
+      object.copperClearanceOverride !== null
         ? Distance.fromPartial(object.copperClearanceOverride)
-        : undefined;
-    message.padToDieLength = (object.padToDieLength !== undefined && object.padToDieLength !== null)
-      ? Distance.fromPartial(object.padToDieLength)
-      : undefined;
-    message.symbolPin = (object.symbolPin !== undefined && object.symbolPin !== null)
-      ? SymbolPinInfo.fromPartial(object.symbolPin)
-      : undefined;
-    message.padToDieDelay = (object.padToDieDelay !== undefined && object.padToDieDelay !== null)
-      ? Time.fromPartial(object.padToDieDelay)
-      : undefined;
-    return message;
+        : undefined
+    message.padToDieLength =
+      object.padToDieLength !== undefined && object.padToDieLength !== null
+        ? Distance.fromPartial(object.padToDieLength)
+        : undefined
+    message.symbolPin =
+      object.symbolPin !== undefined && object.symbolPin !== null
+        ? SymbolPinInfo.fromPartial(object.symbolPin)
+        : undefined
+    message.padToDieDelay =
+      object.padToDieDelay !== undefined && object.padToDieDelay !== null
+        ? Time.fromPartial(object.padToDieDelay)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseHatchFillSettings(): HatchFillSettings {
   return {
@@ -5573,218 +5918,235 @@ function createBaseHatchFillSettings(): HatchFillSettings {
     hatchSmoothingRatio: 0,
     hatchHoleMinAreaRatio: 0,
     borderMode: 0,
-  };
+  }
 }
 
 export const HatchFillSettings: MessageFns<HatchFillSettings> = {
-  encode(message: HatchFillSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: HatchFillSettings,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.thickness !== undefined) {
-      Distance.encode(message.thickness, writer.uint32(10).fork()).join();
+      Distance.encode(message.thickness, writer.uint32(10).fork()).join()
     }
     if (message.gap !== undefined) {
-      Distance.encode(message.gap, writer.uint32(18).fork()).join();
+      Distance.encode(message.gap, writer.uint32(18).fork()).join()
     }
     if (message.orientation !== undefined) {
-      Angle.encode(message.orientation, writer.uint32(26).fork()).join();
+      Angle.encode(message.orientation, writer.uint32(26).fork()).join()
     }
     if (message.hatchSmoothingRatio !== 0) {
-      writer.uint32(33).double(message.hatchSmoothingRatio);
+      writer.uint32(33).double(message.hatchSmoothingRatio)
     }
     if (message.hatchHoleMinAreaRatio !== 0) {
-      writer.uint32(41).double(message.hatchHoleMinAreaRatio);
+      writer.uint32(41).double(message.hatchHoleMinAreaRatio)
     }
     if (message.borderMode !== 0) {
-      writer.uint32(48).int32(message.borderMode);
+      writer.uint32(48).int32(message.borderMode)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): HatchFillSettings {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseHatchFillSettings();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseHatchFillSettings()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.thickness = Distance.decode(reader, reader.uint32());
-          continue;
+          message.thickness = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.gap = Distance.decode(reader, reader.uint32());
-          continue;
+          message.gap = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.orientation = Angle.decode(reader, reader.uint32());
-          continue;
+          message.orientation = Angle.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 33) {
-            break;
+            break
           }
 
-          message.hatchSmoothingRatio = reader.double();
-          continue;
+          message.hatchSmoothingRatio = reader.double()
+          continue
         }
         case 5: {
           if (tag !== 41) {
-            break;
+            break
           }
 
-          message.hatchHoleMinAreaRatio = reader.double();
-          continue;
+          message.hatchHoleMinAreaRatio = reader.double()
+          continue
         }
         case 6: {
           if (tag !== 48) {
-            break;
+            break
           }
 
-          message.borderMode = reader.int32() as any;
-          continue;
+          message.borderMode = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): HatchFillSettings {
     return {
-      thickness: isSet(object.thickness) ? Distance.fromJSON(object.thickness) : undefined,
+      thickness: isSet(object.thickness)
+        ? Distance.fromJSON(object.thickness)
+        : undefined,
       gap: isSet(object.gap) ? Distance.fromJSON(object.gap) : undefined,
-      orientation: isSet(object.orientation) ? Angle.fromJSON(object.orientation) : undefined,
+      orientation: isSet(object.orientation)
+        ? Angle.fromJSON(object.orientation)
+        : undefined,
       hatchSmoothingRatio: isSet(object.hatchSmoothingRatio)
         ? globalThis.Number(object.hatchSmoothingRatio)
         : isSet(object.hatch_smoothing_ratio)
-        ? globalThis.Number(object.hatch_smoothing_ratio)
-        : 0,
+          ? globalThis.Number(object.hatch_smoothing_ratio)
+          : 0,
       hatchHoleMinAreaRatio: isSet(object.hatchHoleMinAreaRatio)
         ? globalThis.Number(object.hatchHoleMinAreaRatio)
         : isSet(object.hatch_hole_min_area_ratio)
-        ? globalThis.Number(object.hatch_hole_min_area_ratio)
-        : 0,
+          ? globalThis.Number(object.hatch_hole_min_area_ratio)
+          : 0,
       borderMode: isSet(object.borderMode)
         ? zoneHatchFillBorderModeFromJSON(object.borderMode)
         : isSet(object.border_mode)
-        ? zoneHatchFillBorderModeFromJSON(object.border_mode)
-        : 0,
-    };
+          ? zoneHatchFillBorderModeFromJSON(object.border_mode)
+          : 0,
+    }
   },
 
   toJSON(message: HatchFillSettings): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.thickness !== undefined) {
-      obj.thickness = Distance.toJSON(message.thickness);
+      obj.thickness = Distance.toJSON(message.thickness)
     }
     if (message.gap !== undefined) {
-      obj.gap = Distance.toJSON(message.gap);
+      obj.gap = Distance.toJSON(message.gap)
     }
     if (message.orientation !== undefined) {
-      obj.orientation = Angle.toJSON(message.orientation);
+      obj.orientation = Angle.toJSON(message.orientation)
     }
     if (message.hatchSmoothingRatio !== 0) {
-      obj.hatchSmoothingRatio = message.hatchSmoothingRatio;
+      obj.hatchSmoothingRatio = message.hatchSmoothingRatio
     }
     if (message.hatchHoleMinAreaRatio !== 0) {
-      obj.hatchHoleMinAreaRatio = message.hatchHoleMinAreaRatio;
+      obj.hatchHoleMinAreaRatio = message.hatchHoleMinAreaRatio
     }
     if (message.borderMode !== 0) {
-      obj.borderMode = zoneHatchFillBorderModeToJSON(message.borderMode);
+      obj.borderMode = zoneHatchFillBorderModeToJSON(message.borderMode)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<HatchFillSettings>): HatchFillSettings {
-    return HatchFillSettings.fromPartial(base ?? {});
+    return HatchFillSettings.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<HatchFillSettings>): HatchFillSettings {
-    const message = createBaseHatchFillSettings();
-    message.thickness = (object.thickness !== undefined && object.thickness !== null)
-      ? Distance.fromPartial(object.thickness)
-      : undefined;
-    message.gap = (object.gap !== undefined && object.gap !== null) ? Distance.fromPartial(object.gap) : undefined;
-    message.orientation = (object.orientation !== undefined && object.orientation !== null)
-      ? Angle.fromPartial(object.orientation)
-      : undefined;
-    message.hatchSmoothingRatio = object.hatchSmoothingRatio ?? 0;
-    message.hatchHoleMinAreaRatio = object.hatchHoleMinAreaRatio ?? 0;
-    message.borderMode = object.borderMode ?? 0;
-    return message;
+    const message = createBaseHatchFillSettings()
+    message.thickness =
+      object.thickness !== undefined && object.thickness !== null
+        ? Distance.fromPartial(object.thickness)
+        : undefined
+    message.gap =
+      object.gap !== undefined && object.gap !== null
+        ? Distance.fromPartial(object.gap)
+        : undefined
+    message.orientation =
+      object.orientation !== undefined && object.orientation !== null
+        ? Angle.fromPartial(object.orientation)
+        : undefined
+    message.hatchSmoothingRatio = object.hatchSmoothingRatio ?? 0
+    message.hatchHoleMinAreaRatio = object.hatchHoleMinAreaRatio ?? 0
+    message.borderMode = object.borderMode ?? 0
+    return message
   },
-};
+}
 
 function createBaseTeardropSettings(): TeardropSettings {
-  return { type: 0 };
+  return { type: 0 }
 }
 
 export const TeardropSettings: MessageFns<TeardropSettings> = {
-  encode(message: TeardropSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: TeardropSettings,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.type !== 0) {
-      writer.uint32(8).int32(message.type);
+      writer.uint32(8).int32(message.type)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): TeardropSettings {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTeardropSettings();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseTeardropSettings()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.type = reader.int32() as any;
-          continue;
+          message.type = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): TeardropSettings {
-    return { type: isSet(object.type) ? teardropTypeFromJSON(object.type) : 0 };
+    return { type: isSet(object.type) ? teardropTypeFromJSON(object.type) : 0 }
   },
 
   toJSON(message: TeardropSettings): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.type !== 0) {
-      obj.type = teardropTypeToJSON(message.type);
+      obj.type = teardropTypeToJSON(message.type)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<TeardropSettings>): TeardropSettings {
-    return TeardropSettings.fromPartial(base ?? {});
+    return TeardropSettings.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<TeardropSettings>): TeardropSettings {
-    const message = createBaseTeardropSettings();
-    message.type = object.type ?? 0;
-    return message;
+    const message = createBaseTeardropSettings()
+    message.type = object.type ?? 0
+    return message
   },
-};
+}
 
 function createBaseCopperZoneSettings(): CopperZoneSettings {
   return {
@@ -5797,222 +6159,255 @@ function createBaseCopperZoneSettings(): CopperZoneSettings {
     hatchSettings: undefined,
     net: undefined,
     teardrop: undefined,
-  };
+  }
 }
 
 export const CopperZoneSettings: MessageFns<CopperZoneSettings> = {
-  encode(message: CopperZoneSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: CopperZoneSettings,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.connection !== undefined) {
-      ZoneConnectionSettings.encode(message.connection, writer.uint32(10).fork()).join();
+      ZoneConnectionSettings.encode(
+        message.connection,
+        writer.uint32(10).fork(),
+      ).join()
     }
     if (message.clearance !== undefined) {
-      Distance.encode(message.clearance, writer.uint32(18).fork()).join();
+      Distance.encode(message.clearance, writer.uint32(18).fork()).join()
     }
     if (message.minThickness !== undefined) {
-      Distance.encode(message.minThickness, writer.uint32(26).fork()).join();
+      Distance.encode(message.minThickness, writer.uint32(26).fork()).join()
     }
     if (message.islandMode !== 0) {
-      writer.uint32(32).int32(message.islandMode);
+      writer.uint32(32).int32(message.islandMode)
     }
     if (message.minIslandArea !== 0) {
-      writer.uint32(40).uint64(message.minIslandArea);
+      writer.uint32(40).uint64(message.minIslandArea)
     }
     if (message.fillMode !== 0) {
-      writer.uint32(48).int32(message.fillMode);
+      writer.uint32(48).int32(message.fillMode)
     }
     if (message.hatchSettings !== undefined) {
-      HatchFillSettings.encode(message.hatchSettings, writer.uint32(58).fork()).join();
+      HatchFillSettings.encode(
+        message.hatchSettings,
+        writer.uint32(58).fork(),
+      ).join()
     }
     if (message.net !== undefined) {
-      Net.encode(message.net, writer.uint32(66).fork()).join();
+      Net.encode(message.net, writer.uint32(66).fork()).join()
     }
     if (message.teardrop !== undefined) {
-      TeardropSettings.encode(message.teardrop, writer.uint32(74).fork()).join();
+      TeardropSettings.encode(message.teardrop, writer.uint32(74).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): CopperZoneSettings {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseCopperZoneSettings();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): CopperZoneSettings {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseCopperZoneSettings()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.connection = ZoneConnectionSettings.decode(reader, reader.uint32());
-          continue;
+          message.connection = ZoneConnectionSettings.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.clearance = Distance.decode(reader, reader.uint32());
-          continue;
+          message.clearance = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.minThickness = Distance.decode(reader, reader.uint32());
-          continue;
+          message.minThickness = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 32) {
-            break;
+            break
           }
 
-          message.islandMode = reader.int32() as any;
-          continue;
+          message.islandMode = reader.int32() as any
+          continue
         }
         case 5: {
           if (tag !== 40) {
-            break;
+            break
           }
 
-          message.minIslandArea = longToNumber(reader.uint64());
-          continue;
+          message.minIslandArea = longToNumber(reader.uint64())
+          continue
         }
         case 6: {
           if (tag !== 48) {
-            break;
+            break
           }
 
-          message.fillMode = reader.int32() as any;
-          continue;
+          message.fillMode = reader.int32() as any
+          continue
         }
         case 7: {
           if (tag !== 58) {
-            break;
+            break
           }
 
-          message.hatchSettings = HatchFillSettings.decode(reader, reader.uint32());
-          continue;
+          message.hatchSettings = HatchFillSettings.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 8: {
           if (tag !== 66) {
-            break;
+            break
           }
 
-          message.net = Net.decode(reader, reader.uint32());
-          continue;
+          message.net = Net.decode(reader, reader.uint32())
+          continue
         }
         case 9: {
           if (tag !== 74) {
-            break;
+            break
           }
 
-          message.teardrop = TeardropSettings.decode(reader, reader.uint32());
-          continue;
+          message.teardrop = TeardropSettings.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): CopperZoneSettings {
     return {
-      connection: isSet(object.connection) ? ZoneConnectionSettings.fromJSON(object.connection) : undefined,
-      clearance: isSet(object.clearance) ? Distance.fromJSON(object.clearance) : undefined,
+      connection: isSet(object.connection)
+        ? ZoneConnectionSettings.fromJSON(object.connection)
+        : undefined,
+      clearance: isSet(object.clearance)
+        ? Distance.fromJSON(object.clearance)
+        : undefined,
       minThickness: isSet(object.minThickness)
         ? Distance.fromJSON(object.minThickness)
         : isSet(object.min_thickness)
-        ? Distance.fromJSON(object.min_thickness)
-        : undefined,
+          ? Distance.fromJSON(object.min_thickness)
+          : undefined,
       islandMode: isSet(object.islandMode)
         ? islandRemovalModeFromJSON(object.islandMode)
         : isSet(object.island_mode)
-        ? islandRemovalModeFromJSON(object.island_mode)
-        : 0,
+          ? islandRemovalModeFromJSON(object.island_mode)
+          : 0,
       minIslandArea: isSet(object.minIslandArea)
         ? globalThis.Number(object.minIslandArea)
         : isSet(object.min_island_area)
-        ? globalThis.Number(object.min_island_area)
-        : 0,
+          ? globalThis.Number(object.min_island_area)
+          : 0,
       fillMode: isSet(object.fillMode)
         ? zoneFillModeFromJSON(object.fillMode)
         : isSet(object.fill_mode)
-        ? zoneFillModeFromJSON(object.fill_mode)
-        : 0,
+          ? zoneFillModeFromJSON(object.fill_mode)
+          : 0,
       hatchSettings: isSet(object.hatchSettings)
         ? HatchFillSettings.fromJSON(object.hatchSettings)
         : isSet(object.hatch_settings)
-        ? HatchFillSettings.fromJSON(object.hatch_settings)
-        : undefined,
+          ? HatchFillSettings.fromJSON(object.hatch_settings)
+          : undefined,
       net: isSet(object.net) ? Net.fromJSON(object.net) : undefined,
-      teardrop: isSet(object.teardrop) ? TeardropSettings.fromJSON(object.teardrop) : undefined,
-    };
+      teardrop: isSet(object.teardrop)
+        ? TeardropSettings.fromJSON(object.teardrop)
+        : undefined,
+    }
   },
 
   toJSON(message: CopperZoneSettings): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.connection !== undefined) {
-      obj.connection = ZoneConnectionSettings.toJSON(message.connection);
+      obj.connection = ZoneConnectionSettings.toJSON(message.connection)
     }
     if (message.clearance !== undefined) {
-      obj.clearance = Distance.toJSON(message.clearance);
+      obj.clearance = Distance.toJSON(message.clearance)
     }
     if (message.minThickness !== undefined) {
-      obj.minThickness = Distance.toJSON(message.minThickness);
+      obj.minThickness = Distance.toJSON(message.minThickness)
     }
     if (message.islandMode !== 0) {
-      obj.islandMode = islandRemovalModeToJSON(message.islandMode);
+      obj.islandMode = islandRemovalModeToJSON(message.islandMode)
     }
     if (message.minIslandArea !== 0) {
-      obj.minIslandArea = Math.round(message.minIslandArea);
+      obj.minIslandArea = Math.round(message.minIslandArea)
     }
     if (message.fillMode !== 0) {
-      obj.fillMode = zoneFillModeToJSON(message.fillMode);
+      obj.fillMode = zoneFillModeToJSON(message.fillMode)
     }
     if (message.hatchSettings !== undefined) {
-      obj.hatchSettings = HatchFillSettings.toJSON(message.hatchSettings);
+      obj.hatchSettings = HatchFillSettings.toJSON(message.hatchSettings)
     }
     if (message.net !== undefined) {
-      obj.net = Net.toJSON(message.net);
+      obj.net = Net.toJSON(message.net)
     }
     if (message.teardrop !== undefined) {
-      obj.teardrop = TeardropSettings.toJSON(message.teardrop);
+      obj.teardrop = TeardropSettings.toJSON(message.teardrop)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<CopperZoneSettings>): CopperZoneSettings {
-    return CopperZoneSettings.fromPartial(base ?? {});
+    return CopperZoneSettings.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<CopperZoneSettings>): CopperZoneSettings {
-    const message = createBaseCopperZoneSettings();
-    message.connection = (object.connection !== undefined && object.connection !== null)
-      ? ZoneConnectionSettings.fromPartial(object.connection)
-      : undefined;
-    message.clearance = (object.clearance !== undefined && object.clearance !== null)
-      ? Distance.fromPartial(object.clearance)
-      : undefined;
-    message.minThickness = (object.minThickness !== undefined && object.minThickness !== null)
-      ? Distance.fromPartial(object.minThickness)
-      : undefined;
-    message.islandMode = object.islandMode ?? 0;
-    message.minIslandArea = object.minIslandArea ?? 0;
-    message.fillMode = object.fillMode ?? 0;
-    message.hatchSettings = (object.hatchSettings !== undefined && object.hatchSettings !== null)
-      ? HatchFillSettings.fromPartial(object.hatchSettings)
-      : undefined;
-    message.net = (object.net !== undefined && object.net !== null) ? Net.fromPartial(object.net) : undefined;
-    message.teardrop = (object.teardrop !== undefined && object.teardrop !== null)
-      ? TeardropSettings.fromPartial(object.teardrop)
-      : undefined;
-    return message;
+    const message = createBaseCopperZoneSettings()
+    message.connection =
+      object.connection !== undefined && object.connection !== null
+        ? ZoneConnectionSettings.fromPartial(object.connection)
+        : undefined
+    message.clearance =
+      object.clearance !== undefined && object.clearance !== null
+        ? Distance.fromPartial(object.clearance)
+        : undefined
+    message.minThickness =
+      object.minThickness !== undefined && object.minThickness !== null
+        ? Distance.fromPartial(object.minThickness)
+        : undefined
+    message.islandMode = object.islandMode ?? 0
+    message.minIslandArea = object.minIslandArea ?? 0
+    message.fillMode = object.fillMode ?? 0
+    message.hatchSettings =
+      object.hatchSettings !== undefined && object.hatchSettings !== null
+        ? HatchFillSettings.fromPartial(object.hatchSettings)
+        : undefined
+    message.net =
+      object.net !== undefined && object.net !== null
+        ? Net.fromPartial(object.net)
+        : undefined
+    message.teardrop =
+      object.teardrop !== undefined && object.teardrop !== null
+        ? TeardropSettings.fromPartial(object.teardrop)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseRuleAreaSettings(): RuleAreaSettings {
   return {
@@ -6024,116 +6419,120 @@ function createBaseRuleAreaSettings(): RuleAreaSettings {
     placementEnabled: false,
     placementSourceType: 0,
     placementSource: "",
-  };
+  }
 }
 
 export const RuleAreaSettings: MessageFns<RuleAreaSettings> = {
-  encode(message: RuleAreaSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: RuleAreaSettings,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.keepoutCopper !== false) {
-      writer.uint32(8).bool(message.keepoutCopper);
+      writer.uint32(8).bool(message.keepoutCopper)
     }
     if (message.keepoutVias !== false) {
-      writer.uint32(16).bool(message.keepoutVias);
+      writer.uint32(16).bool(message.keepoutVias)
     }
     if (message.keepoutTracks !== false) {
-      writer.uint32(24).bool(message.keepoutTracks);
+      writer.uint32(24).bool(message.keepoutTracks)
     }
     if (message.keepoutPads !== false) {
-      writer.uint32(32).bool(message.keepoutPads);
+      writer.uint32(32).bool(message.keepoutPads)
     }
     if (message.keepoutFootprints !== false) {
-      writer.uint32(40).bool(message.keepoutFootprints);
+      writer.uint32(40).bool(message.keepoutFootprints)
     }
     if (message.placementEnabled !== false) {
-      writer.uint32(48).bool(message.placementEnabled);
+      writer.uint32(48).bool(message.placementEnabled)
     }
     if (message.placementSourceType !== 0) {
-      writer.uint32(56).int32(message.placementSourceType);
+      writer.uint32(56).int32(message.placementSourceType)
     }
     if (message.placementSource !== "") {
-      writer.uint32(66).string(message.placementSource);
+      writer.uint32(66).string(message.placementSource)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): RuleAreaSettings {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseRuleAreaSettings();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseRuleAreaSettings()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.keepoutCopper = reader.bool();
-          continue;
+          message.keepoutCopper = reader.bool()
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.keepoutVias = reader.bool();
-          continue;
+          message.keepoutVias = reader.bool()
+          continue
         }
         case 3: {
           if (tag !== 24) {
-            break;
+            break
           }
 
-          message.keepoutTracks = reader.bool();
-          continue;
+          message.keepoutTracks = reader.bool()
+          continue
         }
         case 4: {
           if (tag !== 32) {
-            break;
+            break
           }
 
-          message.keepoutPads = reader.bool();
-          continue;
+          message.keepoutPads = reader.bool()
+          continue
         }
         case 5: {
           if (tag !== 40) {
-            break;
+            break
           }
 
-          message.keepoutFootprints = reader.bool();
-          continue;
+          message.keepoutFootprints = reader.bool()
+          continue
         }
         case 6: {
           if (tag !== 48) {
-            break;
+            break
           }
 
-          message.placementEnabled = reader.bool();
-          continue;
+          message.placementEnabled = reader.bool()
+          continue
         }
         case 7: {
           if (tag !== 56) {
-            break;
+            break
           }
 
-          message.placementSourceType = reader.int32() as any;
-          continue;
+          message.placementSourceType = reader.int32() as any
+          continue
         }
         case 8: {
           if (tag !== 66) {
-            break;
+            break
           }
 
-          message.placementSource = reader.string();
-          continue;
+          message.placementSource = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): RuleAreaSettings {
@@ -6141,293 +6540,320 @@ export const RuleAreaSettings: MessageFns<RuleAreaSettings> = {
       keepoutCopper: isSet(object.keepoutCopper)
         ? globalThis.Boolean(object.keepoutCopper)
         : isSet(object.keepout_copper)
-        ? globalThis.Boolean(object.keepout_copper)
-        : false,
+          ? globalThis.Boolean(object.keepout_copper)
+          : false,
       keepoutVias: isSet(object.keepoutVias)
         ? globalThis.Boolean(object.keepoutVias)
         : isSet(object.keepout_vias)
-        ? globalThis.Boolean(object.keepout_vias)
-        : false,
+          ? globalThis.Boolean(object.keepout_vias)
+          : false,
       keepoutTracks: isSet(object.keepoutTracks)
         ? globalThis.Boolean(object.keepoutTracks)
         : isSet(object.keepout_tracks)
-        ? globalThis.Boolean(object.keepout_tracks)
-        : false,
+          ? globalThis.Boolean(object.keepout_tracks)
+          : false,
       keepoutPads: isSet(object.keepoutPads)
         ? globalThis.Boolean(object.keepoutPads)
         : isSet(object.keepout_pads)
-        ? globalThis.Boolean(object.keepout_pads)
-        : false,
+          ? globalThis.Boolean(object.keepout_pads)
+          : false,
       keepoutFootprints: isSet(object.keepoutFootprints)
         ? globalThis.Boolean(object.keepoutFootprints)
         : isSet(object.keepout_footprints)
-        ? globalThis.Boolean(object.keepout_footprints)
-        : false,
+          ? globalThis.Boolean(object.keepout_footprints)
+          : false,
       placementEnabled: isSet(object.placementEnabled)
         ? globalThis.Boolean(object.placementEnabled)
         : isSet(object.placement_enabled)
-        ? globalThis.Boolean(object.placement_enabled)
-        : false,
+          ? globalThis.Boolean(object.placement_enabled)
+          : false,
       placementSourceType: isSet(object.placementSourceType)
         ? placementRuleSourceTypeFromJSON(object.placementSourceType)
         : isSet(object.placement_source_type)
-        ? placementRuleSourceTypeFromJSON(object.placement_source_type)
-        : 0,
+          ? placementRuleSourceTypeFromJSON(object.placement_source_type)
+          : 0,
       placementSource: isSet(object.placementSource)
         ? globalThis.String(object.placementSource)
         : isSet(object.placement_source)
-        ? globalThis.String(object.placement_source)
-        : "",
-    };
+          ? globalThis.String(object.placement_source)
+          : "",
+    }
   },
 
   toJSON(message: RuleAreaSettings): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.keepoutCopper !== false) {
-      obj.keepoutCopper = message.keepoutCopper;
+      obj.keepoutCopper = message.keepoutCopper
     }
     if (message.keepoutVias !== false) {
-      obj.keepoutVias = message.keepoutVias;
+      obj.keepoutVias = message.keepoutVias
     }
     if (message.keepoutTracks !== false) {
-      obj.keepoutTracks = message.keepoutTracks;
+      obj.keepoutTracks = message.keepoutTracks
     }
     if (message.keepoutPads !== false) {
-      obj.keepoutPads = message.keepoutPads;
+      obj.keepoutPads = message.keepoutPads
     }
     if (message.keepoutFootprints !== false) {
-      obj.keepoutFootprints = message.keepoutFootprints;
+      obj.keepoutFootprints = message.keepoutFootprints
     }
     if (message.placementEnabled !== false) {
-      obj.placementEnabled = message.placementEnabled;
+      obj.placementEnabled = message.placementEnabled
     }
     if (message.placementSourceType !== 0) {
-      obj.placementSourceType = placementRuleSourceTypeToJSON(message.placementSourceType);
+      obj.placementSourceType = placementRuleSourceTypeToJSON(
+        message.placementSourceType,
+      )
     }
     if (message.placementSource !== "") {
-      obj.placementSource = message.placementSource;
+      obj.placementSource = message.placementSource
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<RuleAreaSettings>): RuleAreaSettings {
-    return RuleAreaSettings.fromPartial(base ?? {});
+    return RuleAreaSettings.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<RuleAreaSettings>): RuleAreaSettings {
-    const message = createBaseRuleAreaSettings();
-    message.keepoutCopper = object.keepoutCopper ?? false;
-    message.keepoutVias = object.keepoutVias ?? false;
-    message.keepoutTracks = object.keepoutTracks ?? false;
-    message.keepoutPads = object.keepoutPads ?? false;
-    message.keepoutFootprints = object.keepoutFootprints ?? false;
-    message.placementEnabled = object.placementEnabled ?? false;
-    message.placementSourceType = object.placementSourceType ?? 0;
-    message.placementSource = object.placementSource ?? "";
-    return message;
+    const message = createBaseRuleAreaSettings()
+    message.keepoutCopper = object.keepoutCopper ?? false
+    message.keepoutVias = object.keepoutVias ?? false
+    message.keepoutTracks = object.keepoutTracks ?? false
+    message.keepoutPads = object.keepoutPads ?? false
+    message.keepoutFootprints = object.keepoutFootprints ?? false
+    message.placementEnabled = object.placementEnabled ?? false
+    message.placementSourceType = object.placementSourceType ?? 0
+    message.placementSource = object.placementSource ?? ""
+    return message
   },
-};
+}
 
 function createBaseZoneBorderSettings(): ZoneBorderSettings {
-  return { style: 0, pitch: undefined };
+  return { style: 0, pitch: undefined }
 }
 
 export const ZoneBorderSettings: MessageFns<ZoneBorderSettings> = {
-  encode(message: ZoneBorderSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ZoneBorderSettings,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.style !== 0) {
-      writer.uint32(8).int32(message.style);
+      writer.uint32(8).int32(message.style)
     }
     if (message.pitch !== undefined) {
-      Distance.encode(message.pitch, writer.uint32(18).fork()).join();
+      Distance.encode(message.pitch, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): ZoneBorderSettings {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseZoneBorderSettings();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): ZoneBorderSettings {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseZoneBorderSettings()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.style = reader.int32() as any;
-          continue;
+          message.style = reader.int32() as any
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.pitch = Distance.decode(reader, reader.uint32());
-          continue;
+          message.pitch = Distance.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ZoneBorderSettings {
     return {
       style: isSet(object.style) ? zoneBorderStyleFromJSON(object.style) : 0,
       pitch: isSet(object.pitch) ? Distance.fromJSON(object.pitch) : undefined,
-    };
+    }
   },
 
   toJSON(message: ZoneBorderSettings): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.style !== 0) {
-      obj.style = zoneBorderStyleToJSON(message.style);
+      obj.style = zoneBorderStyleToJSON(message.style)
     }
     if (message.pitch !== undefined) {
-      obj.pitch = Distance.toJSON(message.pitch);
+      obj.pitch = Distance.toJSON(message.pitch)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ZoneBorderSettings>): ZoneBorderSettings {
-    return ZoneBorderSettings.fromPartial(base ?? {});
+    return ZoneBorderSettings.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<ZoneBorderSettings>): ZoneBorderSettings {
-    const message = createBaseZoneBorderSettings();
-    message.style = object.style ?? 0;
-    message.pitch = (object.pitch !== undefined && object.pitch !== null)
-      ? Distance.fromPartial(object.pitch)
-      : undefined;
-    return message;
+    const message = createBaseZoneBorderSettings()
+    message.style = object.style ?? 0
+    message.pitch =
+      object.pitch !== undefined && object.pitch !== null
+        ? Distance.fromPartial(object.pitch)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseZoneFilledPolygons(): ZoneFilledPolygons {
-  return { layer: 0, shapes: undefined };
+  return { layer: 0, shapes: undefined }
 }
 
 export const ZoneFilledPolygons: MessageFns<ZoneFilledPolygons> = {
-  encode(message: ZoneFilledPolygons, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ZoneFilledPolygons,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.layer !== 0) {
-      writer.uint32(8).int32(message.layer);
+      writer.uint32(8).int32(message.layer)
     }
     if (message.shapes !== undefined) {
-      PolySet.encode(message.shapes, writer.uint32(18).fork()).join();
+      PolySet.encode(message.shapes, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): ZoneFilledPolygons {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseZoneFilledPolygons();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): ZoneFilledPolygons {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseZoneFilledPolygons()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.shapes = PolySet.decode(reader, reader.uint32());
-          continue;
+          message.shapes = PolySet.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ZoneFilledPolygons {
     return {
       layer: isSet(object.layer) ? boardLayerFromJSON(object.layer) : 0,
-      shapes: isSet(object.shapes) ? PolySet.fromJSON(object.shapes) : undefined,
-    };
+      shapes: isSet(object.shapes)
+        ? PolySet.fromJSON(object.shapes)
+        : undefined,
+    }
   },
 
   toJSON(message: ZoneFilledPolygons): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
     if (message.shapes !== undefined) {
-      obj.shapes = PolySet.toJSON(message.shapes);
+      obj.shapes = PolySet.toJSON(message.shapes)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ZoneFilledPolygons>): ZoneFilledPolygons {
-    return ZoneFilledPolygons.fromPartial(base ?? {});
+    return ZoneFilledPolygons.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<ZoneFilledPolygons>): ZoneFilledPolygons {
-    const message = createBaseZoneFilledPolygons();
-    message.layer = object.layer ?? 0;
-    message.shapes = (object.shapes !== undefined && object.shapes !== null)
-      ? PolySet.fromPartial(object.shapes)
-      : undefined;
-    return message;
+    const message = createBaseZoneFilledPolygons()
+    message.layer = object.layer ?? 0
+    message.shapes =
+      object.shapes !== undefined && object.shapes !== null
+        ? PolySet.fromPartial(object.shapes)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseZoneLayerProperties(): ZoneLayerProperties {
-  return { layer: 0, hatchingOffset: undefined };
+  return { layer: 0, hatchingOffset: undefined }
 }
 
 export const ZoneLayerProperties: MessageFns<ZoneLayerProperties> = {
-  encode(message: ZoneLayerProperties, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ZoneLayerProperties,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.layer !== 0) {
-      writer.uint32(8).int32(message.layer);
+      writer.uint32(8).int32(message.layer)
     }
     if (message.hatchingOffset !== undefined) {
-      Vector2.encode(message.hatchingOffset, writer.uint32(18).fork()).join();
+      Vector2.encode(message.hatchingOffset, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): ZoneLayerProperties {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseZoneLayerProperties();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): ZoneLayerProperties {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseZoneLayerProperties()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.hatchingOffset = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.hatchingOffset = Vector2.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ZoneLayerProperties {
@@ -6436,34 +6862,35 @@ export const ZoneLayerProperties: MessageFns<ZoneLayerProperties> = {
       hatchingOffset: isSet(object.hatchingOffset)
         ? Vector2.fromJSON(object.hatchingOffset)
         : isSet(object.hatching_offset)
-        ? Vector2.fromJSON(object.hatching_offset)
-        : undefined,
-    };
+          ? Vector2.fromJSON(object.hatching_offset)
+          : undefined,
+    }
   },
 
   toJSON(message: ZoneLayerProperties): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
     if (message.hatchingOffset !== undefined) {
-      obj.hatchingOffset = Vector2.toJSON(message.hatchingOffset);
+      obj.hatchingOffset = Vector2.toJSON(message.hatchingOffset)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ZoneLayerProperties>): ZoneLayerProperties {
-    return ZoneLayerProperties.fromPartial(base ?? {});
+    return ZoneLayerProperties.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<ZoneLayerProperties>): ZoneLayerProperties {
-    const message = createBaseZoneLayerProperties();
-    message.layer = object.layer ?? 0;
-    message.hatchingOffset = (object.hatchingOffset !== undefined && object.hatchingOffset !== null)
-      ? Vector2.fromPartial(object.hatchingOffset)
-      : undefined;
-    return message;
+    const message = createBaseZoneLayerProperties()
+    message.layer = object.layer ?? 0
+    message.hatchingOffset =
+      object.hatchingOffset !== undefined && object.hatchingOffset !== null
+        ? Vector2.fromPartial(object.hatchingOffset)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseZone(): Zone {
   return {
@@ -6480,826 +6907,982 @@ function createBaseZone(): Zone {
     border: undefined,
     locked: 0,
     layerProperties: [],
-  };
+  }
 }
 
 export const Zone: MessageFns<Zone> = {
-  encode(message: Zone, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Zone,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.type !== 0) {
-      writer.uint32(16).int32(message.type);
+      writer.uint32(16).int32(message.type)
     }
-    writer.uint32(26).fork();
+    writer.uint32(26).fork()
     for (const v of message.layers) {
-      writer.int32(v);
+      writer.int32(v)
     }
-    writer.join();
+    writer.join()
     if (message.outline !== undefined) {
-      PolySet.encode(message.outline, writer.uint32(34).fork()).join();
+      PolySet.encode(message.outline, writer.uint32(34).fork()).join()
     }
     if (message.name !== "") {
-      writer.uint32(42).string(message.name);
+      writer.uint32(42).string(message.name)
     }
     if (message.copperSettings !== undefined) {
-      CopperZoneSettings.encode(message.copperSettings, writer.uint32(50).fork()).join();
+      CopperZoneSettings.encode(
+        message.copperSettings,
+        writer.uint32(50).fork(),
+      ).join()
     }
     if (message.ruleAreaSettings !== undefined) {
-      RuleAreaSettings.encode(message.ruleAreaSettings, writer.uint32(58).fork()).join();
+      RuleAreaSettings.encode(
+        message.ruleAreaSettings,
+        writer.uint32(58).fork(),
+      ).join()
     }
     if (message.priority !== 0) {
-      writer.uint32(64).uint32(message.priority);
+      writer.uint32(64).uint32(message.priority)
     }
     if (message.filled !== false) {
-      writer.uint32(72).bool(message.filled);
+      writer.uint32(72).bool(message.filled)
     }
     for (const v of message.filledPolygons) {
-      ZoneFilledPolygons.encode(v!, writer.uint32(82).fork()).join();
+      ZoneFilledPolygons.encode(v!, writer.uint32(82).fork()).join()
     }
     if (message.border !== undefined) {
-      ZoneBorderSettings.encode(message.border, writer.uint32(90).fork()).join();
+      ZoneBorderSettings.encode(message.border, writer.uint32(90).fork()).join()
     }
     if (message.locked !== 0) {
-      writer.uint32(96).int32(message.locked);
+      writer.uint32(96).int32(message.locked)
     }
     for (const v of message.layerProperties) {
-      ZoneLayerProperties.encode(v!, writer.uint32(106).fork()).join();
+      ZoneLayerProperties.encode(v!, writer.uint32(106).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Zone {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseZone();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseZone()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.type = reader.int32() as any;
-          continue;
+          message.type = reader.int32() as any
+          continue
         }
         case 3: {
           if (tag === 24) {
-            message.layers.push(reader.int32() as any);
+            message.layers.push(reader.int32() as any)
 
-            continue;
+            continue
           }
 
           if (tag === 26) {
-            const end2 = reader.uint32() + reader.pos;
+            const end2 = reader.uint32() + reader.pos
             while (reader.pos < end2) {
-              message.layers.push(reader.int32() as any);
+              message.layers.push(reader.int32() as any)
             }
 
-            continue;
+            continue
           }
 
-          break;
+          break
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.outline = PolySet.decode(reader, reader.uint32());
-          continue;
+          message.outline = PolySet.decode(reader, reader.uint32())
+          continue
         }
         case 5: {
           if (tag !== 42) {
-            break;
+            break
           }
 
-          message.name = reader.string();
-          continue;
+          message.name = reader.string()
+          continue
         }
         case 6: {
           if (tag !== 50) {
-            break;
+            break
           }
 
-          message.copperSettings = CopperZoneSettings.decode(reader, reader.uint32());
-          continue;
+          message.copperSettings = CopperZoneSettings.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 7: {
           if (tag !== 58) {
-            break;
+            break
           }
 
-          message.ruleAreaSettings = RuleAreaSettings.decode(reader, reader.uint32());
-          continue;
+          message.ruleAreaSettings = RuleAreaSettings.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 8: {
           if (tag !== 64) {
-            break;
+            break
           }
 
-          message.priority = reader.uint32();
-          continue;
+          message.priority = reader.uint32()
+          continue
         }
         case 9: {
           if (tag !== 72) {
-            break;
+            break
           }
 
-          message.filled = reader.bool();
-          continue;
+          message.filled = reader.bool()
+          continue
         }
         case 10: {
           if (tag !== 82) {
-            break;
+            break
           }
 
-          message.filledPolygons.push(ZoneFilledPolygons.decode(reader, reader.uint32()));
-          continue;
+          message.filledPolygons.push(
+            ZoneFilledPolygons.decode(reader, reader.uint32()),
+          )
+          continue
         }
         case 11: {
           if (tag !== 90) {
-            break;
+            break
           }
 
-          message.border = ZoneBorderSettings.decode(reader, reader.uint32());
-          continue;
+          message.border = ZoneBorderSettings.decode(reader, reader.uint32())
+          continue
         }
         case 12: {
           if (tag !== 96) {
-            break;
+            break
           }
 
-          message.locked = reader.int32() as any;
-          continue;
+          message.locked = reader.int32() as any
+          continue
         }
         case 13: {
           if (tag !== 106) {
-            break;
+            break
           }
 
-          message.layerProperties.push(ZoneLayerProperties.decode(reader, reader.uint32()));
-          continue;
+          message.layerProperties.push(
+            ZoneLayerProperties.decode(reader, reader.uint32()),
+          )
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Zone {
     return {
       id: isSet(object.id) ? KIID.fromJSON(object.id) : undefined,
       type: isSet(object.type) ? zoneTypeFromJSON(object.type) : 0,
-      layers: globalThis.Array.isArray(object?.layers) ? object.layers.map((e: any) => boardLayerFromJSON(e)) : [],
-      outline: isSet(object.outline) ? PolySet.fromJSON(object.outline) : undefined,
+      layers: globalThis.Array.isArray(object?.layers)
+        ? object.layers.map((e: any) => boardLayerFromJSON(e))
+        : [],
+      outline: isSet(object.outline)
+        ? PolySet.fromJSON(object.outline)
+        : undefined,
       name: isSet(object.name) ? globalThis.String(object.name) : "",
       copperSettings: isSet(object.copperSettings)
         ? CopperZoneSettings.fromJSON(object.copperSettings)
         : isSet(object.copper_settings)
-        ? CopperZoneSettings.fromJSON(object.copper_settings)
-        : undefined,
+          ? CopperZoneSettings.fromJSON(object.copper_settings)
+          : undefined,
       ruleAreaSettings: isSet(object.ruleAreaSettings)
         ? RuleAreaSettings.fromJSON(object.ruleAreaSettings)
         : isSet(object.rule_area_settings)
-        ? RuleAreaSettings.fromJSON(object.rule_area_settings)
-        : undefined,
+          ? RuleAreaSettings.fromJSON(object.rule_area_settings)
+          : undefined,
       priority: isSet(object.priority) ? globalThis.Number(object.priority) : 0,
       filled: isSet(object.filled) ? globalThis.Boolean(object.filled) : false,
       filledPolygons: globalThis.Array.isArray(object?.filledPolygons)
         ? object.filledPolygons.map((e: any) => ZoneFilledPolygons.fromJSON(e))
         : globalThis.Array.isArray(object?.filled_polygons)
-        ? object.filled_polygons.map((e: any) => ZoneFilledPolygons.fromJSON(e))
-        : [],
-      border: isSet(object.border) ? ZoneBorderSettings.fromJSON(object.border) : undefined,
+          ? object.filled_polygons.map((e: any) =>
+              ZoneFilledPolygons.fromJSON(e),
+            )
+          : [],
+      border: isSet(object.border)
+        ? ZoneBorderSettings.fromJSON(object.border)
+        : undefined,
       locked: isSet(object.locked) ? lockedStateFromJSON(object.locked) : 0,
       layerProperties: globalThis.Array.isArray(object?.layerProperties)
-        ? object.layerProperties.map((e: any) => ZoneLayerProperties.fromJSON(e))
+        ? object.layerProperties.map((e: any) =>
+            ZoneLayerProperties.fromJSON(e),
+          )
         : globalThis.Array.isArray(object?.layer_properties)
-        ? object.layer_properties.map((e: any) => ZoneLayerProperties.fromJSON(e))
-        : [],
-    };
+          ? object.layer_properties.map((e: any) =>
+              ZoneLayerProperties.fromJSON(e),
+            )
+          : [],
+    }
   },
 
   toJSON(message: Zone): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.type !== 0) {
-      obj.type = zoneTypeToJSON(message.type);
+      obj.type = zoneTypeToJSON(message.type)
     }
     if (message.layers?.length) {
-      obj.layers = message.layers.map((e) => boardLayerToJSON(e));
+      obj.layers = message.layers.map((e) => boardLayerToJSON(e))
     }
     if (message.outline !== undefined) {
-      obj.outline = PolySet.toJSON(message.outline);
+      obj.outline = PolySet.toJSON(message.outline)
     }
     if (message.name !== "") {
-      obj.name = message.name;
+      obj.name = message.name
     }
     if (message.copperSettings !== undefined) {
-      obj.copperSettings = CopperZoneSettings.toJSON(message.copperSettings);
+      obj.copperSettings = CopperZoneSettings.toJSON(message.copperSettings)
     }
     if (message.ruleAreaSettings !== undefined) {
-      obj.ruleAreaSettings = RuleAreaSettings.toJSON(message.ruleAreaSettings);
+      obj.ruleAreaSettings = RuleAreaSettings.toJSON(message.ruleAreaSettings)
     }
     if (message.priority !== 0) {
-      obj.priority = Math.round(message.priority);
+      obj.priority = Math.round(message.priority)
     }
     if (message.filled !== false) {
-      obj.filled = message.filled;
+      obj.filled = message.filled
     }
     if (message.filledPolygons?.length) {
-      obj.filledPolygons = message.filledPolygons.map((e) => ZoneFilledPolygons.toJSON(e));
+      obj.filledPolygons = message.filledPolygons.map((e) =>
+        ZoneFilledPolygons.toJSON(e),
+      )
     }
     if (message.border !== undefined) {
-      obj.border = ZoneBorderSettings.toJSON(message.border);
+      obj.border = ZoneBorderSettings.toJSON(message.border)
     }
     if (message.locked !== 0) {
-      obj.locked = lockedStateToJSON(message.locked);
+      obj.locked = lockedStateToJSON(message.locked)
     }
     if (message.layerProperties?.length) {
-      obj.layerProperties = message.layerProperties.map((e) => ZoneLayerProperties.toJSON(e));
+      obj.layerProperties = message.layerProperties.map((e) =>
+        ZoneLayerProperties.toJSON(e),
+      )
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Zone>): Zone {
-    return Zone.fromPartial(base ?? {});
+    return Zone.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Zone>): Zone {
-    const message = createBaseZone();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.type = object.type ?? 0;
-    message.layers = object.layers?.map((e) => e) || [];
-    message.outline = (object.outline !== undefined && object.outline !== null)
-      ? PolySet.fromPartial(object.outline)
-      : undefined;
-    message.name = object.name ?? "";
-    message.copperSettings = (object.copperSettings !== undefined && object.copperSettings !== null)
-      ? CopperZoneSettings.fromPartial(object.copperSettings)
-      : undefined;
-    message.ruleAreaSettings = (object.ruleAreaSettings !== undefined && object.ruleAreaSettings !== null)
-      ? RuleAreaSettings.fromPartial(object.ruleAreaSettings)
-      : undefined;
-    message.priority = object.priority ?? 0;
-    message.filled = object.filled ?? false;
-    message.filledPolygons = object.filledPolygons?.map((e) => ZoneFilledPolygons.fromPartial(e)) || [];
-    message.border = (object.border !== undefined && object.border !== null)
-      ? ZoneBorderSettings.fromPartial(object.border)
-      : undefined;
-    message.locked = object.locked ?? 0;
-    message.layerProperties = object.layerProperties?.map((e) => ZoneLayerProperties.fromPartial(e)) || [];
-    return message;
+    const message = createBaseZone()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.type = object.type ?? 0
+    message.layers = object.layers?.map((e) => e) || []
+    message.outline =
+      object.outline !== undefined && object.outline !== null
+        ? PolySet.fromPartial(object.outline)
+        : undefined
+    message.name = object.name ?? ""
+    message.copperSettings =
+      object.copperSettings !== undefined && object.copperSettings !== null
+        ? CopperZoneSettings.fromPartial(object.copperSettings)
+        : undefined
+    message.ruleAreaSettings =
+      object.ruleAreaSettings !== undefined && object.ruleAreaSettings !== null
+        ? RuleAreaSettings.fromPartial(object.ruleAreaSettings)
+        : undefined
+    message.priority = object.priority ?? 0
+    message.filled = object.filled ?? false
+    message.filledPolygons =
+      object.filledPolygons?.map((e) => ZoneFilledPolygons.fromPartial(e)) || []
+    message.border =
+      object.border !== undefined && object.border !== null
+        ? ZoneBorderSettings.fromPartial(object.border)
+        : undefined
+    message.locked = object.locked ?? 0
+    message.layerProperties =
+      object.layerProperties?.map((e) => ZoneLayerProperties.fromPartial(e)) ||
+      []
+    return message
   },
-};
+}
 
 function createBaseAlignedDimensionAttributes(): AlignedDimensionAttributes {
-  return { start: undefined, end: undefined, height: undefined, extensionHeight: undefined };
+  return {
+    start: undefined,
+    end: undefined,
+    height: undefined,
+    extensionHeight: undefined,
+  }
 }
 
-export const AlignedDimensionAttributes: MessageFns<AlignedDimensionAttributes> = {
-  encode(message: AlignedDimensionAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.start !== undefined) {
-      Vector2.encode(message.start, writer.uint32(10).fork()).join();
-    }
-    if (message.end !== undefined) {
-      Vector2.encode(message.end, writer.uint32(18).fork()).join();
-    }
-    if (message.height !== undefined) {
-      Distance.encode(message.height, writer.uint32(26).fork()).join();
-    }
-    if (message.extensionHeight !== undefined) {
-      Distance.encode(message.extensionHeight, writer.uint32(34).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): AlignedDimensionAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseAlignedDimensionAttributes();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.start = Vector2.decode(reader, reader.uint32());
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.end = Vector2.decode(reader, reader.uint32());
-          continue;
-        }
-        case 3: {
-          if (tag !== 26) {
-            break;
-          }
-
-          message.height = Distance.decode(reader, reader.uint32());
-          continue;
-        }
-        case 4: {
-          if (tag !== 34) {
-            break;
-          }
-
-          message.extensionHeight = Distance.decode(reader, reader.uint32());
-          continue;
-        }
+export const AlignedDimensionAttributes: MessageFns<AlignedDimensionAttributes> =
+  {
+    encode(
+      message: AlignedDimensionAttributes,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.start !== undefined) {
+        Vector2.encode(message.start, writer.uint32(10).fork()).join()
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      if (message.end !== undefined) {
+        Vector2.encode(message.end, writer.uint32(18).fork()).join()
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+      if (message.height !== undefined) {
+        Distance.encode(message.height, writer.uint32(26).fork()).join()
+      }
+      if (message.extensionHeight !== undefined) {
+        Distance.encode(
+          message.extensionHeight,
+          writer.uint32(34).fork(),
+        ).join()
+      }
+      return writer
+    },
 
-  fromJSON(object: any): AlignedDimensionAttributes {
-    return {
-      start: isSet(object.start) ? Vector2.fromJSON(object.start) : undefined,
-      end: isSet(object.end) ? Vector2.fromJSON(object.end) : undefined,
-      height: isSet(object.height) ? Distance.fromJSON(object.height) : undefined,
-      extensionHeight: isSet(object.extensionHeight)
-        ? Distance.fromJSON(object.extensionHeight)
-        : isSet(object.extension_height)
-        ? Distance.fromJSON(object.extension_height)
-        : undefined,
-    };
-  },
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): AlignedDimensionAttributes {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseAlignedDimensionAttributes()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break
+            }
 
-  toJSON(message: AlignedDimensionAttributes): unknown {
-    const obj: any = {};
-    if (message.start !== undefined) {
-      obj.start = Vector2.toJSON(message.start);
-    }
-    if (message.end !== undefined) {
-      obj.end = Vector2.toJSON(message.end);
-    }
-    if (message.height !== undefined) {
-      obj.height = Distance.toJSON(message.height);
-    }
-    if (message.extensionHeight !== undefined) {
-      obj.extensionHeight = Distance.toJSON(message.extensionHeight);
-    }
-    return obj;
-  },
+            message.start = Vector2.decode(reader, reader.uint32())
+            continue
+          }
+          case 2: {
+            if (tag !== 18) {
+              break
+            }
 
-  create(base?: DeepPartial<AlignedDimensionAttributes>): AlignedDimensionAttributes {
-    return AlignedDimensionAttributes.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<AlignedDimensionAttributes>): AlignedDimensionAttributes {
-    const message = createBaseAlignedDimensionAttributes();
-    message.start = (object.start !== undefined && object.start !== null)
-      ? Vector2.fromPartial(object.start)
-      : undefined;
-    message.end = (object.end !== undefined && object.end !== null) ? Vector2.fromPartial(object.end) : undefined;
-    message.height = (object.height !== undefined && object.height !== null)
-      ? Distance.fromPartial(object.height)
-      : undefined;
-    message.extensionHeight = (object.extensionHeight !== undefined && object.extensionHeight !== null)
-      ? Distance.fromPartial(object.extensionHeight)
-      : undefined;
-    return message;
-  },
-};
+            message.end = Vector2.decode(reader, reader.uint32())
+            continue
+          }
+          case 3: {
+            if (tag !== 26) {
+              break
+            }
+
+            message.height = Distance.decode(reader, reader.uint32())
+            continue
+          }
+          case 4: {
+            if (tag !== 34) {
+              break
+            }
+
+            message.extensionHeight = Distance.decode(reader, reader.uint32())
+            continue
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
+      }
+      return message
+    },
+
+    fromJSON(object: any): AlignedDimensionAttributes {
+      return {
+        start: isSet(object.start) ? Vector2.fromJSON(object.start) : undefined,
+        end: isSet(object.end) ? Vector2.fromJSON(object.end) : undefined,
+        height: isSet(object.height)
+          ? Distance.fromJSON(object.height)
+          : undefined,
+        extensionHeight: isSet(object.extensionHeight)
+          ? Distance.fromJSON(object.extensionHeight)
+          : isSet(object.extension_height)
+            ? Distance.fromJSON(object.extension_height)
+            : undefined,
+      }
+    },
+
+    toJSON(message: AlignedDimensionAttributes): unknown {
+      const obj: any = {}
+      if (message.start !== undefined) {
+        obj.start = Vector2.toJSON(message.start)
+      }
+      if (message.end !== undefined) {
+        obj.end = Vector2.toJSON(message.end)
+      }
+      if (message.height !== undefined) {
+        obj.height = Distance.toJSON(message.height)
+      }
+      if (message.extensionHeight !== undefined) {
+        obj.extensionHeight = Distance.toJSON(message.extensionHeight)
+      }
+      return obj
+    },
+
+    create(
+      base?: DeepPartial<AlignedDimensionAttributes>,
+    ): AlignedDimensionAttributes {
+      return AlignedDimensionAttributes.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<AlignedDimensionAttributes>,
+    ): AlignedDimensionAttributes {
+      const message = createBaseAlignedDimensionAttributes()
+      message.start =
+        object.start !== undefined && object.start !== null
+          ? Vector2.fromPartial(object.start)
+          : undefined
+      message.end =
+        object.end !== undefined && object.end !== null
+          ? Vector2.fromPartial(object.end)
+          : undefined
+      message.height =
+        object.height !== undefined && object.height !== null
+          ? Distance.fromPartial(object.height)
+          : undefined
+      message.extensionHeight =
+        object.extensionHeight !== undefined && object.extensionHeight !== null
+          ? Distance.fromPartial(object.extensionHeight)
+          : undefined
+      return message
+    },
+  }
 
 function createBaseOrthogonalDimensionAttributes(): OrthogonalDimensionAttributes {
-  return { start: undefined, end: undefined, height: undefined, extensionHeight: undefined, alignment: 0 };
+  return {
+    start: undefined,
+    end: undefined,
+    height: undefined,
+    extensionHeight: undefined,
+    alignment: 0,
+  }
 }
 
-export const OrthogonalDimensionAttributes: MessageFns<OrthogonalDimensionAttributes> = {
-  encode(message: OrthogonalDimensionAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.start !== undefined) {
-      Vector2.encode(message.start, writer.uint32(10).fork()).join();
-    }
-    if (message.end !== undefined) {
-      Vector2.encode(message.end, writer.uint32(18).fork()).join();
-    }
-    if (message.height !== undefined) {
-      Distance.encode(message.height, writer.uint32(26).fork()).join();
-    }
-    if (message.extensionHeight !== undefined) {
-      Distance.encode(message.extensionHeight, writer.uint32(34).fork()).join();
-    }
-    if (message.alignment !== 0) {
-      writer.uint32(40).int32(message.alignment);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): OrthogonalDimensionAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseOrthogonalDimensionAttributes();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.start = Vector2.decode(reader, reader.uint32());
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.end = Vector2.decode(reader, reader.uint32());
-          continue;
-        }
-        case 3: {
-          if (tag !== 26) {
-            break;
-          }
-
-          message.height = Distance.decode(reader, reader.uint32());
-          continue;
-        }
-        case 4: {
-          if (tag !== 34) {
-            break;
-          }
-
-          message.extensionHeight = Distance.decode(reader, reader.uint32());
-          continue;
-        }
-        case 5: {
-          if (tag !== 40) {
-            break;
-          }
-
-          message.alignment = reader.int32() as any;
-          continue;
-        }
+export const OrthogonalDimensionAttributes: MessageFns<OrthogonalDimensionAttributes> =
+  {
+    encode(
+      message: OrthogonalDimensionAttributes,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.start !== undefined) {
+        Vector2.encode(message.start, writer.uint32(10).fork()).join()
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      if (message.end !== undefined) {
+        Vector2.encode(message.end, writer.uint32(18).fork()).join()
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+      if (message.height !== undefined) {
+        Distance.encode(message.height, writer.uint32(26).fork()).join()
+      }
+      if (message.extensionHeight !== undefined) {
+        Distance.encode(
+          message.extensionHeight,
+          writer.uint32(34).fork(),
+        ).join()
+      }
+      if (message.alignment !== 0) {
+        writer.uint32(40).int32(message.alignment)
+      }
+      return writer
+    },
 
-  fromJSON(object: any): OrthogonalDimensionAttributes {
-    return {
-      start: isSet(object.start) ? Vector2.fromJSON(object.start) : undefined,
-      end: isSet(object.end) ? Vector2.fromJSON(object.end) : undefined,
-      height: isSet(object.height) ? Distance.fromJSON(object.height) : undefined,
-      extensionHeight: isSet(object.extensionHeight)
-        ? Distance.fromJSON(object.extensionHeight)
-        : isSet(object.extension_height)
-        ? Distance.fromJSON(object.extension_height)
-        : undefined,
-      alignment: isSet(object.alignment) ? axisAlignmentFromJSON(object.alignment) : 0,
-    };
-  },
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): OrthogonalDimensionAttributes {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseOrthogonalDimensionAttributes()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break
+            }
 
-  toJSON(message: OrthogonalDimensionAttributes): unknown {
-    const obj: any = {};
-    if (message.start !== undefined) {
-      obj.start = Vector2.toJSON(message.start);
-    }
-    if (message.end !== undefined) {
-      obj.end = Vector2.toJSON(message.end);
-    }
-    if (message.height !== undefined) {
-      obj.height = Distance.toJSON(message.height);
-    }
-    if (message.extensionHeight !== undefined) {
-      obj.extensionHeight = Distance.toJSON(message.extensionHeight);
-    }
-    if (message.alignment !== 0) {
-      obj.alignment = axisAlignmentToJSON(message.alignment);
-    }
-    return obj;
-  },
+            message.start = Vector2.decode(reader, reader.uint32())
+            continue
+          }
+          case 2: {
+            if (tag !== 18) {
+              break
+            }
 
-  create(base?: DeepPartial<OrthogonalDimensionAttributes>): OrthogonalDimensionAttributes {
-    return OrthogonalDimensionAttributes.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<OrthogonalDimensionAttributes>): OrthogonalDimensionAttributes {
-    const message = createBaseOrthogonalDimensionAttributes();
-    message.start = (object.start !== undefined && object.start !== null)
-      ? Vector2.fromPartial(object.start)
-      : undefined;
-    message.end = (object.end !== undefined && object.end !== null) ? Vector2.fromPartial(object.end) : undefined;
-    message.height = (object.height !== undefined && object.height !== null)
-      ? Distance.fromPartial(object.height)
-      : undefined;
-    message.extensionHeight = (object.extensionHeight !== undefined && object.extensionHeight !== null)
-      ? Distance.fromPartial(object.extensionHeight)
-      : undefined;
-    message.alignment = object.alignment ?? 0;
-    return message;
-  },
-};
+            message.end = Vector2.decode(reader, reader.uint32())
+            continue
+          }
+          case 3: {
+            if (tag !== 26) {
+              break
+            }
+
+            message.height = Distance.decode(reader, reader.uint32())
+            continue
+          }
+          case 4: {
+            if (tag !== 34) {
+              break
+            }
+
+            message.extensionHeight = Distance.decode(reader, reader.uint32())
+            continue
+          }
+          case 5: {
+            if (tag !== 40) {
+              break
+            }
+
+            message.alignment = reader.int32() as any
+            continue
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
+      }
+      return message
+    },
+
+    fromJSON(object: any): OrthogonalDimensionAttributes {
+      return {
+        start: isSet(object.start) ? Vector2.fromJSON(object.start) : undefined,
+        end: isSet(object.end) ? Vector2.fromJSON(object.end) : undefined,
+        height: isSet(object.height)
+          ? Distance.fromJSON(object.height)
+          : undefined,
+        extensionHeight: isSet(object.extensionHeight)
+          ? Distance.fromJSON(object.extensionHeight)
+          : isSet(object.extension_height)
+            ? Distance.fromJSON(object.extension_height)
+            : undefined,
+        alignment: isSet(object.alignment)
+          ? axisAlignmentFromJSON(object.alignment)
+          : 0,
+      }
+    },
+
+    toJSON(message: OrthogonalDimensionAttributes): unknown {
+      const obj: any = {}
+      if (message.start !== undefined) {
+        obj.start = Vector2.toJSON(message.start)
+      }
+      if (message.end !== undefined) {
+        obj.end = Vector2.toJSON(message.end)
+      }
+      if (message.height !== undefined) {
+        obj.height = Distance.toJSON(message.height)
+      }
+      if (message.extensionHeight !== undefined) {
+        obj.extensionHeight = Distance.toJSON(message.extensionHeight)
+      }
+      if (message.alignment !== 0) {
+        obj.alignment = axisAlignmentToJSON(message.alignment)
+      }
+      return obj
+    },
+
+    create(
+      base?: DeepPartial<OrthogonalDimensionAttributes>,
+    ): OrthogonalDimensionAttributes {
+      return OrthogonalDimensionAttributes.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<OrthogonalDimensionAttributes>,
+    ): OrthogonalDimensionAttributes {
+      const message = createBaseOrthogonalDimensionAttributes()
+      message.start =
+        object.start !== undefined && object.start !== null
+          ? Vector2.fromPartial(object.start)
+          : undefined
+      message.end =
+        object.end !== undefined && object.end !== null
+          ? Vector2.fromPartial(object.end)
+          : undefined
+      message.height =
+        object.height !== undefined && object.height !== null
+          ? Distance.fromPartial(object.height)
+          : undefined
+      message.extensionHeight =
+        object.extensionHeight !== undefined && object.extensionHeight !== null
+          ? Distance.fromPartial(object.extensionHeight)
+          : undefined
+      message.alignment = object.alignment ?? 0
+      return message
+    },
+  }
 
 function createBaseRadialDimensionAttributes(): RadialDimensionAttributes {
-  return { center: undefined, radiusPoint: undefined, leaderLength: undefined };
+  return { center: undefined, radiusPoint: undefined, leaderLength: undefined }
 }
 
-export const RadialDimensionAttributes: MessageFns<RadialDimensionAttributes> = {
-  encode(message: RadialDimensionAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.center !== undefined) {
-      Vector2.encode(message.center, writer.uint32(10).fork()).join();
-    }
-    if (message.radiusPoint !== undefined) {
-      Vector2.encode(message.radiusPoint, writer.uint32(18).fork()).join();
-    }
-    if (message.leaderLength !== undefined) {
-      Distance.encode(message.leaderLength, writer.uint32(26).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): RadialDimensionAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseRadialDimensionAttributes();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.center = Vector2.decode(reader, reader.uint32());
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.radiusPoint = Vector2.decode(reader, reader.uint32());
-          continue;
-        }
-        case 3: {
-          if (tag !== 26) {
-            break;
-          }
-
-          message.leaderLength = Distance.decode(reader, reader.uint32());
-          continue;
-        }
+export const RadialDimensionAttributes: MessageFns<RadialDimensionAttributes> =
+  {
+    encode(
+      message: RadialDimensionAttributes,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.center !== undefined) {
+        Vector2.encode(message.center, writer.uint32(10).fork()).join()
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      if (message.radiusPoint !== undefined) {
+        Vector2.encode(message.radiusPoint, writer.uint32(18).fork()).join()
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+      if (message.leaderLength !== undefined) {
+        Distance.encode(message.leaderLength, writer.uint32(26).fork()).join()
+      }
+      return writer
+    },
 
-  fromJSON(object: any): RadialDimensionAttributes {
-    return {
-      center: isSet(object.center) ? Vector2.fromJSON(object.center) : undefined,
-      radiusPoint: isSet(object.radiusPoint)
-        ? Vector2.fromJSON(object.radiusPoint)
-        : isSet(object.radius_point)
-        ? Vector2.fromJSON(object.radius_point)
-        : undefined,
-      leaderLength: isSet(object.leaderLength)
-        ? Distance.fromJSON(object.leaderLength)
-        : isSet(object.leader_length)
-        ? Distance.fromJSON(object.leader_length)
-        : undefined,
-    };
-  },
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): RadialDimensionAttributes {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseRadialDimensionAttributes()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break
+            }
 
-  toJSON(message: RadialDimensionAttributes): unknown {
-    const obj: any = {};
-    if (message.center !== undefined) {
-      obj.center = Vector2.toJSON(message.center);
-    }
-    if (message.radiusPoint !== undefined) {
-      obj.radiusPoint = Vector2.toJSON(message.radiusPoint);
-    }
-    if (message.leaderLength !== undefined) {
-      obj.leaderLength = Distance.toJSON(message.leaderLength);
-    }
-    return obj;
-  },
+            message.center = Vector2.decode(reader, reader.uint32())
+            continue
+          }
+          case 2: {
+            if (tag !== 18) {
+              break
+            }
 
-  create(base?: DeepPartial<RadialDimensionAttributes>): RadialDimensionAttributes {
-    return RadialDimensionAttributes.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<RadialDimensionAttributes>): RadialDimensionAttributes {
-    const message = createBaseRadialDimensionAttributes();
-    message.center = (object.center !== undefined && object.center !== null)
-      ? Vector2.fromPartial(object.center)
-      : undefined;
-    message.radiusPoint = (object.radiusPoint !== undefined && object.radiusPoint !== null)
-      ? Vector2.fromPartial(object.radiusPoint)
-      : undefined;
-    message.leaderLength = (object.leaderLength !== undefined && object.leaderLength !== null)
-      ? Distance.fromPartial(object.leaderLength)
-      : undefined;
-    return message;
-  },
-};
+            message.radiusPoint = Vector2.decode(reader, reader.uint32())
+            continue
+          }
+          case 3: {
+            if (tag !== 26) {
+              break
+            }
+
+            message.leaderLength = Distance.decode(reader, reader.uint32())
+            continue
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
+      }
+      return message
+    },
+
+    fromJSON(object: any): RadialDimensionAttributes {
+      return {
+        center: isSet(object.center)
+          ? Vector2.fromJSON(object.center)
+          : undefined,
+        radiusPoint: isSet(object.radiusPoint)
+          ? Vector2.fromJSON(object.radiusPoint)
+          : isSet(object.radius_point)
+            ? Vector2.fromJSON(object.radius_point)
+            : undefined,
+        leaderLength: isSet(object.leaderLength)
+          ? Distance.fromJSON(object.leaderLength)
+          : isSet(object.leader_length)
+            ? Distance.fromJSON(object.leader_length)
+            : undefined,
+      }
+    },
+
+    toJSON(message: RadialDimensionAttributes): unknown {
+      const obj: any = {}
+      if (message.center !== undefined) {
+        obj.center = Vector2.toJSON(message.center)
+      }
+      if (message.radiusPoint !== undefined) {
+        obj.radiusPoint = Vector2.toJSON(message.radiusPoint)
+      }
+      if (message.leaderLength !== undefined) {
+        obj.leaderLength = Distance.toJSON(message.leaderLength)
+      }
+      return obj
+    },
+
+    create(
+      base?: DeepPartial<RadialDimensionAttributes>,
+    ): RadialDimensionAttributes {
+      return RadialDimensionAttributes.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<RadialDimensionAttributes>,
+    ): RadialDimensionAttributes {
+      const message = createBaseRadialDimensionAttributes()
+      message.center =
+        object.center !== undefined && object.center !== null
+          ? Vector2.fromPartial(object.center)
+          : undefined
+      message.radiusPoint =
+        object.radiusPoint !== undefined && object.radiusPoint !== null
+          ? Vector2.fromPartial(object.radiusPoint)
+          : undefined
+      message.leaderLength =
+        object.leaderLength !== undefined && object.leaderLength !== null
+          ? Distance.fromPartial(object.leaderLength)
+          : undefined
+      return message
+    },
+  }
 
 function createBaseLeaderDimensionAttributes(): LeaderDimensionAttributes {
-  return { start: undefined, end: undefined, borderStyle: 0 };
+  return { start: undefined, end: undefined, borderStyle: 0 }
 }
 
-export const LeaderDimensionAttributes: MessageFns<LeaderDimensionAttributes> = {
-  encode(message: LeaderDimensionAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.start !== undefined) {
-      Vector2.encode(message.start, writer.uint32(10).fork()).join();
-    }
-    if (message.end !== undefined) {
-      Vector2.encode(message.end, writer.uint32(18).fork()).join();
-    }
-    if (message.borderStyle !== 0) {
-      writer.uint32(24).int32(message.borderStyle);
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): LeaderDimensionAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseLeaderDimensionAttributes();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.start = Vector2.decode(reader, reader.uint32());
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.end = Vector2.decode(reader, reader.uint32());
-          continue;
-        }
-        case 3: {
-          if (tag !== 24) {
-            break;
-          }
-
-          message.borderStyle = reader.int32() as any;
-          continue;
-        }
+export const LeaderDimensionAttributes: MessageFns<LeaderDimensionAttributes> =
+  {
+    encode(
+      message: LeaderDimensionAttributes,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.start !== undefined) {
+        Vector2.encode(message.start, writer.uint32(10).fork()).join()
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      if (message.end !== undefined) {
+        Vector2.encode(message.end, writer.uint32(18).fork()).join()
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+      if (message.borderStyle !== 0) {
+        writer.uint32(24).int32(message.borderStyle)
+      }
+      return writer
+    },
 
-  fromJSON(object: any): LeaderDimensionAttributes {
-    return {
-      start: isSet(object.start) ? Vector2.fromJSON(object.start) : undefined,
-      end: isSet(object.end) ? Vector2.fromJSON(object.end) : undefined,
-      borderStyle: isSet(object.borderStyle)
-        ? dimensionTextBorderStyleFromJSON(object.borderStyle)
-        : isSet(object.border_style)
-        ? dimensionTextBorderStyleFromJSON(object.border_style)
-        : 0,
-    };
-  },
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): LeaderDimensionAttributes {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseLeaderDimensionAttributes()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break
+            }
 
-  toJSON(message: LeaderDimensionAttributes): unknown {
-    const obj: any = {};
-    if (message.start !== undefined) {
-      obj.start = Vector2.toJSON(message.start);
-    }
-    if (message.end !== undefined) {
-      obj.end = Vector2.toJSON(message.end);
-    }
-    if (message.borderStyle !== 0) {
-      obj.borderStyle = dimensionTextBorderStyleToJSON(message.borderStyle);
-    }
-    return obj;
-  },
+            message.start = Vector2.decode(reader, reader.uint32())
+            continue
+          }
+          case 2: {
+            if (tag !== 18) {
+              break
+            }
 
-  create(base?: DeepPartial<LeaderDimensionAttributes>): LeaderDimensionAttributes {
-    return LeaderDimensionAttributes.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<LeaderDimensionAttributes>): LeaderDimensionAttributes {
-    const message = createBaseLeaderDimensionAttributes();
-    message.start = (object.start !== undefined && object.start !== null)
-      ? Vector2.fromPartial(object.start)
-      : undefined;
-    message.end = (object.end !== undefined && object.end !== null) ? Vector2.fromPartial(object.end) : undefined;
-    message.borderStyle = object.borderStyle ?? 0;
-    return message;
-  },
-};
+            message.end = Vector2.decode(reader, reader.uint32())
+            continue
+          }
+          case 3: {
+            if (tag !== 24) {
+              break
+            }
+
+            message.borderStyle = reader.int32() as any
+            continue
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
+      }
+      return message
+    },
+
+    fromJSON(object: any): LeaderDimensionAttributes {
+      return {
+        start: isSet(object.start) ? Vector2.fromJSON(object.start) : undefined,
+        end: isSet(object.end) ? Vector2.fromJSON(object.end) : undefined,
+        borderStyle: isSet(object.borderStyle)
+          ? dimensionTextBorderStyleFromJSON(object.borderStyle)
+          : isSet(object.border_style)
+            ? dimensionTextBorderStyleFromJSON(object.border_style)
+            : 0,
+      }
+    },
+
+    toJSON(message: LeaderDimensionAttributes): unknown {
+      const obj: any = {}
+      if (message.start !== undefined) {
+        obj.start = Vector2.toJSON(message.start)
+      }
+      if (message.end !== undefined) {
+        obj.end = Vector2.toJSON(message.end)
+      }
+      if (message.borderStyle !== 0) {
+        obj.borderStyle = dimensionTextBorderStyleToJSON(message.borderStyle)
+      }
+      return obj
+    },
+
+    create(
+      base?: DeepPartial<LeaderDimensionAttributes>,
+    ): LeaderDimensionAttributes {
+      return LeaderDimensionAttributes.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<LeaderDimensionAttributes>,
+    ): LeaderDimensionAttributes {
+      const message = createBaseLeaderDimensionAttributes()
+      message.start =
+        object.start !== undefined && object.start !== null
+          ? Vector2.fromPartial(object.start)
+          : undefined
+      message.end =
+        object.end !== undefined && object.end !== null
+          ? Vector2.fromPartial(object.end)
+          : undefined
+      message.borderStyle = object.borderStyle ?? 0
+      return message
+    },
+  }
 
 function createBaseCenterDimensionAttributes(): CenterDimensionAttributes {
-  return { center: undefined, end: undefined };
+  return { center: undefined, end: undefined }
 }
 
-export const CenterDimensionAttributes: MessageFns<CenterDimensionAttributes> = {
-  encode(message: CenterDimensionAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.center !== undefined) {
-      Vector2.encode(message.center, writer.uint32(10).fork()).join();
-    }
-    if (message.end !== undefined) {
-      Vector2.encode(message.end, writer.uint32(18).fork()).join();
-    }
-    return writer;
-  },
-
-  decode(input: BinaryReader | Uint8Array, length?: number): CenterDimensionAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseCenterDimensionAttributes();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.center = Vector2.decode(reader, reader.uint32());
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.end = Vector2.decode(reader, reader.uint32());
-          continue;
-        }
+export const CenterDimensionAttributes: MessageFns<CenterDimensionAttributes> =
+  {
+    encode(
+      message: CenterDimensionAttributes,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.center !== undefined) {
+        Vector2.encode(message.center, writer.uint32(10).fork()).join()
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      if (message.end !== undefined) {
+        Vector2.encode(message.end, writer.uint32(18).fork()).join()
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+      return writer
+    },
 
-  fromJSON(object: any): CenterDimensionAttributes {
-    return {
-      center: isSet(object.center) ? Vector2.fromJSON(object.center) : undefined,
-      end: isSet(object.end) ? Vector2.fromJSON(object.end) : undefined,
-    };
-  },
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): CenterDimensionAttributes {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseCenterDimensionAttributes()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break
+            }
 
-  toJSON(message: CenterDimensionAttributes): unknown {
-    const obj: any = {};
-    if (message.center !== undefined) {
-      obj.center = Vector2.toJSON(message.center);
-    }
-    if (message.end !== undefined) {
-      obj.end = Vector2.toJSON(message.end);
-    }
-    return obj;
-  },
+            message.center = Vector2.decode(reader, reader.uint32())
+            continue
+          }
+          case 2: {
+            if (tag !== 18) {
+              break
+            }
 
-  create(base?: DeepPartial<CenterDimensionAttributes>): CenterDimensionAttributes {
-    return CenterDimensionAttributes.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<CenterDimensionAttributes>): CenterDimensionAttributes {
-    const message = createBaseCenterDimensionAttributes();
-    message.center = (object.center !== undefined && object.center !== null)
-      ? Vector2.fromPartial(object.center)
-      : undefined;
-    message.end = (object.end !== undefined && object.end !== null) ? Vector2.fromPartial(object.end) : undefined;
-    return message;
-  },
-};
+            message.end = Vector2.decode(reader, reader.uint32())
+            continue
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
+      }
+      return message
+    },
+
+    fromJSON(object: any): CenterDimensionAttributes {
+      return {
+        center: isSet(object.center)
+          ? Vector2.fromJSON(object.center)
+          : undefined,
+        end: isSet(object.end) ? Vector2.fromJSON(object.end) : undefined,
+      }
+    },
+
+    toJSON(message: CenterDimensionAttributes): unknown {
+      const obj: any = {}
+      if (message.center !== undefined) {
+        obj.center = Vector2.toJSON(message.center)
+      }
+      if (message.end !== undefined) {
+        obj.end = Vector2.toJSON(message.end)
+      }
+      return obj
+    },
+
+    create(
+      base?: DeepPartial<CenterDimensionAttributes>,
+    ): CenterDimensionAttributes {
+      return CenterDimensionAttributes.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<CenterDimensionAttributes>,
+    ): CenterDimensionAttributes {
+      const message = createBaseCenterDimensionAttributes()
+      message.center =
+        object.center !== undefined && object.center !== null
+          ? Vector2.fromPartial(object.center)
+          : undefined
+      message.end =
+        object.end !== undefined && object.end !== null
+          ? Vector2.fromPartial(object.end)
+          : undefined
+      return message
+    },
+  }
 
 function createBaseDimension(): Dimension {
   return {
@@ -7326,281 +7909,315 @@ function createBaseDimension(): Dimension {
     extensionOffset: undefined,
     textPosition: 0,
     keepTextAligned: false,
-  };
+  }
 }
 
 export const Dimension: MessageFns<Dimension> = {
-  encode(message: Dimension, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Dimension,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.locked !== 0) {
-      writer.uint32(16).int32(message.locked);
+      writer.uint32(16).int32(message.locked)
     }
     if (message.layer !== 0) {
-      writer.uint32(24).int32(message.layer);
+      writer.uint32(24).int32(message.layer)
     }
     if (message.text !== undefined) {
-      Text.encode(message.text, writer.uint32(34).fork()).join();
+      Text.encode(message.text, writer.uint32(34).fork()).join()
     }
     if (message.aligned !== undefined) {
-      AlignedDimensionAttributes.encode(message.aligned, writer.uint32(42).fork()).join();
+      AlignedDimensionAttributes.encode(
+        message.aligned,
+        writer.uint32(42).fork(),
+      ).join()
     }
     if (message.orthogonal !== undefined) {
-      OrthogonalDimensionAttributes.encode(message.orthogonal, writer.uint32(50).fork()).join();
+      OrthogonalDimensionAttributes.encode(
+        message.orthogonal,
+        writer.uint32(50).fork(),
+      ).join()
     }
     if (message.radial !== undefined) {
-      RadialDimensionAttributes.encode(message.radial, writer.uint32(58).fork()).join();
+      RadialDimensionAttributes.encode(
+        message.radial,
+        writer.uint32(58).fork(),
+      ).join()
     }
     if (message.leader !== undefined) {
-      LeaderDimensionAttributes.encode(message.leader, writer.uint32(66).fork()).join();
+      LeaderDimensionAttributes.encode(
+        message.leader,
+        writer.uint32(66).fork(),
+      ).join()
     }
     if (message.center !== undefined) {
-      CenterDimensionAttributes.encode(message.center, writer.uint32(74).fork()).join();
+      CenterDimensionAttributes.encode(
+        message.center,
+        writer.uint32(74).fork(),
+      ).join()
     }
     if (message.overrideTextEnabled !== false) {
-      writer.uint32(80).bool(message.overrideTextEnabled);
+      writer.uint32(80).bool(message.overrideTextEnabled)
     }
     if (message.overrideText !== "") {
-      writer.uint32(90).string(message.overrideText);
+      writer.uint32(90).string(message.overrideText)
     }
     if (message.prefix !== "") {
-      writer.uint32(98).string(message.prefix);
+      writer.uint32(98).string(message.prefix)
     }
     if (message.suffix !== "") {
-      writer.uint32(106).string(message.suffix);
+      writer.uint32(106).string(message.suffix)
     }
     if (message.unit !== 0) {
-      writer.uint32(112).int32(message.unit);
+      writer.uint32(112).int32(message.unit)
     }
     if (message.unitFormat !== 0) {
-      writer.uint32(120).int32(message.unitFormat);
+      writer.uint32(120).int32(message.unitFormat)
     }
     if (message.arrowDirection !== 0) {
-      writer.uint32(128).int32(message.arrowDirection);
+      writer.uint32(128).int32(message.arrowDirection)
     }
     if (message.precision !== 0) {
-      writer.uint32(136).int32(message.precision);
+      writer.uint32(136).int32(message.precision)
     }
     if (message.suppressTrailingZeroes !== false) {
-      writer.uint32(144).bool(message.suppressTrailingZeroes);
+      writer.uint32(144).bool(message.suppressTrailingZeroes)
     }
     if (message.lineThickness !== undefined) {
-      Distance.encode(message.lineThickness, writer.uint32(154).fork()).join();
+      Distance.encode(message.lineThickness, writer.uint32(154).fork()).join()
     }
     if (message.arrowLength !== undefined) {
-      Distance.encode(message.arrowLength, writer.uint32(162).fork()).join();
+      Distance.encode(message.arrowLength, writer.uint32(162).fork()).join()
     }
     if (message.extensionOffset !== undefined) {
-      Distance.encode(message.extensionOffset, writer.uint32(170).fork()).join();
+      Distance.encode(message.extensionOffset, writer.uint32(170).fork()).join()
     }
     if (message.textPosition !== 0) {
-      writer.uint32(176).int32(message.textPosition);
+      writer.uint32(176).int32(message.textPosition)
     }
     if (message.keepTextAligned !== false) {
-      writer.uint32(184).bool(message.keepTextAligned);
+      writer.uint32(184).bool(message.keepTextAligned)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Dimension {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseDimension();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseDimension()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.locked = reader.int32() as any;
-          continue;
+          message.locked = reader.int32() as any
+          continue
         }
         case 3: {
           if (tag !== 24) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.text = Text.decode(reader, reader.uint32());
-          continue;
+          message.text = Text.decode(reader, reader.uint32())
+          continue
         }
         case 5: {
           if (tag !== 42) {
-            break;
+            break
           }
 
-          message.aligned = AlignedDimensionAttributes.decode(reader, reader.uint32());
-          continue;
+          message.aligned = AlignedDimensionAttributes.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 6: {
           if (tag !== 50) {
-            break;
+            break
           }
 
-          message.orthogonal = OrthogonalDimensionAttributes.decode(reader, reader.uint32());
-          continue;
+          message.orthogonal = OrthogonalDimensionAttributes.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 7: {
           if (tag !== 58) {
-            break;
+            break
           }
 
-          message.radial = RadialDimensionAttributes.decode(reader, reader.uint32());
-          continue;
+          message.radial = RadialDimensionAttributes.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 8: {
           if (tag !== 66) {
-            break;
+            break
           }
 
-          message.leader = LeaderDimensionAttributes.decode(reader, reader.uint32());
-          continue;
+          message.leader = LeaderDimensionAttributes.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 9: {
           if (tag !== 74) {
-            break;
+            break
           }
 
-          message.center = CenterDimensionAttributes.decode(reader, reader.uint32());
-          continue;
+          message.center = CenterDimensionAttributes.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 10: {
           if (tag !== 80) {
-            break;
+            break
           }
 
-          message.overrideTextEnabled = reader.bool();
-          continue;
+          message.overrideTextEnabled = reader.bool()
+          continue
         }
         case 11: {
           if (tag !== 90) {
-            break;
+            break
           }
 
-          message.overrideText = reader.string();
-          continue;
+          message.overrideText = reader.string()
+          continue
         }
         case 12: {
           if (tag !== 98) {
-            break;
+            break
           }
 
-          message.prefix = reader.string();
-          continue;
+          message.prefix = reader.string()
+          continue
         }
         case 13: {
           if (tag !== 106) {
-            break;
+            break
           }
 
-          message.suffix = reader.string();
-          continue;
+          message.suffix = reader.string()
+          continue
         }
         case 14: {
           if (tag !== 112) {
-            break;
+            break
           }
 
-          message.unit = reader.int32() as any;
-          continue;
+          message.unit = reader.int32() as any
+          continue
         }
         case 15: {
           if (tag !== 120) {
-            break;
+            break
           }
 
-          message.unitFormat = reader.int32() as any;
-          continue;
+          message.unitFormat = reader.int32() as any
+          continue
         }
         case 16: {
           if (tag !== 128) {
-            break;
+            break
           }
 
-          message.arrowDirection = reader.int32() as any;
-          continue;
+          message.arrowDirection = reader.int32() as any
+          continue
         }
         case 17: {
           if (tag !== 136) {
-            break;
+            break
           }
 
-          message.precision = reader.int32() as any;
-          continue;
+          message.precision = reader.int32() as any
+          continue
         }
         case 18: {
           if (tag !== 144) {
-            break;
+            break
           }
 
-          message.suppressTrailingZeroes = reader.bool();
-          continue;
+          message.suppressTrailingZeroes = reader.bool()
+          continue
         }
         case 19: {
           if (tag !== 154) {
-            break;
+            break
           }
 
-          message.lineThickness = Distance.decode(reader, reader.uint32());
-          continue;
+          message.lineThickness = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 20: {
           if (tag !== 162) {
-            break;
+            break
           }
 
-          message.arrowLength = Distance.decode(reader, reader.uint32());
-          continue;
+          message.arrowLength = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 21: {
           if (tag !== 170) {
-            break;
+            break
           }
 
-          message.extensionOffset = Distance.decode(reader, reader.uint32());
-          continue;
+          message.extensionOffset = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 22: {
           if (tag !== 176) {
-            break;
+            break
           }
 
-          message.textPosition = reader.int32() as any;
-          continue;
+          message.textPosition = reader.int32() as any
+          continue
         }
         case 23: {
           if (tag !== 184) {
-            break;
+            break
           }
 
-          message.keepTextAligned = reader.bool();
-          continue;
+          message.keepTextAligned = reader.bool()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Dimension {
@@ -7609,450 +8226,497 @@ export const Dimension: MessageFns<Dimension> = {
       locked: isSet(object.locked) ? lockedStateFromJSON(object.locked) : 0,
       layer: isSet(object.layer) ? boardLayerFromJSON(object.layer) : 0,
       text: isSet(object.text) ? Text.fromJSON(object.text) : undefined,
-      aligned: isSet(object.aligned) ? AlignedDimensionAttributes.fromJSON(object.aligned) : undefined,
-      orthogonal: isSet(object.orthogonal) ? OrthogonalDimensionAttributes.fromJSON(object.orthogonal) : undefined,
-      radial: isSet(object.radial) ? RadialDimensionAttributes.fromJSON(object.radial) : undefined,
-      leader: isSet(object.leader) ? LeaderDimensionAttributes.fromJSON(object.leader) : undefined,
-      center: isSet(object.center) ? CenterDimensionAttributes.fromJSON(object.center) : undefined,
+      aligned: isSet(object.aligned)
+        ? AlignedDimensionAttributes.fromJSON(object.aligned)
+        : undefined,
+      orthogonal: isSet(object.orthogonal)
+        ? OrthogonalDimensionAttributes.fromJSON(object.orthogonal)
+        : undefined,
+      radial: isSet(object.radial)
+        ? RadialDimensionAttributes.fromJSON(object.radial)
+        : undefined,
+      leader: isSet(object.leader)
+        ? LeaderDimensionAttributes.fromJSON(object.leader)
+        : undefined,
+      center: isSet(object.center)
+        ? CenterDimensionAttributes.fromJSON(object.center)
+        : undefined,
       overrideTextEnabled: isSet(object.overrideTextEnabled)
         ? globalThis.Boolean(object.overrideTextEnabled)
         : isSet(object.override_text_enabled)
-        ? globalThis.Boolean(object.override_text_enabled)
-        : false,
+          ? globalThis.Boolean(object.override_text_enabled)
+          : false,
       overrideText: isSet(object.overrideText)
         ? globalThis.String(object.overrideText)
         : isSet(object.override_text)
-        ? globalThis.String(object.override_text)
-        : "",
+          ? globalThis.String(object.override_text)
+          : "",
       prefix: isSet(object.prefix) ? globalThis.String(object.prefix) : "",
       suffix: isSet(object.suffix) ? globalThis.String(object.suffix) : "",
       unit: isSet(object.unit) ? dimensionUnitFromJSON(object.unit) : 0,
       unitFormat: isSet(object.unitFormat)
         ? dimensionUnitFormatFromJSON(object.unitFormat)
         : isSet(object.unit_format)
-        ? dimensionUnitFormatFromJSON(object.unit_format)
-        : 0,
+          ? dimensionUnitFormatFromJSON(object.unit_format)
+          : 0,
       arrowDirection: isSet(object.arrowDirection)
         ? dimensionArrowDirectionFromJSON(object.arrowDirection)
         : isSet(object.arrow_direction)
-        ? dimensionArrowDirectionFromJSON(object.arrow_direction)
+          ? dimensionArrowDirectionFromJSON(object.arrow_direction)
+          : 0,
+      precision: isSet(object.precision)
+        ? dimensionPrecisionFromJSON(object.precision)
         : 0,
-      precision: isSet(object.precision) ? dimensionPrecisionFromJSON(object.precision) : 0,
       suppressTrailingZeroes: isSet(object.suppressTrailingZeroes)
         ? globalThis.Boolean(object.suppressTrailingZeroes)
         : isSet(object.suppress_trailing_zeroes)
-        ? globalThis.Boolean(object.suppress_trailing_zeroes)
-        : false,
+          ? globalThis.Boolean(object.suppress_trailing_zeroes)
+          : false,
       lineThickness: isSet(object.lineThickness)
         ? Distance.fromJSON(object.lineThickness)
         : isSet(object.line_thickness)
-        ? Distance.fromJSON(object.line_thickness)
-        : undefined,
+          ? Distance.fromJSON(object.line_thickness)
+          : undefined,
       arrowLength: isSet(object.arrowLength)
         ? Distance.fromJSON(object.arrowLength)
         : isSet(object.arrow_length)
-        ? Distance.fromJSON(object.arrow_length)
-        : undefined,
+          ? Distance.fromJSON(object.arrow_length)
+          : undefined,
       extensionOffset: isSet(object.extensionOffset)
         ? Distance.fromJSON(object.extensionOffset)
         : isSet(object.extension_offset)
-        ? Distance.fromJSON(object.extension_offset)
-        : undefined,
+          ? Distance.fromJSON(object.extension_offset)
+          : undefined,
       textPosition: isSet(object.textPosition)
         ? dimensionTextPositionFromJSON(object.textPosition)
         : isSet(object.text_position)
-        ? dimensionTextPositionFromJSON(object.text_position)
-        : 0,
+          ? dimensionTextPositionFromJSON(object.text_position)
+          : 0,
       keepTextAligned: isSet(object.keepTextAligned)
         ? globalThis.Boolean(object.keepTextAligned)
         : isSet(object.keep_text_aligned)
-        ? globalThis.Boolean(object.keep_text_aligned)
-        : false,
-    };
+          ? globalThis.Boolean(object.keep_text_aligned)
+          : false,
+    }
   },
 
   toJSON(message: Dimension): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.locked !== 0) {
-      obj.locked = lockedStateToJSON(message.locked);
+      obj.locked = lockedStateToJSON(message.locked)
     }
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
     if (message.text !== undefined) {
-      obj.text = Text.toJSON(message.text);
+      obj.text = Text.toJSON(message.text)
     }
     if (message.aligned !== undefined) {
-      obj.aligned = AlignedDimensionAttributes.toJSON(message.aligned);
+      obj.aligned = AlignedDimensionAttributes.toJSON(message.aligned)
     }
     if (message.orthogonal !== undefined) {
-      obj.orthogonal = OrthogonalDimensionAttributes.toJSON(message.orthogonal);
+      obj.orthogonal = OrthogonalDimensionAttributes.toJSON(message.orthogonal)
     }
     if (message.radial !== undefined) {
-      obj.radial = RadialDimensionAttributes.toJSON(message.radial);
+      obj.radial = RadialDimensionAttributes.toJSON(message.radial)
     }
     if (message.leader !== undefined) {
-      obj.leader = LeaderDimensionAttributes.toJSON(message.leader);
+      obj.leader = LeaderDimensionAttributes.toJSON(message.leader)
     }
     if (message.center !== undefined) {
-      obj.center = CenterDimensionAttributes.toJSON(message.center);
+      obj.center = CenterDimensionAttributes.toJSON(message.center)
     }
     if (message.overrideTextEnabled !== false) {
-      obj.overrideTextEnabled = message.overrideTextEnabled;
+      obj.overrideTextEnabled = message.overrideTextEnabled
     }
     if (message.overrideText !== "") {
-      obj.overrideText = message.overrideText;
+      obj.overrideText = message.overrideText
     }
     if (message.prefix !== "") {
-      obj.prefix = message.prefix;
+      obj.prefix = message.prefix
     }
     if (message.suffix !== "") {
-      obj.suffix = message.suffix;
+      obj.suffix = message.suffix
     }
     if (message.unit !== 0) {
-      obj.unit = dimensionUnitToJSON(message.unit);
+      obj.unit = dimensionUnitToJSON(message.unit)
     }
     if (message.unitFormat !== 0) {
-      obj.unitFormat = dimensionUnitFormatToJSON(message.unitFormat);
+      obj.unitFormat = dimensionUnitFormatToJSON(message.unitFormat)
     }
     if (message.arrowDirection !== 0) {
-      obj.arrowDirection = dimensionArrowDirectionToJSON(message.arrowDirection);
+      obj.arrowDirection = dimensionArrowDirectionToJSON(message.arrowDirection)
     }
     if (message.precision !== 0) {
-      obj.precision = dimensionPrecisionToJSON(message.precision);
+      obj.precision = dimensionPrecisionToJSON(message.precision)
     }
     if (message.suppressTrailingZeroes !== false) {
-      obj.suppressTrailingZeroes = message.suppressTrailingZeroes;
+      obj.suppressTrailingZeroes = message.suppressTrailingZeroes
     }
     if (message.lineThickness !== undefined) {
-      obj.lineThickness = Distance.toJSON(message.lineThickness);
+      obj.lineThickness = Distance.toJSON(message.lineThickness)
     }
     if (message.arrowLength !== undefined) {
-      obj.arrowLength = Distance.toJSON(message.arrowLength);
+      obj.arrowLength = Distance.toJSON(message.arrowLength)
     }
     if (message.extensionOffset !== undefined) {
-      obj.extensionOffset = Distance.toJSON(message.extensionOffset);
+      obj.extensionOffset = Distance.toJSON(message.extensionOffset)
     }
     if (message.textPosition !== 0) {
-      obj.textPosition = dimensionTextPositionToJSON(message.textPosition);
+      obj.textPosition = dimensionTextPositionToJSON(message.textPosition)
     }
     if (message.keepTextAligned !== false) {
-      obj.keepTextAligned = message.keepTextAligned;
+      obj.keepTextAligned = message.keepTextAligned
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Dimension>): Dimension {
-    return Dimension.fromPartial(base ?? {});
+    return Dimension.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Dimension>): Dimension {
-    const message = createBaseDimension();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.locked = object.locked ?? 0;
-    message.layer = object.layer ?? 0;
-    message.text = (object.text !== undefined && object.text !== null) ? Text.fromPartial(object.text) : undefined;
-    message.aligned = (object.aligned !== undefined && object.aligned !== null)
-      ? AlignedDimensionAttributes.fromPartial(object.aligned)
-      : undefined;
-    message.orthogonal = (object.orthogonal !== undefined && object.orthogonal !== null)
-      ? OrthogonalDimensionAttributes.fromPartial(object.orthogonal)
-      : undefined;
-    message.radial = (object.radial !== undefined && object.radial !== null)
-      ? RadialDimensionAttributes.fromPartial(object.radial)
-      : undefined;
-    message.leader = (object.leader !== undefined && object.leader !== null)
-      ? LeaderDimensionAttributes.fromPartial(object.leader)
-      : undefined;
-    message.center = (object.center !== undefined && object.center !== null)
-      ? CenterDimensionAttributes.fromPartial(object.center)
-      : undefined;
-    message.overrideTextEnabled = object.overrideTextEnabled ?? false;
-    message.overrideText = object.overrideText ?? "";
-    message.prefix = object.prefix ?? "";
-    message.suffix = object.suffix ?? "";
-    message.unit = object.unit ?? 0;
-    message.unitFormat = object.unitFormat ?? 0;
-    message.arrowDirection = object.arrowDirection ?? 0;
-    message.precision = object.precision ?? 0;
-    message.suppressTrailingZeroes = object.suppressTrailingZeroes ?? false;
-    message.lineThickness = (object.lineThickness !== undefined && object.lineThickness !== null)
-      ? Distance.fromPartial(object.lineThickness)
-      : undefined;
-    message.arrowLength = (object.arrowLength !== undefined && object.arrowLength !== null)
-      ? Distance.fromPartial(object.arrowLength)
-      : undefined;
-    message.extensionOffset = (object.extensionOffset !== undefined && object.extensionOffset !== null)
-      ? Distance.fromPartial(object.extensionOffset)
-      : undefined;
-    message.textPosition = object.textPosition ?? 0;
-    message.keepTextAligned = object.keepTextAligned ?? false;
-    return message;
+    const message = createBaseDimension()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.locked = object.locked ?? 0
+    message.layer = object.layer ?? 0
+    message.text =
+      object.text !== undefined && object.text !== null
+        ? Text.fromPartial(object.text)
+        : undefined
+    message.aligned =
+      object.aligned !== undefined && object.aligned !== null
+        ? AlignedDimensionAttributes.fromPartial(object.aligned)
+        : undefined
+    message.orthogonal =
+      object.orthogonal !== undefined && object.orthogonal !== null
+        ? OrthogonalDimensionAttributes.fromPartial(object.orthogonal)
+        : undefined
+    message.radial =
+      object.radial !== undefined && object.radial !== null
+        ? RadialDimensionAttributes.fromPartial(object.radial)
+        : undefined
+    message.leader =
+      object.leader !== undefined && object.leader !== null
+        ? LeaderDimensionAttributes.fromPartial(object.leader)
+        : undefined
+    message.center =
+      object.center !== undefined && object.center !== null
+        ? CenterDimensionAttributes.fromPartial(object.center)
+        : undefined
+    message.overrideTextEnabled = object.overrideTextEnabled ?? false
+    message.overrideText = object.overrideText ?? ""
+    message.prefix = object.prefix ?? ""
+    message.suffix = object.suffix ?? ""
+    message.unit = object.unit ?? 0
+    message.unitFormat = object.unitFormat ?? 0
+    message.arrowDirection = object.arrowDirection ?? 0
+    message.precision = object.precision ?? 0
+    message.suppressTrailingZeroes = object.suppressTrailingZeroes ?? false
+    message.lineThickness =
+      object.lineThickness !== undefined && object.lineThickness !== null
+        ? Distance.fromPartial(object.lineThickness)
+        : undefined
+    message.arrowLength =
+      object.arrowLength !== undefined && object.arrowLength !== null
+        ? Distance.fromPartial(object.arrowLength)
+        : undefined
+    message.extensionOffset =
+      object.extensionOffset !== undefined && object.extensionOffset !== null
+        ? Distance.fromPartial(object.extensionOffset)
+        : undefined
+    message.textPosition = object.textPosition ?? 0
+    message.keepTextAligned = object.keepTextAligned ?? false
+    return message
   },
-};
+}
 
 function createBaseReferenceImage(): ReferenceImage {
-  return {};
+  return {}
 }
 
 export const ReferenceImage: MessageFns<ReferenceImage> = {
-  encode(_: ReferenceImage, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    return writer;
+  encode(
+    _: ReferenceImage,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): ReferenceImage {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseReferenceImage();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseReferenceImage()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(_: any): ReferenceImage {
-    return {};
+    return {}
   },
 
   toJSON(_: ReferenceImage): unknown {
-    const obj: any = {};
-    return obj;
+    const obj: any = {}
+    return obj
   },
 
   create(base?: DeepPartial<ReferenceImage>): ReferenceImage {
-    return ReferenceImage.fromPartial(base ?? {});
+    return ReferenceImage.fromPartial(base ?? {})
   },
   fromPartial(_: DeepPartial<ReferenceImage>): ReferenceImage {
-    const message = createBaseReferenceImage();
-    return message;
+    const message = createBaseReferenceImage()
+    return message
   },
-};
+}
 
 function createBaseGroup(): Group {
-  return { id: undefined, name: "", items: [] };
+  return { id: undefined, name: "", items: [] }
 }
 
 export const Group: MessageFns<Group> = {
-  encode(message: Group, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Group,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.name !== "") {
-      writer.uint32(18).string(message.name);
+      writer.uint32(18).string(message.name)
     }
     for (const v of message.items) {
-      KIID.encode(v!, writer.uint32(26).fork()).join();
+      KIID.encode(v!, writer.uint32(26).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Group {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGroup();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGroup()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.name = reader.string();
-          continue;
+          message.name = reader.string()
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.items.push(KIID.decode(reader, reader.uint32()));
-          continue;
+          message.items.push(KIID.decode(reader, reader.uint32()))
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Group {
     return {
       id: isSet(object.id) ? KIID.fromJSON(object.id) : undefined,
       name: isSet(object.name) ? globalThis.String(object.name) : "",
-      items: globalThis.Array.isArray(object?.items) ? object.items.map((e: any) => KIID.fromJSON(e)) : [],
-    };
+      items: globalThis.Array.isArray(object?.items)
+        ? object.items.map((e: any) => KIID.fromJSON(e))
+        : [],
+    }
   },
 
   toJSON(message: Group): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.name !== "") {
-      obj.name = message.name;
+      obj.name = message.name
     }
     if (message.items?.length) {
-      obj.items = message.items.map((e) => KIID.toJSON(e));
+      obj.items = message.items.map((e) => KIID.toJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Group>): Group {
-    return Group.fromPartial(base ?? {});
+    return Group.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Group>): Group {
-    const message = createBaseGroup();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.name = object.name ?? "";
-    message.items = object.items?.map((e) => KIID.fromPartial(e)) || [];
-    return message;
+    const message = createBaseGroup()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.name = object.name ?? ""
+    message.items = object.items?.map((e) => KIID.fromPartial(e)) || []
+    return message
   },
-};
+}
 
 function createBaseFieldId(): FieldId {
-  return { id: 0 };
+  return { id: 0 }
 }
 
 export const FieldId: MessageFns<FieldId> = {
-  encode(message: FieldId, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: FieldId,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== 0) {
-      writer.uint32(8).int32(message.id);
+      writer.uint32(8).int32(message.id)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): FieldId {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseFieldId();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseFieldId()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.id = reader.int32();
-          continue;
+          message.id = reader.int32()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): FieldId {
-    return { id: isSet(object.id) ? globalThis.Number(object.id) : 0 };
+    return { id: isSet(object.id) ? globalThis.Number(object.id) : 0 }
   },
 
   toJSON(message: FieldId): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== 0) {
-      obj.id = Math.round(message.id);
+      obj.id = Math.round(message.id)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<FieldId>): FieldId {
-    return FieldId.fromPartial(base ?? {});
+    return FieldId.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<FieldId>): FieldId {
-    const message = createBaseFieldId();
-    message.id = object.id ?? 0;
-    return message;
+    const message = createBaseFieldId()
+    message.id = object.id ?? 0
+    return message
   },
-};
+}
 
 function createBaseField(): Field {
-  return { id: undefined, name: "", text: undefined, visible: false };
+  return { id: undefined, name: "", text: undefined, visible: false }
 }
 
 export const Field: MessageFns<Field> = {
-  encode(message: Field, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Field,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      FieldId.encode(message.id, writer.uint32(10).fork()).join();
+      FieldId.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.name !== "") {
-      writer.uint32(18).string(message.name);
+      writer.uint32(18).string(message.name)
     }
     if (message.text !== undefined) {
-      BoardText.encode(message.text, writer.uint32(26).fork()).join();
+      BoardText.encode(message.text, writer.uint32(26).fork()).join()
     }
     if (message.visible !== false) {
-      writer.uint32(32).bool(message.visible);
+      writer.uint32(32).bool(message.visible)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Field {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseField();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseField()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = FieldId.decode(reader, reader.uint32());
-          continue;
+          message.id = FieldId.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.name = reader.string();
-          continue;
+          message.name = reader.string()
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.text = BoardText.decode(reader, reader.uint32());
-          continue;
+          message.text = BoardText.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 32) {
-            break;
+            break
           }
 
-          message.visible = reader.bool();
-          continue;
+          message.visible = reader.bool()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Field {
@@ -8060,39 +8724,47 @@ export const Field: MessageFns<Field> = {
       id: isSet(object.id) ? FieldId.fromJSON(object.id) : undefined,
       name: isSet(object.name) ? globalThis.String(object.name) : "",
       text: isSet(object.text) ? BoardText.fromJSON(object.text) : undefined,
-      visible: isSet(object.visible) ? globalThis.Boolean(object.visible) : false,
-    };
+      visible: isSet(object.visible)
+        ? globalThis.Boolean(object.visible)
+        : false,
+    }
   },
 
   toJSON(message: Field): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = FieldId.toJSON(message.id);
+      obj.id = FieldId.toJSON(message.id)
     }
     if (message.name !== "") {
-      obj.name = message.name;
+      obj.name = message.name
     }
     if (message.text !== undefined) {
-      obj.text = BoardText.toJSON(message.text);
+      obj.text = BoardText.toJSON(message.text)
     }
     if (message.visible !== false) {
-      obj.visible = message.visible;
+      obj.visible = message.visible
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Field>): Field {
-    return Field.fromPartial(base ?? {});
+    return Field.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Field>): Field {
-    const message = createBaseField();
-    message.id = (object.id !== undefined && object.id !== null) ? FieldId.fromPartial(object.id) : undefined;
-    message.name = object.name ?? "";
-    message.text = (object.text !== undefined && object.text !== null) ? BoardText.fromPartial(object.text) : undefined;
-    message.visible = object.visible ?? false;
-    return message;
+    const message = createBaseField()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? FieldId.fromPartial(object.id)
+        : undefined
+    message.name = object.name ?? ""
+    message.text =
+      object.text !== undefined && object.text !== null
+        ? BoardText.fromPartial(object.text)
+        : undefined
+    message.visible = object.visible ?? false
+    return message
   },
-};
+}
 
 function createBaseFootprintAttributes(): FootprintAttributes {
   return {
@@ -8105,255 +8777,275 @@ function createBaseFootprintAttributes(): FootprintAttributes {
     doNotPopulate: false,
     mountingStyle: 0,
     allowSoldermaskBridges: false,
-  };
+  }
 }
 
 export const FootprintAttributes: MessageFns<FootprintAttributes> = {
-  encode(message: FootprintAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: FootprintAttributes,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.description !== "") {
-      writer.uint32(10).string(message.description);
+      writer.uint32(10).string(message.description)
     }
     if (message.keywords !== "") {
-      writer.uint32(18).string(message.keywords);
+      writer.uint32(18).string(message.keywords)
     }
     if (message.notInSchematic !== false) {
-      writer.uint32(24).bool(message.notInSchematic);
+      writer.uint32(24).bool(message.notInSchematic)
     }
     if (message.excludeFromPositionFiles !== false) {
-      writer.uint32(32).bool(message.excludeFromPositionFiles);
+      writer.uint32(32).bool(message.excludeFromPositionFiles)
     }
     if (message.excludeFromBillOfMaterials !== false) {
-      writer.uint32(40).bool(message.excludeFromBillOfMaterials);
+      writer.uint32(40).bool(message.excludeFromBillOfMaterials)
     }
     if (message.exemptFromCourtyardRequirement !== false) {
-      writer.uint32(48).bool(message.exemptFromCourtyardRequirement);
+      writer.uint32(48).bool(message.exemptFromCourtyardRequirement)
     }
     if (message.doNotPopulate !== false) {
-      writer.uint32(56).bool(message.doNotPopulate);
+      writer.uint32(56).bool(message.doNotPopulate)
     }
     if (message.mountingStyle !== 0) {
-      writer.uint32(64).int32(message.mountingStyle);
+      writer.uint32(64).int32(message.mountingStyle)
     }
     if (message.allowSoldermaskBridges !== false) {
-      writer.uint32(72).bool(message.allowSoldermaskBridges);
+      writer.uint32(72).bool(message.allowSoldermaskBridges)
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): FootprintAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseFootprintAttributes();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): FootprintAttributes {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseFootprintAttributes()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.description = reader.string();
-          continue;
+          message.description = reader.string()
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.keywords = reader.string();
-          continue;
+          message.keywords = reader.string()
+          continue
         }
         case 3: {
           if (tag !== 24) {
-            break;
+            break
           }
 
-          message.notInSchematic = reader.bool();
-          continue;
+          message.notInSchematic = reader.bool()
+          continue
         }
         case 4: {
           if (tag !== 32) {
-            break;
+            break
           }
 
-          message.excludeFromPositionFiles = reader.bool();
-          continue;
+          message.excludeFromPositionFiles = reader.bool()
+          continue
         }
         case 5: {
           if (tag !== 40) {
-            break;
+            break
           }
 
-          message.excludeFromBillOfMaterials = reader.bool();
-          continue;
+          message.excludeFromBillOfMaterials = reader.bool()
+          continue
         }
         case 6: {
           if (tag !== 48) {
-            break;
+            break
           }
 
-          message.exemptFromCourtyardRequirement = reader.bool();
-          continue;
+          message.exemptFromCourtyardRequirement = reader.bool()
+          continue
         }
         case 7: {
           if (tag !== 56) {
-            break;
+            break
           }
 
-          message.doNotPopulate = reader.bool();
-          continue;
+          message.doNotPopulate = reader.bool()
+          continue
         }
         case 8: {
           if (tag !== 64) {
-            break;
+            break
           }
 
-          message.mountingStyle = reader.int32() as any;
-          continue;
+          message.mountingStyle = reader.int32() as any
+          continue
         }
         case 9: {
           if (tag !== 72) {
-            break;
+            break
           }
 
-          message.allowSoldermaskBridges = reader.bool();
-          continue;
+          message.allowSoldermaskBridges = reader.bool()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): FootprintAttributes {
     return {
-      description: isSet(object.description) ? globalThis.String(object.description) : "",
-      keywords: isSet(object.keywords) ? globalThis.String(object.keywords) : "",
+      description: isSet(object.description)
+        ? globalThis.String(object.description)
+        : "",
+      keywords: isSet(object.keywords)
+        ? globalThis.String(object.keywords)
+        : "",
       notInSchematic: isSet(object.notInSchematic)
         ? globalThis.Boolean(object.notInSchematic)
         : isSet(object.not_in_schematic)
-        ? globalThis.Boolean(object.not_in_schematic)
-        : false,
+          ? globalThis.Boolean(object.not_in_schematic)
+          : false,
       excludeFromPositionFiles: isSet(object.excludeFromPositionFiles)
         ? globalThis.Boolean(object.excludeFromPositionFiles)
         : isSet(object.exclude_from_position_files)
-        ? globalThis.Boolean(object.exclude_from_position_files)
-        : false,
+          ? globalThis.Boolean(object.exclude_from_position_files)
+          : false,
       excludeFromBillOfMaterials: isSet(object.excludeFromBillOfMaterials)
         ? globalThis.Boolean(object.excludeFromBillOfMaterials)
         : isSet(object.exclude_from_bill_of_materials)
-        ? globalThis.Boolean(object.exclude_from_bill_of_materials)
-        : false,
-      exemptFromCourtyardRequirement: isSet(object.exemptFromCourtyardRequirement)
+          ? globalThis.Boolean(object.exclude_from_bill_of_materials)
+          : false,
+      exemptFromCourtyardRequirement: isSet(
+        object.exemptFromCourtyardRequirement,
+      )
         ? globalThis.Boolean(object.exemptFromCourtyardRequirement)
         : isSet(object.exempt_from_courtyard_requirement)
-        ? globalThis.Boolean(object.exempt_from_courtyard_requirement)
-        : false,
+          ? globalThis.Boolean(object.exempt_from_courtyard_requirement)
+          : false,
       doNotPopulate: isSet(object.doNotPopulate)
         ? globalThis.Boolean(object.doNotPopulate)
         : isSet(object.do_not_populate)
-        ? globalThis.Boolean(object.do_not_populate)
-        : false,
+          ? globalThis.Boolean(object.do_not_populate)
+          : false,
       mountingStyle: isSet(object.mountingStyle)
         ? footprintMountingStyleFromJSON(object.mountingStyle)
         : isSet(object.mounting_style)
-        ? footprintMountingStyleFromJSON(object.mounting_style)
-        : 0,
+          ? footprintMountingStyleFromJSON(object.mounting_style)
+          : 0,
       allowSoldermaskBridges: isSet(object.allowSoldermaskBridges)
         ? globalThis.Boolean(object.allowSoldermaskBridges)
         : isSet(object.allow_soldermask_bridges)
-        ? globalThis.Boolean(object.allow_soldermask_bridges)
-        : false,
-    };
+          ? globalThis.Boolean(object.allow_soldermask_bridges)
+          : false,
+    }
   },
 
   toJSON(message: FootprintAttributes): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.description !== "") {
-      obj.description = message.description;
+      obj.description = message.description
     }
     if (message.keywords !== "") {
-      obj.keywords = message.keywords;
+      obj.keywords = message.keywords
     }
     if (message.notInSchematic !== false) {
-      obj.notInSchematic = message.notInSchematic;
+      obj.notInSchematic = message.notInSchematic
     }
     if (message.excludeFromPositionFiles !== false) {
-      obj.excludeFromPositionFiles = message.excludeFromPositionFiles;
+      obj.excludeFromPositionFiles = message.excludeFromPositionFiles
     }
     if (message.excludeFromBillOfMaterials !== false) {
-      obj.excludeFromBillOfMaterials = message.excludeFromBillOfMaterials;
+      obj.excludeFromBillOfMaterials = message.excludeFromBillOfMaterials
     }
     if (message.exemptFromCourtyardRequirement !== false) {
-      obj.exemptFromCourtyardRequirement = message.exemptFromCourtyardRequirement;
+      obj.exemptFromCourtyardRequirement =
+        message.exemptFromCourtyardRequirement
     }
     if (message.doNotPopulate !== false) {
-      obj.doNotPopulate = message.doNotPopulate;
+      obj.doNotPopulate = message.doNotPopulate
     }
     if (message.mountingStyle !== 0) {
-      obj.mountingStyle = footprintMountingStyleToJSON(message.mountingStyle);
+      obj.mountingStyle = footprintMountingStyleToJSON(message.mountingStyle)
     }
     if (message.allowSoldermaskBridges !== false) {
-      obj.allowSoldermaskBridges = message.allowSoldermaskBridges;
+      obj.allowSoldermaskBridges = message.allowSoldermaskBridges
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<FootprintAttributes>): FootprintAttributes {
-    return FootprintAttributes.fromPartial(base ?? {});
+    return FootprintAttributes.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<FootprintAttributes>): FootprintAttributes {
-    const message = createBaseFootprintAttributes();
-    message.description = object.description ?? "";
-    message.keywords = object.keywords ?? "";
-    message.notInSchematic = object.notInSchematic ?? false;
-    message.excludeFromPositionFiles = object.excludeFromPositionFiles ?? false;
-    message.excludeFromBillOfMaterials = object.excludeFromBillOfMaterials ?? false;
-    message.exemptFromCourtyardRequirement = object.exemptFromCourtyardRequirement ?? false;
-    message.doNotPopulate = object.doNotPopulate ?? false;
-    message.mountingStyle = object.mountingStyle ?? 0;
-    message.allowSoldermaskBridges = object.allowSoldermaskBridges ?? false;
-    return message;
+    const message = createBaseFootprintAttributes()
+    message.description = object.description ?? ""
+    message.keywords = object.keywords ?? ""
+    message.notInSchematic = object.notInSchematic ?? false
+    message.excludeFromPositionFiles = object.excludeFromPositionFiles ?? false
+    message.excludeFromBillOfMaterials =
+      object.excludeFromBillOfMaterials ?? false
+    message.exemptFromCourtyardRequirement =
+      object.exemptFromCourtyardRequirement ?? false
+    message.doNotPopulate = object.doNotPopulate ?? false
+    message.mountingStyle = object.mountingStyle ?? 0
+    message.allowSoldermaskBridges = object.allowSoldermaskBridges ?? false
+    return message
   },
-};
+}
 
 function createBaseNetTieDefinition(): NetTieDefinition {
-  return { padNumber: [] };
+  return { padNumber: [] }
 }
 
 export const NetTieDefinition: MessageFns<NetTieDefinition> = {
-  encode(message: NetTieDefinition, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: NetTieDefinition,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     for (const v of message.padNumber) {
-      writer.uint32(10).string(v!);
+      writer.uint32(10).string(v!)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): NetTieDefinition {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseNetTieDefinition();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseNetTieDefinition()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.padNumber.push(reader.string());
-          continue;
+          message.padNumber.push(reader.string())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): NetTieDefinition {
@@ -8361,339 +9053,400 @@ export const NetTieDefinition: MessageFns<NetTieDefinition> = {
       padNumber: globalThis.Array.isArray(object?.padNumber)
         ? object.padNumber.map((e: any) => globalThis.String(e))
         : globalThis.Array.isArray(object?.pad_number)
-        ? object.pad_number.map((e: any) => globalThis.String(e))
-        : [],
-    };
+          ? object.pad_number.map((e: any) => globalThis.String(e))
+          : [],
+    }
   },
 
   toJSON(message: NetTieDefinition): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.padNumber?.length) {
-      obj.padNumber = message.padNumber;
+      obj.padNumber = message.padNumber
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<NetTieDefinition>): NetTieDefinition {
-    return NetTieDefinition.fromPartial(base ?? {});
+    return NetTieDefinition.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<NetTieDefinition>): NetTieDefinition {
-    const message = createBaseNetTieDefinition();
-    message.padNumber = object.padNumber?.map((e) => e) || [];
-    return message;
+    const message = createBaseNetTieDefinition()
+    message.padNumber = object.padNumber?.map((e) => e) || []
+    return message
   },
-};
-
-function createBaseFootprintDesignRuleOverrides(): FootprintDesignRuleOverrides {
-  return { solderMask: undefined, solderPaste: undefined, copperClearance: undefined, zoneConnection: 0 };
 }
 
-export const FootprintDesignRuleOverrides: MessageFns<FootprintDesignRuleOverrides> = {
-  encode(message: FootprintDesignRuleOverrides, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.solderMask !== undefined) {
-      SolderMaskOverrides.encode(message.solderMask, writer.uint32(10).fork()).join();
-    }
-    if (message.solderPaste !== undefined) {
-      SolderPasteOverrides.encode(message.solderPaste, writer.uint32(18).fork()).join();
-    }
-    if (message.copperClearance !== undefined) {
-      Distance.encode(message.copperClearance, writer.uint32(26).fork()).join();
-    }
-    if (message.zoneConnection !== 0) {
-      writer.uint32(32).int32(message.zoneConnection);
-    }
-    return writer;
-  },
+function createBaseFootprintDesignRuleOverrides(): FootprintDesignRuleOverrides {
+  return {
+    solderMask: undefined,
+    solderPaste: undefined,
+    copperClearance: undefined,
+    zoneConnection: 0,
+  }
+}
 
-  decode(input: BinaryReader | Uint8Array, length?: number): FootprintDesignRuleOverrides {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseFootprintDesignRuleOverrides();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.solderMask = SolderMaskOverrides.decode(reader, reader.uint32());
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.solderPaste = SolderPasteOverrides.decode(reader, reader.uint32());
-          continue;
-        }
-        case 3: {
-          if (tag !== 26) {
-            break;
-          }
-
-          message.copperClearance = Distance.decode(reader, reader.uint32());
-          continue;
-        }
-        case 4: {
-          if (tag !== 32) {
-            break;
-          }
-
-          message.zoneConnection = reader.int32() as any;
-          continue;
-        }
+export const FootprintDesignRuleOverrides: MessageFns<FootprintDesignRuleOverrides> =
+  {
+    encode(
+      message: FootprintDesignRuleOverrides,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.solderMask !== undefined) {
+        SolderMaskOverrides.encode(
+          message.solderMask,
+          writer.uint32(10).fork(),
+        ).join()
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      if (message.solderPaste !== undefined) {
+        SolderPasteOverrides.encode(
+          message.solderPaste,
+          writer.uint32(18).fork(),
+        ).join()
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+      if (message.copperClearance !== undefined) {
+        Distance.encode(
+          message.copperClearance,
+          writer.uint32(26).fork(),
+        ).join()
+      }
+      if (message.zoneConnection !== 0) {
+        writer.uint32(32).int32(message.zoneConnection)
+      }
+      return writer
+    },
 
-  fromJSON(object: any): FootprintDesignRuleOverrides {
-    return {
-      solderMask: isSet(object.solderMask)
-        ? SolderMaskOverrides.fromJSON(object.solderMask)
-        : isSet(object.solder_mask)
-        ? SolderMaskOverrides.fromJSON(object.solder_mask)
-        : undefined,
-      solderPaste: isSet(object.solderPaste)
-        ? SolderPasteOverrides.fromJSON(object.solderPaste)
-        : isSet(object.solder_paste)
-        ? SolderPasteOverrides.fromJSON(object.solder_paste)
-        : undefined,
-      copperClearance: isSet(object.copperClearance)
-        ? Distance.fromJSON(object.copperClearance)
-        : isSet(object.copper_clearance)
-        ? Distance.fromJSON(object.copper_clearance)
-        : undefined,
-      zoneConnection: isSet(object.zoneConnection)
-        ? zoneConnectionStyleFromJSON(object.zoneConnection)
-        : isSet(object.zone_connection)
-        ? zoneConnectionStyleFromJSON(object.zone_connection)
-        : 0,
-    };
-  },
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): FootprintDesignRuleOverrides {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseFootprintDesignRuleOverrides()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break
+            }
 
-  toJSON(message: FootprintDesignRuleOverrides): unknown {
-    const obj: any = {};
-    if (message.solderMask !== undefined) {
-      obj.solderMask = SolderMaskOverrides.toJSON(message.solderMask);
-    }
-    if (message.solderPaste !== undefined) {
-      obj.solderPaste = SolderPasteOverrides.toJSON(message.solderPaste);
-    }
-    if (message.copperClearance !== undefined) {
-      obj.copperClearance = Distance.toJSON(message.copperClearance);
-    }
-    if (message.zoneConnection !== 0) {
-      obj.zoneConnection = zoneConnectionStyleToJSON(message.zoneConnection);
-    }
-    return obj;
-  },
+            message.solderMask = SolderMaskOverrides.decode(
+              reader,
+              reader.uint32(),
+            )
+            continue
+          }
+          case 2: {
+            if (tag !== 18) {
+              break
+            }
 
-  create(base?: DeepPartial<FootprintDesignRuleOverrides>): FootprintDesignRuleOverrides {
-    return FootprintDesignRuleOverrides.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<FootprintDesignRuleOverrides>): FootprintDesignRuleOverrides {
-    const message = createBaseFootprintDesignRuleOverrides();
-    message.solderMask = (object.solderMask !== undefined && object.solderMask !== null)
-      ? SolderMaskOverrides.fromPartial(object.solderMask)
-      : undefined;
-    message.solderPaste = (object.solderPaste !== undefined && object.solderPaste !== null)
-      ? SolderPasteOverrides.fromPartial(object.solderPaste)
-      : undefined;
-    message.copperClearance = (object.copperClearance !== undefined && object.copperClearance !== null)
-      ? Distance.fromPartial(object.copperClearance)
-      : undefined;
-    message.zoneConnection = object.zoneConnection ?? 0;
-    return message;
-  },
-};
+            message.solderPaste = SolderPasteOverrides.decode(
+              reader,
+              reader.uint32(),
+            )
+            continue
+          }
+          case 3: {
+            if (tag !== 26) {
+              break
+            }
+
+            message.copperClearance = Distance.decode(reader, reader.uint32())
+            continue
+          }
+          case 4: {
+            if (tag !== 32) {
+              break
+            }
+
+            message.zoneConnection = reader.int32() as any
+            continue
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
+      }
+      return message
+    },
+
+    fromJSON(object: any): FootprintDesignRuleOverrides {
+      return {
+        solderMask: isSet(object.solderMask)
+          ? SolderMaskOverrides.fromJSON(object.solderMask)
+          : isSet(object.solder_mask)
+            ? SolderMaskOverrides.fromJSON(object.solder_mask)
+            : undefined,
+        solderPaste: isSet(object.solderPaste)
+          ? SolderPasteOverrides.fromJSON(object.solderPaste)
+          : isSet(object.solder_paste)
+            ? SolderPasteOverrides.fromJSON(object.solder_paste)
+            : undefined,
+        copperClearance: isSet(object.copperClearance)
+          ? Distance.fromJSON(object.copperClearance)
+          : isSet(object.copper_clearance)
+            ? Distance.fromJSON(object.copper_clearance)
+            : undefined,
+        zoneConnection: isSet(object.zoneConnection)
+          ? zoneConnectionStyleFromJSON(object.zoneConnection)
+          : isSet(object.zone_connection)
+            ? zoneConnectionStyleFromJSON(object.zone_connection)
+            : 0,
+      }
+    },
+
+    toJSON(message: FootprintDesignRuleOverrides): unknown {
+      const obj: any = {}
+      if (message.solderMask !== undefined) {
+        obj.solderMask = SolderMaskOverrides.toJSON(message.solderMask)
+      }
+      if (message.solderPaste !== undefined) {
+        obj.solderPaste = SolderPasteOverrides.toJSON(message.solderPaste)
+      }
+      if (message.copperClearance !== undefined) {
+        obj.copperClearance = Distance.toJSON(message.copperClearance)
+      }
+      if (message.zoneConnection !== 0) {
+        obj.zoneConnection = zoneConnectionStyleToJSON(message.zoneConnection)
+      }
+      return obj
+    },
+
+    create(
+      base?: DeepPartial<FootprintDesignRuleOverrides>,
+    ): FootprintDesignRuleOverrides {
+      return FootprintDesignRuleOverrides.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<FootprintDesignRuleOverrides>,
+    ): FootprintDesignRuleOverrides {
+      const message = createBaseFootprintDesignRuleOverrides()
+      message.solderMask =
+        object.solderMask !== undefined && object.solderMask !== null
+          ? SolderMaskOverrides.fromPartial(object.solderMask)
+          : undefined
+      message.solderPaste =
+        object.solderPaste !== undefined && object.solderPaste !== null
+          ? SolderPasteOverrides.fromPartial(object.solderPaste)
+          : undefined
+      message.copperClearance =
+        object.copperClearance !== undefined && object.copperClearance !== null
+          ? Distance.fromPartial(object.copperClearance)
+          : undefined
+      message.zoneConnection = object.zoneConnection ?? 0
+      return message
+    },
+  }
 
 function createBaseFootprint3DModel(): Footprint3DModel {
-  return { filename: "", scale: undefined, rotation: undefined, offset: undefined, visible: false, opacity: 0 };
+  return {
+    filename: "",
+    scale: undefined,
+    rotation: undefined,
+    offset: undefined,
+    visible: false,
+    opacity: 0,
+  }
 }
 
 export const Footprint3DModel: MessageFns<Footprint3DModel> = {
-  encode(message: Footprint3DModel, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Footprint3DModel,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.filename !== "") {
-      writer.uint32(10).string(message.filename);
+      writer.uint32(10).string(message.filename)
     }
     if (message.scale !== undefined) {
-      Vector3D.encode(message.scale, writer.uint32(18).fork()).join();
+      Vector3D.encode(message.scale, writer.uint32(18).fork()).join()
     }
     if (message.rotation !== undefined) {
-      Vector3D.encode(message.rotation, writer.uint32(26).fork()).join();
+      Vector3D.encode(message.rotation, writer.uint32(26).fork()).join()
     }
     if (message.offset !== undefined) {
-      Vector3D.encode(message.offset, writer.uint32(34).fork()).join();
+      Vector3D.encode(message.offset, writer.uint32(34).fork()).join()
     }
     if (message.visible !== false) {
-      writer.uint32(40).bool(message.visible);
+      writer.uint32(40).bool(message.visible)
     }
     if (message.opacity !== 0) {
-      writer.uint32(49).double(message.opacity);
+      writer.uint32(49).double(message.opacity)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Footprint3DModel {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseFootprint3DModel();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseFootprint3DModel()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.filename = reader.string();
-          continue;
+          message.filename = reader.string()
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.scale = Vector3D.decode(reader, reader.uint32());
-          continue;
+          message.scale = Vector3D.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.rotation = Vector3D.decode(reader, reader.uint32());
-          continue;
+          message.rotation = Vector3D.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.offset = Vector3D.decode(reader, reader.uint32());
-          continue;
+          message.offset = Vector3D.decode(reader, reader.uint32())
+          continue
         }
         case 5: {
           if (tag !== 40) {
-            break;
+            break
           }
 
-          message.visible = reader.bool();
-          continue;
+          message.visible = reader.bool()
+          continue
         }
         case 6: {
           if (tag !== 49) {
-            break;
+            break
           }
 
-          message.opacity = reader.double();
-          continue;
+          message.opacity = reader.double()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Footprint3DModel {
     return {
-      filename: isSet(object.filename) ? globalThis.String(object.filename) : "",
+      filename: isSet(object.filename)
+        ? globalThis.String(object.filename)
+        : "",
       scale: isSet(object.scale) ? Vector3D.fromJSON(object.scale) : undefined,
-      rotation: isSet(object.rotation) ? Vector3D.fromJSON(object.rotation) : undefined,
-      offset: isSet(object.offset) ? Vector3D.fromJSON(object.offset) : undefined,
-      visible: isSet(object.visible) ? globalThis.Boolean(object.visible) : false,
+      rotation: isSet(object.rotation)
+        ? Vector3D.fromJSON(object.rotation)
+        : undefined,
+      offset: isSet(object.offset)
+        ? Vector3D.fromJSON(object.offset)
+        : undefined,
+      visible: isSet(object.visible)
+        ? globalThis.Boolean(object.visible)
+        : false,
       opacity: isSet(object.opacity) ? globalThis.Number(object.opacity) : 0,
-    };
+    }
   },
 
   toJSON(message: Footprint3DModel): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.filename !== "") {
-      obj.filename = message.filename;
+      obj.filename = message.filename
     }
     if (message.scale !== undefined) {
-      obj.scale = Vector3D.toJSON(message.scale);
+      obj.scale = Vector3D.toJSON(message.scale)
     }
     if (message.rotation !== undefined) {
-      obj.rotation = Vector3D.toJSON(message.rotation);
+      obj.rotation = Vector3D.toJSON(message.rotation)
     }
     if (message.offset !== undefined) {
-      obj.offset = Vector3D.toJSON(message.offset);
+      obj.offset = Vector3D.toJSON(message.offset)
     }
     if (message.visible !== false) {
-      obj.visible = message.visible;
+      obj.visible = message.visible
     }
     if (message.opacity !== 0) {
-      obj.opacity = message.opacity;
+      obj.opacity = message.opacity
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Footprint3DModel>): Footprint3DModel {
-    return Footprint3DModel.fromPartial(base ?? {});
+    return Footprint3DModel.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Footprint3DModel>): Footprint3DModel {
-    const message = createBaseFootprint3DModel();
-    message.filename = object.filename ?? "";
-    message.scale = (object.scale !== undefined && object.scale !== null)
-      ? Vector3D.fromPartial(object.scale)
-      : undefined;
-    message.rotation = (object.rotation !== undefined && object.rotation !== null)
-      ? Vector3D.fromPartial(object.rotation)
-      : undefined;
-    message.offset = (object.offset !== undefined && object.offset !== null)
-      ? Vector3D.fromPartial(object.offset)
-      : undefined;
-    message.visible = object.visible ?? false;
-    message.opacity = object.opacity ?? 0;
-    return message;
+    const message = createBaseFootprint3DModel()
+    message.filename = object.filename ?? ""
+    message.scale =
+      object.scale !== undefined && object.scale !== null
+        ? Vector3D.fromPartial(object.scale)
+        : undefined
+    message.rotation =
+      object.rotation !== undefined && object.rotation !== null
+        ? Vector3D.fromPartial(object.rotation)
+        : undefined
+    message.offset =
+      object.offset !== undefined && object.offset !== null
+        ? Vector3D.fromPartial(object.offset)
+        : undefined
+    message.visible = object.visible ?? false
+    message.opacity = object.opacity ?? 0
+    return message
   },
-};
+}
 
 function createBaseJumperGroup(): JumperGroup {
-  return { padNames: [] };
+  return { padNames: [] }
 }
 
 export const JumperGroup: MessageFns<JumperGroup> = {
-  encode(message: JumperGroup, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: JumperGroup,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     for (const v of message.padNames) {
-      writer.uint32(10).string(v!);
+      writer.uint32(10).string(v!)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): JumperGroup {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseJumperGroup();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseJumperGroup()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.padNames.push(reader.string());
-          continue;
+          message.padNames.push(reader.string())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): JumperGroup {
@@ -8701,74 +9454,78 @@ export const JumperGroup: MessageFns<JumperGroup> = {
       padNames: globalThis.Array.isArray(object?.padNames)
         ? object.padNames.map((e: any) => globalThis.String(e))
         : globalThis.Array.isArray(object?.pad_names)
-        ? object.pad_names.map((e: any) => globalThis.String(e))
-        : [],
-    };
+          ? object.pad_names.map((e: any) => globalThis.String(e))
+          : [],
+    }
   },
 
   toJSON(message: JumperGroup): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.padNames?.length) {
-      obj.padNames = message.padNames;
+      obj.padNames = message.padNames
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<JumperGroup>): JumperGroup {
-    return JumperGroup.fromPartial(base ?? {});
+    return JumperGroup.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<JumperGroup>): JumperGroup {
-    const message = createBaseJumperGroup();
-    message.padNames = object.padNames?.map((e) => e) || [];
-    return message;
+    const message = createBaseJumperGroup()
+    message.padNames = object.padNames?.map((e) => e) || []
+    return message
   },
-};
+}
 
 function createBaseJumperSettings(): JumperSettings {
-  return { duplicateNamesAreJumpered: false, groups: [] };
+  return { duplicateNamesAreJumpered: false, groups: [] }
 }
 
 export const JumperSettings: MessageFns<JumperSettings> = {
-  encode(message: JumperSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: JumperSettings,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.duplicateNamesAreJumpered !== false) {
-      writer.uint32(8).bool(message.duplicateNamesAreJumpered);
+      writer.uint32(8).bool(message.duplicateNamesAreJumpered)
     }
     for (const v of message.groups) {
-      JumperGroup.encode(v!, writer.uint32(18).fork()).join();
+      JumperGroup.encode(v!, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): JumperSettings {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseJumperSettings();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseJumperSettings()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.duplicateNamesAreJumpered = reader.bool();
-          continue;
+          message.duplicateNamesAreJumpered = reader.bool()
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.groups.push(JumperGroup.decode(reader, reader.uint32()));
-          continue;
+          message.groups.push(JumperGroup.decode(reader, reader.uint32()))
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): JumperSettings {
@@ -8776,33 +9533,36 @@ export const JumperSettings: MessageFns<JumperSettings> = {
       duplicateNamesAreJumpered: isSet(object.duplicateNamesAreJumpered)
         ? globalThis.Boolean(object.duplicateNamesAreJumpered)
         : isSet(object.duplicate_names_are_jumpered)
-        ? globalThis.Boolean(object.duplicate_names_are_jumpered)
-        : false,
-      groups: globalThis.Array.isArray(object?.groups) ? object.groups.map((e: any) => JumperGroup.fromJSON(e)) : [],
-    };
+          ? globalThis.Boolean(object.duplicate_names_are_jumpered)
+          : false,
+      groups: globalThis.Array.isArray(object?.groups)
+        ? object.groups.map((e: any) => JumperGroup.fromJSON(e))
+        : [],
+    }
   },
 
   toJSON(message: JumperSettings): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.duplicateNamesAreJumpered !== false) {
-      obj.duplicateNamesAreJumpered = message.duplicateNamesAreJumpered;
+      obj.duplicateNamesAreJumpered = message.duplicateNamesAreJumpered
     }
     if (message.groups?.length) {
-      obj.groups = message.groups.map((e) => JumperGroup.toJSON(e));
+      obj.groups = message.groups.map((e) => JumperGroup.toJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<JumperSettings>): JumperSettings {
-    return JumperSettings.fromPartial(base ?? {});
+    return JumperSettings.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<JumperSettings>): JumperSettings {
-    const message = createBaseJumperSettings();
-    message.duplicateNamesAreJumpered = object.duplicateNamesAreJumpered ?? false;
-    message.groups = object.groups?.map((e) => JumperGroup.fromPartial(e)) || [];
-    return message;
+    const message = createBaseJumperSettings()
+    message.duplicateNamesAreJumpered =
+      object.duplicateNamesAreJumpered ?? false
+    message.groups = object.groups?.map((e) => JumperGroup.fromPartial(e)) || []
+    return message
   },
-};
+}
 
 function createBaseFootprint(): Footprint {
   return {
@@ -8818,294 +9578,330 @@ function createBaseFootprint(): Footprint {
     descriptionField: undefined,
     items: [],
     jumpers: undefined,
-  };
+  }
 }
 
 export const Footprint: MessageFns<Footprint> = {
-  encode(message: Footprint, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Footprint,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      LibraryIdentifier.encode(message.id, writer.uint32(10).fork()).join();
+      LibraryIdentifier.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.anchor !== undefined) {
-      Vector2.encode(message.anchor, writer.uint32(18).fork()).join();
+      Vector2.encode(message.anchor, writer.uint32(18).fork()).join()
     }
     if (message.attributes !== undefined) {
-      FootprintAttributes.encode(message.attributes, writer.uint32(26).fork()).join();
+      FootprintAttributes.encode(
+        message.attributes,
+        writer.uint32(26).fork(),
+      ).join()
     }
     if (message.overrides !== undefined) {
-      FootprintDesignRuleOverrides.encode(message.overrides, writer.uint32(34).fork()).join();
+      FootprintDesignRuleOverrides.encode(
+        message.overrides,
+        writer.uint32(34).fork(),
+      ).join()
     }
     for (const v of message.netTies) {
-      NetTieDefinition.encode(v!, writer.uint32(42).fork()).join();
+      NetTieDefinition.encode(v!, writer.uint32(42).fork()).join()
     }
-    writer.uint32(50).fork();
+    writer.uint32(50).fork()
     for (const v of message.privateLayers) {
-      writer.int32(v);
+      writer.int32(v)
     }
-    writer.join();
+    writer.join()
     if (message.referenceField !== undefined) {
-      Field.encode(message.referenceField, writer.uint32(58).fork()).join();
+      Field.encode(message.referenceField, writer.uint32(58).fork()).join()
     }
     if (message.valueField !== undefined) {
-      Field.encode(message.valueField, writer.uint32(66).fork()).join();
+      Field.encode(message.valueField, writer.uint32(66).fork()).join()
     }
     if (message.datasheetField !== undefined) {
-      Field.encode(message.datasheetField, writer.uint32(74).fork()).join();
+      Field.encode(message.datasheetField, writer.uint32(74).fork()).join()
     }
     if (message.descriptionField !== undefined) {
-      Field.encode(message.descriptionField, writer.uint32(82).fork()).join();
+      Field.encode(message.descriptionField, writer.uint32(82).fork()).join()
     }
     for (const v of message.items) {
-      Any.encode(v!, writer.uint32(90).fork()).join();
+      Any.encode(v!, writer.uint32(90).fork()).join()
     }
     if (message.jumpers !== undefined) {
-      JumperSettings.encode(message.jumpers, writer.uint32(98).fork()).join();
+      JumperSettings.encode(message.jumpers, writer.uint32(98).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Footprint {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseFootprint();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseFootprint()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = LibraryIdentifier.decode(reader, reader.uint32());
-          continue;
+          message.id = LibraryIdentifier.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.anchor = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.anchor = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.attributes = FootprintAttributes.decode(reader, reader.uint32());
-          continue;
+          message.attributes = FootprintAttributes.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.overrides = FootprintDesignRuleOverrides.decode(reader, reader.uint32());
-          continue;
+          message.overrides = FootprintDesignRuleOverrides.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 5: {
           if (tag !== 42) {
-            break;
+            break
           }
 
-          message.netTies.push(NetTieDefinition.decode(reader, reader.uint32()));
-          continue;
+          message.netTies.push(NetTieDefinition.decode(reader, reader.uint32()))
+          continue
         }
         case 6: {
           if (tag === 48) {
-            message.privateLayers.push(reader.int32() as any);
+            message.privateLayers.push(reader.int32() as any)
 
-            continue;
+            continue
           }
 
           if (tag === 50) {
-            const end2 = reader.uint32() + reader.pos;
+            const end2 = reader.uint32() + reader.pos
             while (reader.pos < end2) {
-              message.privateLayers.push(reader.int32() as any);
+              message.privateLayers.push(reader.int32() as any)
             }
 
-            continue;
+            continue
           }
 
-          break;
+          break
         }
         case 7: {
           if (tag !== 58) {
-            break;
+            break
           }
 
-          message.referenceField = Field.decode(reader, reader.uint32());
-          continue;
+          message.referenceField = Field.decode(reader, reader.uint32())
+          continue
         }
         case 8: {
           if (tag !== 66) {
-            break;
+            break
           }
 
-          message.valueField = Field.decode(reader, reader.uint32());
-          continue;
+          message.valueField = Field.decode(reader, reader.uint32())
+          continue
         }
         case 9: {
           if (tag !== 74) {
-            break;
+            break
           }
 
-          message.datasheetField = Field.decode(reader, reader.uint32());
-          continue;
+          message.datasheetField = Field.decode(reader, reader.uint32())
+          continue
         }
         case 10: {
           if (tag !== 82) {
-            break;
+            break
           }
 
-          message.descriptionField = Field.decode(reader, reader.uint32());
-          continue;
+          message.descriptionField = Field.decode(reader, reader.uint32())
+          continue
         }
         case 11: {
           if (tag !== 90) {
-            break;
+            break
           }
 
-          message.items.push(Any.decode(reader, reader.uint32()));
-          continue;
+          message.items.push(Any.decode(reader, reader.uint32()))
+          continue
         }
         case 12: {
           if (tag !== 98) {
-            break;
+            break
           }
 
-          message.jumpers = JumperSettings.decode(reader, reader.uint32());
-          continue;
+          message.jumpers = JumperSettings.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Footprint {
     return {
       id: isSet(object.id) ? LibraryIdentifier.fromJSON(object.id) : undefined,
-      anchor: isSet(object.anchor) ? Vector2.fromJSON(object.anchor) : undefined,
-      attributes: isSet(object.attributes) ? FootprintAttributes.fromJSON(object.attributes) : undefined,
-      overrides: isSet(object.overrides) ? FootprintDesignRuleOverrides.fromJSON(object.overrides) : undefined,
+      anchor: isSet(object.anchor)
+        ? Vector2.fromJSON(object.anchor)
+        : undefined,
+      attributes: isSet(object.attributes)
+        ? FootprintAttributes.fromJSON(object.attributes)
+        : undefined,
+      overrides: isSet(object.overrides)
+        ? FootprintDesignRuleOverrides.fromJSON(object.overrides)
+        : undefined,
       netTies: globalThis.Array.isArray(object?.netTies)
         ? object.netTies.map((e: any) => NetTieDefinition.fromJSON(e))
         : globalThis.Array.isArray(object?.net_ties)
-        ? object.net_ties.map((e: any) => NetTieDefinition.fromJSON(e))
-        : [],
+          ? object.net_ties.map((e: any) => NetTieDefinition.fromJSON(e))
+          : [],
       privateLayers: globalThis.Array.isArray(object?.privateLayers)
         ? object.privateLayers.map((e: any) => boardLayerFromJSON(e))
         : globalThis.Array.isArray(object?.private_layers)
-        ? object.private_layers.map((e: any) => boardLayerFromJSON(e))
-        : [],
+          ? object.private_layers.map((e: any) => boardLayerFromJSON(e))
+          : [],
       referenceField: isSet(object.referenceField)
         ? Field.fromJSON(object.referenceField)
         : isSet(object.reference_field)
-        ? Field.fromJSON(object.reference_field)
-        : undefined,
+          ? Field.fromJSON(object.reference_field)
+          : undefined,
       valueField: isSet(object.valueField)
         ? Field.fromJSON(object.valueField)
         : isSet(object.value_field)
-        ? Field.fromJSON(object.value_field)
-        : undefined,
+          ? Field.fromJSON(object.value_field)
+          : undefined,
       datasheetField: isSet(object.datasheetField)
         ? Field.fromJSON(object.datasheetField)
         : isSet(object.datasheet_field)
-        ? Field.fromJSON(object.datasheet_field)
-        : undefined,
+          ? Field.fromJSON(object.datasheet_field)
+          : undefined,
       descriptionField: isSet(object.descriptionField)
         ? Field.fromJSON(object.descriptionField)
         : isSet(object.description_field)
-        ? Field.fromJSON(object.description_field)
-        : undefined,
+          ? Field.fromJSON(object.description_field)
+          : undefined,
       items: globalThis.Array.isArray(object?.items)
         ? object.items.map((e: any) => Any.fromJSON(e))
         : [],
-      jumpers: isSet(object.jumpers) ? JumperSettings.fromJSON(object.jumpers) : undefined,
-    };
+      jumpers: isSet(object.jumpers)
+        ? JumperSettings.fromJSON(object.jumpers)
+        : undefined,
+    }
   },
 
   toJSON(message: Footprint): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = LibraryIdentifier.toJSON(message.id);
+      obj.id = LibraryIdentifier.toJSON(message.id)
     }
     if (message.anchor !== undefined) {
-      obj.anchor = Vector2.toJSON(message.anchor);
+      obj.anchor = Vector2.toJSON(message.anchor)
     }
     if (message.attributes !== undefined) {
-      obj.attributes = FootprintAttributes.toJSON(message.attributes);
+      obj.attributes = FootprintAttributes.toJSON(message.attributes)
     }
     if (message.overrides !== undefined) {
-      obj.overrides = FootprintDesignRuleOverrides.toJSON(message.overrides);
+      obj.overrides = FootprintDesignRuleOverrides.toJSON(message.overrides)
     }
     if (message.netTies?.length) {
-      obj.netTies = message.netTies.map((e) => NetTieDefinition.toJSON(e));
+      obj.netTies = message.netTies.map((e) => NetTieDefinition.toJSON(e))
     }
     if (message.privateLayers?.length) {
-      obj.privateLayers = message.privateLayers.map((e) => boardLayerToJSON(e));
+      obj.privateLayers = message.privateLayers.map((e) => boardLayerToJSON(e))
     }
     if (message.referenceField !== undefined) {
-      obj.referenceField = Field.toJSON(message.referenceField);
+      obj.referenceField = Field.toJSON(message.referenceField)
     }
     if (message.valueField !== undefined) {
-      obj.valueField = Field.toJSON(message.valueField);
+      obj.valueField = Field.toJSON(message.valueField)
     }
     if (message.datasheetField !== undefined) {
-      obj.datasheetField = Field.toJSON(message.datasheetField);
+      obj.datasheetField = Field.toJSON(message.datasheetField)
     }
     if (message.descriptionField !== undefined) {
-      obj.descriptionField = Field.toJSON(message.descriptionField);
+      obj.descriptionField = Field.toJSON(message.descriptionField)
     }
     if (message.items?.length) {
-      obj.items = message.items.map((e) => Any.toJSON(e));
+      obj.items = message.items.map((e) => Any.toJSON(e))
     }
     if (message.jumpers !== undefined) {
-      obj.jumpers = JumperSettings.toJSON(message.jumpers);
+      obj.jumpers = JumperSettings.toJSON(message.jumpers)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Footprint>): Footprint {
-    return Footprint.fromPartial(base ?? {});
+    return Footprint.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Footprint>): Footprint {
-    const message = createBaseFootprint();
-    message.id = (object.id !== undefined && object.id !== null) ? LibraryIdentifier.fromPartial(object.id) : undefined;
-    message.anchor = (object.anchor !== undefined && object.anchor !== null)
-      ? Vector2.fromPartial(object.anchor)
-      : undefined;
-    message.attributes = (object.attributes !== undefined && object.attributes !== null)
-      ? FootprintAttributes.fromPartial(object.attributes)
-      : undefined;
-    message.overrides = (object.overrides !== undefined && object.overrides !== null)
-      ? FootprintDesignRuleOverrides.fromPartial(object.overrides)
-      : undefined;
-    message.netTies = object.netTies?.map((e) => NetTieDefinition.fromPartial(e)) || [];
-    message.privateLayers = object.privateLayers?.map((e) => e) || [];
-    message.referenceField = (object.referenceField !== undefined && object.referenceField !== null)
-      ? Field.fromPartial(object.referenceField)
-      : undefined;
-    message.valueField = (object.valueField !== undefined && object.valueField !== null)
-      ? Field.fromPartial(object.valueField)
-      : undefined;
-    message.datasheetField = (object.datasheetField !== undefined && object.datasheetField !== null)
-      ? Field.fromPartial(object.datasheetField)
-      : undefined;
-    message.descriptionField = (object.descriptionField !== undefined && object.descriptionField !== null)
-      ? Field.fromPartial(object.descriptionField)
-      : undefined;
-    message.items = object.items?.map((e) => Any.fromPartial(e)) || [];
-    message.jumpers = (object.jumpers !== undefined && object.jumpers !== null)
-      ? JumperSettings.fromPartial(object.jumpers)
-      : undefined;
-    return message;
+    const message = createBaseFootprint()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? LibraryIdentifier.fromPartial(object.id)
+        : undefined
+    message.anchor =
+      object.anchor !== undefined && object.anchor !== null
+        ? Vector2.fromPartial(object.anchor)
+        : undefined
+    message.attributes =
+      object.attributes !== undefined && object.attributes !== null
+        ? FootprintAttributes.fromPartial(object.attributes)
+        : undefined
+    message.overrides =
+      object.overrides !== undefined && object.overrides !== null
+        ? FootprintDesignRuleOverrides.fromPartial(object.overrides)
+        : undefined
+    message.netTies =
+      object.netTies?.map((e) => NetTieDefinition.fromPartial(e)) || []
+    message.privateLayers = object.privateLayers?.map((e) => e) || []
+    message.referenceField =
+      object.referenceField !== undefined && object.referenceField !== null
+        ? Field.fromPartial(object.referenceField)
+        : undefined
+    message.valueField =
+      object.valueField !== undefined && object.valueField !== null
+        ? Field.fromPartial(object.valueField)
+        : undefined
+    message.datasheetField =
+      object.datasheetField !== undefined && object.datasheetField !== null
+        ? Field.fromPartial(object.datasheetField)
+        : undefined
+    message.descriptionField =
+      object.descriptionField !== undefined && object.descriptionField !== null
+        ? Field.fromPartial(object.descriptionField)
+        : undefined
+    message.items = object.items?.map((e) => Any.fromPartial(e)) || []
+    message.jumpers =
+      object.jumpers !== undefined && object.jumpers !== null
+        ? JumperSettings.fromPartial(object.jumpers)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseFootprintInstance(): FootprintInstance {
   return {
@@ -9125,385 +9921,435 @@ function createBaseFootprintInstance(): FootprintInstance {
     symbolSheetName: "",
     symbolSheetFilename: "",
     symbolFootprintFilters: "",
-  };
+  }
 }
 
 export const FootprintInstance: MessageFns<FootprintInstance> = {
-  encode(message: FootprintInstance, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: FootprintInstance,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.id !== undefined) {
-      KIID.encode(message.id, writer.uint32(10).fork()).join();
+      KIID.encode(message.id, writer.uint32(10).fork()).join()
     }
     if (message.position !== undefined) {
-      Vector2.encode(message.position, writer.uint32(18).fork()).join();
+      Vector2.encode(message.position, writer.uint32(18).fork()).join()
     }
     if (message.orientation !== undefined) {
-      Angle.encode(message.orientation, writer.uint32(26).fork()).join();
+      Angle.encode(message.orientation, writer.uint32(26).fork()).join()
     }
     if (message.layer !== 0) {
-      writer.uint32(32).int32(message.layer);
+      writer.uint32(32).int32(message.layer)
     }
     if (message.locked !== 0) {
-      writer.uint32(40).int32(message.locked);
+      writer.uint32(40).int32(message.locked)
     }
     if (message.definition !== undefined) {
-      Footprint.encode(message.definition, writer.uint32(50).fork()).join();
+      Footprint.encode(message.definition, writer.uint32(50).fork()).join()
     }
     if (message.referenceField !== undefined) {
-      Field.encode(message.referenceField, writer.uint32(58).fork()).join();
+      Field.encode(message.referenceField, writer.uint32(58).fork()).join()
     }
     if (message.valueField !== undefined) {
-      Field.encode(message.valueField, writer.uint32(66).fork()).join();
+      Field.encode(message.valueField, writer.uint32(66).fork()).join()
     }
     if (message.datasheetField !== undefined) {
-      Field.encode(message.datasheetField, writer.uint32(74).fork()).join();
+      Field.encode(message.datasheetField, writer.uint32(74).fork()).join()
     }
     if (message.descriptionField !== undefined) {
-      Field.encode(message.descriptionField, writer.uint32(82).fork()).join();
+      Field.encode(message.descriptionField, writer.uint32(82).fork()).join()
     }
     if (message.attributes !== undefined) {
-      FootprintAttributes.encode(message.attributes, writer.uint32(90).fork()).join();
+      FootprintAttributes.encode(
+        message.attributes,
+        writer.uint32(90).fork(),
+      ).join()
     }
     if (message.overrides !== undefined) {
-      FootprintDesignRuleOverrides.encode(message.overrides, writer.uint32(98).fork()).join();
+      FootprintDesignRuleOverrides.encode(
+        message.overrides,
+        writer.uint32(98).fork(),
+      ).join()
     }
     if (message.symbolPath !== undefined) {
-      SheetPath.encode(message.symbolPath, writer.uint32(106).fork()).join();
+      SheetPath.encode(message.symbolPath, writer.uint32(106).fork()).join()
     }
     if (message.symbolSheetName !== "") {
-      writer.uint32(114).string(message.symbolSheetName);
+      writer.uint32(114).string(message.symbolSheetName)
     }
     if (message.symbolSheetFilename !== "") {
-      writer.uint32(122).string(message.symbolSheetFilename);
+      writer.uint32(122).string(message.symbolSheetFilename)
     }
     if (message.symbolFootprintFilters !== "") {
-      writer.uint32(130).string(message.symbolFootprintFilters);
+      writer.uint32(130).string(message.symbolFootprintFilters)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): FootprintInstance {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseFootprintInstance();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseFootprintInstance()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.id = KIID.decode(reader, reader.uint32());
-          continue;
+          message.id = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.position = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.position = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.orientation = Angle.decode(reader, reader.uint32());
-          continue;
+          message.orientation = Angle.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 32) {
-            break;
+            break
           }
 
-          message.layer = reader.int32() as any;
-          continue;
+          message.layer = reader.int32() as any
+          continue
         }
         case 5: {
           if (tag !== 40) {
-            break;
+            break
           }
 
-          message.locked = reader.int32() as any;
-          continue;
+          message.locked = reader.int32() as any
+          continue
         }
         case 6: {
           if (tag !== 50) {
-            break;
+            break
           }
 
-          message.definition = Footprint.decode(reader, reader.uint32());
-          continue;
+          message.definition = Footprint.decode(reader, reader.uint32())
+          continue
         }
         case 7: {
           if (tag !== 58) {
-            break;
+            break
           }
 
-          message.referenceField = Field.decode(reader, reader.uint32());
-          continue;
+          message.referenceField = Field.decode(reader, reader.uint32())
+          continue
         }
         case 8: {
           if (tag !== 66) {
-            break;
+            break
           }
 
-          message.valueField = Field.decode(reader, reader.uint32());
-          continue;
+          message.valueField = Field.decode(reader, reader.uint32())
+          continue
         }
         case 9: {
           if (tag !== 74) {
-            break;
+            break
           }
 
-          message.datasheetField = Field.decode(reader, reader.uint32());
-          continue;
+          message.datasheetField = Field.decode(reader, reader.uint32())
+          continue
         }
         case 10: {
           if (tag !== 82) {
-            break;
+            break
           }
 
-          message.descriptionField = Field.decode(reader, reader.uint32());
-          continue;
+          message.descriptionField = Field.decode(reader, reader.uint32())
+          continue
         }
         case 11: {
           if (tag !== 90) {
-            break;
+            break
           }
 
-          message.attributes = FootprintAttributes.decode(reader, reader.uint32());
-          continue;
+          message.attributes = FootprintAttributes.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 12: {
           if (tag !== 98) {
-            break;
+            break
           }
 
-          message.overrides = FootprintDesignRuleOverrides.decode(reader, reader.uint32());
-          continue;
+          message.overrides = FootprintDesignRuleOverrides.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 13: {
           if (tag !== 106) {
-            break;
+            break
           }
 
-          message.symbolPath = SheetPath.decode(reader, reader.uint32());
-          continue;
+          message.symbolPath = SheetPath.decode(reader, reader.uint32())
+          continue
         }
         case 14: {
           if (tag !== 114) {
-            break;
+            break
           }
 
-          message.symbolSheetName = reader.string();
-          continue;
+          message.symbolSheetName = reader.string()
+          continue
         }
         case 15: {
           if (tag !== 122) {
-            break;
+            break
           }
 
-          message.symbolSheetFilename = reader.string();
-          continue;
+          message.symbolSheetFilename = reader.string()
+          continue
         }
         case 16: {
           if (tag !== 130) {
-            break;
+            break
           }
 
-          message.symbolFootprintFilters = reader.string();
-          continue;
+          message.symbolFootprintFilters = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): FootprintInstance {
     return {
       id: isSet(object.id) ? KIID.fromJSON(object.id) : undefined,
-      position: isSet(object.position) ? Vector2.fromJSON(object.position) : undefined,
-      orientation: isSet(object.orientation) ? Angle.fromJSON(object.orientation) : undefined,
+      position: isSet(object.position)
+        ? Vector2.fromJSON(object.position)
+        : undefined,
+      orientation: isSet(object.orientation)
+        ? Angle.fromJSON(object.orientation)
+        : undefined,
       layer: isSet(object.layer) ? boardLayerFromJSON(object.layer) : 0,
       locked: isSet(object.locked) ? lockedStateFromJSON(object.locked) : 0,
-      definition: isSet(object.definition) ? Footprint.fromJSON(object.definition) : undefined,
+      definition: isSet(object.definition)
+        ? Footprint.fromJSON(object.definition)
+        : undefined,
       referenceField: isSet(object.referenceField)
         ? Field.fromJSON(object.referenceField)
         : isSet(object.reference_field)
-        ? Field.fromJSON(object.reference_field)
-        : undefined,
+          ? Field.fromJSON(object.reference_field)
+          : undefined,
       valueField: isSet(object.valueField)
         ? Field.fromJSON(object.valueField)
         : isSet(object.value_field)
-        ? Field.fromJSON(object.value_field)
-        : undefined,
+          ? Field.fromJSON(object.value_field)
+          : undefined,
       datasheetField: isSet(object.datasheetField)
         ? Field.fromJSON(object.datasheetField)
         : isSet(object.datasheet_field)
-        ? Field.fromJSON(object.datasheet_field)
-        : undefined,
+          ? Field.fromJSON(object.datasheet_field)
+          : undefined,
       descriptionField: isSet(object.descriptionField)
         ? Field.fromJSON(object.descriptionField)
         : isSet(object.description_field)
-        ? Field.fromJSON(object.description_field)
+          ? Field.fromJSON(object.description_field)
+          : undefined,
+      attributes: isSet(object.attributes)
+        ? FootprintAttributes.fromJSON(object.attributes)
         : undefined,
-      attributes: isSet(object.attributes) ? FootprintAttributes.fromJSON(object.attributes) : undefined,
-      overrides: isSet(object.overrides) ? FootprintDesignRuleOverrides.fromJSON(object.overrides) : undefined,
+      overrides: isSet(object.overrides)
+        ? FootprintDesignRuleOverrides.fromJSON(object.overrides)
+        : undefined,
       symbolPath: isSet(object.symbolPath)
         ? SheetPath.fromJSON(object.symbolPath)
         : isSet(object.symbol_path)
-        ? SheetPath.fromJSON(object.symbol_path)
-        : undefined,
+          ? SheetPath.fromJSON(object.symbol_path)
+          : undefined,
       symbolSheetName: isSet(object.symbolSheetName)
         ? globalThis.String(object.symbolSheetName)
         : isSet(object.symbol_sheet_name)
-        ? globalThis.String(object.symbol_sheet_name)
-        : "",
+          ? globalThis.String(object.symbol_sheet_name)
+          : "",
       symbolSheetFilename: isSet(object.symbolSheetFilename)
         ? globalThis.String(object.symbolSheetFilename)
         : isSet(object.symbol_sheet_filename)
-        ? globalThis.String(object.symbol_sheet_filename)
-        : "",
+          ? globalThis.String(object.symbol_sheet_filename)
+          : "",
       symbolFootprintFilters: isSet(object.symbolFootprintFilters)
         ? globalThis.String(object.symbolFootprintFilters)
         : isSet(object.symbol_footprint_filters)
-        ? globalThis.String(object.symbol_footprint_filters)
-        : "",
-    };
+          ? globalThis.String(object.symbol_footprint_filters)
+          : "",
+    }
   },
 
   toJSON(message: FootprintInstance): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.id !== undefined) {
-      obj.id = KIID.toJSON(message.id);
+      obj.id = KIID.toJSON(message.id)
     }
     if (message.position !== undefined) {
-      obj.position = Vector2.toJSON(message.position);
+      obj.position = Vector2.toJSON(message.position)
     }
     if (message.orientation !== undefined) {
-      obj.orientation = Angle.toJSON(message.orientation);
+      obj.orientation = Angle.toJSON(message.orientation)
     }
     if (message.layer !== 0) {
-      obj.layer = boardLayerToJSON(message.layer);
+      obj.layer = boardLayerToJSON(message.layer)
     }
     if (message.locked !== 0) {
-      obj.locked = lockedStateToJSON(message.locked);
+      obj.locked = lockedStateToJSON(message.locked)
     }
     if (message.definition !== undefined) {
-      obj.definition = Footprint.toJSON(message.definition);
+      obj.definition = Footprint.toJSON(message.definition)
     }
     if (message.referenceField !== undefined) {
-      obj.referenceField = Field.toJSON(message.referenceField);
+      obj.referenceField = Field.toJSON(message.referenceField)
     }
     if (message.valueField !== undefined) {
-      obj.valueField = Field.toJSON(message.valueField);
+      obj.valueField = Field.toJSON(message.valueField)
     }
     if (message.datasheetField !== undefined) {
-      obj.datasheetField = Field.toJSON(message.datasheetField);
+      obj.datasheetField = Field.toJSON(message.datasheetField)
     }
     if (message.descriptionField !== undefined) {
-      obj.descriptionField = Field.toJSON(message.descriptionField);
+      obj.descriptionField = Field.toJSON(message.descriptionField)
     }
     if (message.attributes !== undefined) {
-      obj.attributes = FootprintAttributes.toJSON(message.attributes);
+      obj.attributes = FootprintAttributes.toJSON(message.attributes)
     }
     if (message.overrides !== undefined) {
-      obj.overrides = FootprintDesignRuleOverrides.toJSON(message.overrides);
+      obj.overrides = FootprintDesignRuleOverrides.toJSON(message.overrides)
     }
     if (message.symbolPath !== undefined) {
-      obj.symbolPath = SheetPath.toJSON(message.symbolPath);
+      obj.symbolPath = SheetPath.toJSON(message.symbolPath)
     }
     if (message.symbolSheetName !== "") {
-      obj.symbolSheetName = message.symbolSheetName;
+      obj.symbolSheetName = message.symbolSheetName
     }
     if (message.symbolSheetFilename !== "") {
-      obj.symbolSheetFilename = message.symbolSheetFilename;
+      obj.symbolSheetFilename = message.symbolSheetFilename
     }
     if (message.symbolFootprintFilters !== "") {
-      obj.symbolFootprintFilters = message.symbolFootprintFilters;
+      obj.symbolFootprintFilters = message.symbolFootprintFilters
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<FootprintInstance>): FootprintInstance {
-    return FootprintInstance.fromPartial(base ?? {});
+    return FootprintInstance.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<FootprintInstance>): FootprintInstance {
-    const message = createBaseFootprintInstance();
-    message.id = (object.id !== undefined && object.id !== null) ? KIID.fromPartial(object.id) : undefined;
-    message.position = (object.position !== undefined && object.position !== null)
-      ? Vector2.fromPartial(object.position)
-      : undefined;
-    message.orientation = (object.orientation !== undefined && object.orientation !== null)
-      ? Angle.fromPartial(object.orientation)
-      : undefined;
-    message.layer = object.layer ?? 0;
-    message.locked = object.locked ?? 0;
-    message.definition = (object.definition !== undefined && object.definition !== null)
-      ? Footprint.fromPartial(object.definition)
-      : undefined;
-    message.referenceField = (object.referenceField !== undefined && object.referenceField !== null)
-      ? Field.fromPartial(object.referenceField)
-      : undefined;
-    message.valueField = (object.valueField !== undefined && object.valueField !== null)
-      ? Field.fromPartial(object.valueField)
-      : undefined;
-    message.datasheetField = (object.datasheetField !== undefined && object.datasheetField !== null)
-      ? Field.fromPartial(object.datasheetField)
-      : undefined;
-    message.descriptionField = (object.descriptionField !== undefined && object.descriptionField !== null)
-      ? Field.fromPartial(object.descriptionField)
-      : undefined;
-    message.attributes = (object.attributes !== undefined && object.attributes !== null)
-      ? FootprintAttributes.fromPartial(object.attributes)
-      : undefined;
-    message.overrides = (object.overrides !== undefined && object.overrides !== null)
-      ? FootprintDesignRuleOverrides.fromPartial(object.overrides)
-      : undefined;
-    message.symbolPath = (object.symbolPath !== undefined && object.symbolPath !== null)
-      ? SheetPath.fromPartial(object.symbolPath)
-      : undefined;
-    message.symbolSheetName = object.symbolSheetName ?? "";
-    message.symbolSheetFilename = object.symbolSheetFilename ?? "";
-    message.symbolFootprintFilters = object.symbolFootprintFilters ?? "";
-    return message;
+    const message = createBaseFootprintInstance()
+    message.id =
+      object.id !== undefined && object.id !== null
+        ? KIID.fromPartial(object.id)
+        : undefined
+    message.position =
+      object.position !== undefined && object.position !== null
+        ? Vector2.fromPartial(object.position)
+        : undefined
+    message.orientation =
+      object.orientation !== undefined && object.orientation !== null
+        ? Angle.fromPartial(object.orientation)
+        : undefined
+    message.layer = object.layer ?? 0
+    message.locked = object.locked ?? 0
+    message.definition =
+      object.definition !== undefined && object.definition !== null
+        ? Footprint.fromPartial(object.definition)
+        : undefined
+    message.referenceField =
+      object.referenceField !== undefined && object.referenceField !== null
+        ? Field.fromPartial(object.referenceField)
+        : undefined
+    message.valueField =
+      object.valueField !== undefined && object.valueField !== null
+        ? Field.fromPartial(object.valueField)
+        : undefined
+    message.datasheetField =
+      object.datasheetField !== undefined && object.datasheetField !== null
+        ? Field.fromPartial(object.datasheetField)
+        : undefined
+    message.descriptionField =
+      object.descriptionField !== undefined && object.descriptionField !== null
+        ? Field.fromPartial(object.descriptionField)
+        : undefined
+    message.attributes =
+      object.attributes !== undefined && object.attributes !== null
+        ? FootprintAttributes.fromPartial(object.attributes)
+        : undefined
+    message.overrides =
+      object.overrides !== undefined && object.overrides !== null
+        ? FootprintDesignRuleOverrides.fromPartial(object.overrides)
+        : undefined
+    message.symbolPath =
+      object.symbolPath !== undefined && object.symbolPath !== null
+        ? SheetPath.fromPartial(object.symbolPath)
+        : undefined
+    message.symbolSheetName = object.symbolSheetName ?? ""
+    message.symbolSheetFilename = object.symbolSheetFilename ?? ""
+    message.symbolFootprintFilters = object.symbolFootprintFilters ?? ""
+    return message
   },
-};
+}
 
-type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
+type Builtin =
+  | Date
+  | Function
+  | Uint8Array
+  | string
+  | number
+  | boolean
+  | undefined
 
-export type DeepPartial<T> = T extends Builtin ? T
-  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
-  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
-  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
-  : Partial<T>;
+export type DeepPartial<T> = T extends Builtin
+  ? T
+  : T extends globalThis.Array<infer U>
+    ? globalThis.Array<DeepPartial<U>>
+    : T extends ReadonlyArray<infer U>
+      ? ReadonlyArray<DeepPartial<U>>
+      : T extends {}
+        ? { [K in keyof T]?: DeepPartial<T[K]> }
+        : Partial<T>
 
 function longToNumber(int64: { toString(): string }): number {
-  const num = globalThis.Number(int64.toString());
+  const num = globalThis.Number(int64.toString())
   if (num > globalThis.Number.MAX_SAFE_INTEGER) {
-    throw new globalThis.Error("Value is larger than Number.MAX_SAFE_INTEGER");
+    throw new globalThis.Error("Value is larger than Number.MAX_SAFE_INTEGER")
   }
   if (num < globalThis.Number.MIN_SAFE_INTEGER) {
-    throw new globalThis.Error("Value is smaller than Number.MIN_SAFE_INTEGER");
+    throw new globalThis.Error("Value is smaller than Number.MIN_SAFE_INTEGER")
   }
-  return num;
+  return num
 }
 
 function isSet(value: any): boolean {
-  return value !== null && value !== undefined;
+  return value !== null && value !== undefined
 }
 
 export interface MessageFns<T> {
-  encode(message: T, writer?: BinaryWriter): BinaryWriter;
-  decode(input: BinaryReader | Uint8Array, length?: number): T;
-  fromJSON(object: any): T;
-  toJSON(message: T): unknown;
-  create(base?: DeepPartial<T>): T;
-  fromPartial(object: DeepPartial<T>): T;
+  encode(message: T, writer?: BinaryWriter): BinaryWriter
+  decode(input: BinaryReader | Uint8Array, length?: number): T
+  fromJSON(object: any): T
+  toJSON(message: T): unknown
+  create(base?: DeepPartial<T>): T
+  fromPartial(object: DeepPartial<T>): T
 }

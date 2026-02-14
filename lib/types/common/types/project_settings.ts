@@ -5,12 +5,16 @@
 // source: common/types/project_settings.proto
 
 /* eslint-disable */
-import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
-import { PadStack } from "../../board/board_types";
-import { Color, Distance } from "./base_types";
-import { StrokeLineStyle, strokeLineStyleFromJSON, strokeLineStyleToJSON } from "./enums";
+import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire"
+import { PadStack } from "../../board/board_types"
+import { Color, Distance } from "./base_types"
+import {
+  StrokeLineStyle,
+  strokeLineStyleFromJSON,
+  strokeLineStyleToJSON,
+} from "./enums"
 
-export const protobufPackage = "kiapi.common.project";
+export const protobufPackage = "kiapi.common.project"
 
 export enum NetClassType {
   NCT_UNKNOWN = 0,
@@ -25,68 +29,62 @@ export function netClassTypeFromJSON(object: any): NetClassType {
   switch (object) {
     case 0:
     case "NCT_UNKNOWN":
-      return NetClassType.NCT_UNKNOWN;
+      return NetClassType.NCT_UNKNOWN
     case 1:
     case "NCT_EXPLICIT":
-      return NetClassType.NCT_EXPLICIT;
+      return NetClassType.NCT_EXPLICIT
     case 2:
     case "NCT_IMPLICIT":
-      return NetClassType.NCT_IMPLICIT;
+      return NetClassType.NCT_IMPLICIT
     case -1:
     case "UNRECOGNIZED":
     default:
-      return NetClassType.UNRECOGNIZED;
+      return NetClassType.UNRECOGNIZED
   }
 }
 
 export function netClassTypeToJSON(object: NetClassType): string {
   switch (object) {
     case NetClassType.NCT_UNKNOWN:
-      return "NCT_UNKNOWN";
+      return "NCT_UNKNOWN"
     case NetClassType.NCT_EXPLICIT:
-      return "NCT_EXPLICIT";
+      return "NCT_EXPLICIT"
     case NetClassType.NCT_IMPLICIT:
-      return "NCT_IMPLICIT";
+      return "NCT_IMPLICIT"
     case NetClassType.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
 export interface NetClassBoardSettings {
-  clearance?: Distance | undefined;
-  trackWidth?: Distance | undefined;
-  diffPairTrackWidth?: Distance | undefined;
-  diffPairGap?: Distance | undefined;
-  diffPairViaGap?:
-    | Distance
-    | undefined;
+  clearance?: Distance | undefined
+  trackWidth?: Distance | undefined
+  diffPairTrackWidth?: Distance | undefined
+  diffPairGap?: Distance | undefined
+  diffPairViaGap?: Distance | undefined
   /**
    * The default padstack to use for vias belonging to this netclass
    * Currently KiCad only supports specifying the drill diameter and annular size on all layers for
    * netclass via stacks.  Complex padstacks and other via features cannot be specified here.
    */
-  viaStack?:
-    | PadStack
-    | undefined;
+  viaStack?: PadStack | undefined
   /**
    * The default padstack to use for microvias belonging to this netclass
    * Currently KiCad only supports specifying the drill diameter and annular size on all layers for
    * netclass via stacks.  Complex padstacks and other via features cannot be specified here.
    */
-  microviaStack?: PadStack | undefined;
-  color?:
-    | Color
-    | undefined;
+  microviaStack?: PadStack | undefined
+  color?: Color | undefined
   /** Since 10.0.0 */
-  tuningProfile?: string | undefined;
+  tuningProfile?: string | undefined
 }
 
 export interface NetClassSchematicSettings {
-  wireWidth?: Distance | undefined;
-  busWidth?: Distance | undefined;
-  color?: Color | undefined;
-  lineStyle?: StrokeLineStyle | undefined;
+  wireWidth?: Distance | undefined
+  busWidth?: Distance | undefined
+  color?: Color | undefined
+  lineStyle?: StrokeLineStyle | undefined
 }
 
 export interface NetClass {
@@ -94,22 +92,22 @@ export interface NetClass {
    * The name of the netclass (the literal string "Default" for the default netclass)
    * May be empty for composite netclasses
    */
-  name: string;
-  priority?: number | undefined;
-  board?: NetClassBoardSettings | undefined;
-  schematic?: NetClassSchematicSettings | undefined;
-  type: NetClassType;
+  name: string
+  priority?: number | undefined
+  board?: NetClassBoardSettings | undefined
+  schematic?: NetClassSchematicSettings | undefined
+  type: NetClassType
   /** If this is a composite netclass, a list of the names of the "real" netclasses that make it up */
-  constituents: string[];
+  constituents: string[]
 }
 
 export interface TextVariables {
-  variables: { [key: string]: string };
+  variables: { [key: string]: string }
 }
 
 export interface TextVariables_VariablesEntry {
-  key: string;
-  value: string;
+  key: string
+  value: string
 }
 
 function createBaseNetClassBoardSettings(): NetClassBoardSettings {
@@ -123,687 +121,804 @@ function createBaseNetClassBoardSettings(): NetClassBoardSettings {
     microviaStack: undefined,
     color: undefined,
     tuningProfile: undefined,
-  };
+  }
 }
 
 export const NetClassBoardSettings: MessageFns<NetClassBoardSettings> = {
-  encode(message: NetClassBoardSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: NetClassBoardSettings,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.clearance !== undefined) {
-      Distance.encode(message.clearance, writer.uint32(10).fork()).join();
+      Distance.encode(message.clearance, writer.uint32(10).fork()).join()
     }
     if (message.trackWidth !== undefined) {
-      Distance.encode(message.trackWidth, writer.uint32(18).fork()).join();
+      Distance.encode(message.trackWidth, writer.uint32(18).fork()).join()
     }
     if (message.diffPairTrackWidth !== undefined) {
-      Distance.encode(message.diffPairTrackWidth, writer.uint32(26).fork()).join();
+      Distance.encode(
+        message.diffPairTrackWidth,
+        writer.uint32(26).fork(),
+      ).join()
     }
     if (message.diffPairGap !== undefined) {
-      Distance.encode(message.diffPairGap, writer.uint32(34).fork()).join();
+      Distance.encode(message.diffPairGap, writer.uint32(34).fork()).join()
     }
     if (message.diffPairViaGap !== undefined) {
-      Distance.encode(message.diffPairViaGap, writer.uint32(42).fork()).join();
+      Distance.encode(message.diffPairViaGap, writer.uint32(42).fork()).join()
     }
     if (message.viaStack !== undefined) {
-      PadStack.encode(message.viaStack, writer.uint32(50).fork()).join();
+      PadStack.encode(message.viaStack, writer.uint32(50).fork()).join()
     }
     if (message.microviaStack !== undefined) {
-      PadStack.encode(message.microviaStack, writer.uint32(58).fork()).join();
+      PadStack.encode(message.microviaStack, writer.uint32(58).fork()).join()
     }
     if (message.color !== undefined) {
-      Color.encode(message.color, writer.uint32(66).fork()).join();
+      Color.encode(message.color, writer.uint32(66).fork()).join()
     }
     if (message.tuningProfile !== undefined) {
-      writer.uint32(74).string(message.tuningProfile);
+      writer.uint32(74).string(message.tuningProfile)
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): NetClassBoardSettings {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseNetClassBoardSettings();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): NetClassBoardSettings {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseNetClassBoardSettings()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.clearance = Distance.decode(reader, reader.uint32());
-          continue;
+          message.clearance = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.trackWidth = Distance.decode(reader, reader.uint32());
-          continue;
+          message.trackWidth = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.diffPairTrackWidth = Distance.decode(reader, reader.uint32());
-          continue;
+          message.diffPairTrackWidth = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.diffPairGap = Distance.decode(reader, reader.uint32());
-          continue;
+          message.diffPairGap = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 5: {
           if (tag !== 42) {
-            break;
+            break
           }
 
-          message.diffPairViaGap = Distance.decode(reader, reader.uint32());
-          continue;
+          message.diffPairViaGap = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 6: {
           if (tag !== 50) {
-            break;
+            break
           }
 
-          message.viaStack = PadStack.decode(reader, reader.uint32());
-          continue;
+          message.viaStack = PadStack.decode(reader, reader.uint32())
+          continue
         }
         case 7: {
           if (tag !== 58) {
-            break;
+            break
           }
 
-          message.microviaStack = PadStack.decode(reader, reader.uint32());
-          continue;
+          message.microviaStack = PadStack.decode(reader, reader.uint32())
+          continue
         }
         case 8: {
           if (tag !== 66) {
-            break;
+            break
           }
 
-          message.color = Color.decode(reader, reader.uint32());
-          continue;
+          message.color = Color.decode(reader, reader.uint32())
+          continue
         }
         case 9: {
           if (tag !== 74) {
-            break;
+            break
           }
 
-          message.tuningProfile = reader.string();
-          continue;
+          message.tuningProfile = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): NetClassBoardSettings {
     return {
-      clearance: isSet(object.clearance) ? Distance.fromJSON(object.clearance) : undefined,
+      clearance: isSet(object.clearance)
+        ? Distance.fromJSON(object.clearance)
+        : undefined,
       trackWidth: isSet(object.trackWidth)
         ? Distance.fromJSON(object.trackWidth)
         : isSet(object.track_width)
-        ? Distance.fromJSON(object.track_width)
-        : undefined,
+          ? Distance.fromJSON(object.track_width)
+          : undefined,
       diffPairTrackWidth: isSet(object.diffPairTrackWidth)
         ? Distance.fromJSON(object.diffPairTrackWidth)
         : isSet(object.diff_pair_track_width)
-        ? Distance.fromJSON(object.diff_pair_track_width)
-        : undefined,
+          ? Distance.fromJSON(object.diff_pair_track_width)
+          : undefined,
       diffPairGap: isSet(object.diffPairGap)
         ? Distance.fromJSON(object.diffPairGap)
         : isSet(object.diff_pair_gap)
-        ? Distance.fromJSON(object.diff_pair_gap)
-        : undefined,
+          ? Distance.fromJSON(object.diff_pair_gap)
+          : undefined,
       diffPairViaGap: isSet(object.diffPairViaGap)
         ? Distance.fromJSON(object.diffPairViaGap)
         : isSet(object.diff_pair_via_gap)
-        ? Distance.fromJSON(object.diff_pair_via_gap)
-        : undefined,
+          ? Distance.fromJSON(object.diff_pair_via_gap)
+          : undefined,
       viaStack: isSet(object.viaStack)
         ? PadStack.fromJSON(object.viaStack)
         : isSet(object.via_stack)
-        ? PadStack.fromJSON(object.via_stack)
-        : undefined,
+          ? PadStack.fromJSON(object.via_stack)
+          : undefined,
       microviaStack: isSet(object.microviaStack)
         ? PadStack.fromJSON(object.microviaStack)
         : isSet(object.microvia_stack)
-        ? PadStack.fromJSON(object.microvia_stack)
-        : undefined,
+          ? PadStack.fromJSON(object.microvia_stack)
+          : undefined,
       color: isSet(object.color) ? Color.fromJSON(object.color) : undefined,
       tuningProfile: isSet(object.tuningProfile)
         ? globalThis.String(object.tuningProfile)
         : isSet(object.tuning_profile)
-        ? globalThis.String(object.tuning_profile)
-        : undefined,
-    };
+          ? globalThis.String(object.tuning_profile)
+          : undefined,
+    }
   },
 
   toJSON(message: NetClassBoardSettings): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.clearance !== undefined) {
-      obj.clearance = Distance.toJSON(message.clearance);
+      obj.clearance = Distance.toJSON(message.clearance)
     }
     if (message.trackWidth !== undefined) {
-      obj.trackWidth = Distance.toJSON(message.trackWidth);
+      obj.trackWidth = Distance.toJSON(message.trackWidth)
     }
     if (message.diffPairTrackWidth !== undefined) {
-      obj.diffPairTrackWidth = Distance.toJSON(message.diffPairTrackWidth);
+      obj.diffPairTrackWidth = Distance.toJSON(message.diffPairTrackWidth)
     }
     if (message.diffPairGap !== undefined) {
-      obj.diffPairGap = Distance.toJSON(message.diffPairGap);
+      obj.diffPairGap = Distance.toJSON(message.diffPairGap)
     }
     if (message.diffPairViaGap !== undefined) {
-      obj.diffPairViaGap = Distance.toJSON(message.diffPairViaGap);
+      obj.diffPairViaGap = Distance.toJSON(message.diffPairViaGap)
     }
     if (message.viaStack !== undefined) {
-      obj.viaStack = PadStack.toJSON(message.viaStack);
+      obj.viaStack = PadStack.toJSON(message.viaStack)
     }
     if (message.microviaStack !== undefined) {
-      obj.microviaStack = PadStack.toJSON(message.microviaStack);
+      obj.microviaStack = PadStack.toJSON(message.microviaStack)
     }
     if (message.color !== undefined) {
-      obj.color = Color.toJSON(message.color);
+      obj.color = Color.toJSON(message.color)
     }
     if (message.tuningProfile !== undefined) {
-      obj.tuningProfile = message.tuningProfile;
+      obj.tuningProfile = message.tuningProfile
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<NetClassBoardSettings>): NetClassBoardSettings {
-    return NetClassBoardSettings.fromPartial(base ?? {});
+    return NetClassBoardSettings.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<NetClassBoardSettings>): NetClassBoardSettings {
-    const message = createBaseNetClassBoardSettings();
-    message.clearance = (object.clearance !== undefined && object.clearance !== null)
-      ? Distance.fromPartial(object.clearance)
-      : undefined;
-    message.trackWidth = (object.trackWidth !== undefined && object.trackWidth !== null)
-      ? Distance.fromPartial(object.trackWidth)
-      : undefined;
-    message.diffPairTrackWidth = (object.diffPairTrackWidth !== undefined && object.diffPairTrackWidth !== null)
-      ? Distance.fromPartial(object.diffPairTrackWidth)
-      : undefined;
-    message.diffPairGap = (object.diffPairGap !== undefined && object.diffPairGap !== null)
-      ? Distance.fromPartial(object.diffPairGap)
-      : undefined;
-    message.diffPairViaGap = (object.diffPairViaGap !== undefined && object.diffPairViaGap !== null)
-      ? Distance.fromPartial(object.diffPairViaGap)
-      : undefined;
-    message.viaStack = (object.viaStack !== undefined && object.viaStack !== null)
-      ? PadStack.fromPartial(object.viaStack)
-      : undefined;
-    message.microviaStack = (object.microviaStack !== undefined && object.microviaStack !== null)
-      ? PadStack.fromPartial(object.microviaStack)
-      : undefined;
-    message.color = (object.color !== undefined && object.color !== null) ? Color.fromPartial(object.color) : undefined;
-    message.tuningProfile = object.tuningProfile ?? undefined;
-    return message;
+  fromPartial(
+    object: DeepPartial<NetClassBoardSettings>,
+  ): NetClassBoardSettings {
+    const message = createBaseNetClassBoardSettings()
+    message.clearance =
+      object.clearance !== undefined && object.clearance !== null
+        ? Distance.fromPartial(object.clearance)
+        : undefined
+    message.trackWidth =
+      object.trackWidth !== undefined && object.trackWidth !== null
+        ? Distance.fromPartial(object.trackWidth)
+        : undefined
+    message.diffPairTrackWidth =
+      object.diffPairTrackWidth !== undefined &&
+      object.diffPairTrackWidth !== null
+        ? Distance.fromPartial(object.diffPairTrackWidth)
+        : undefined
+    message.diffPairGap =
+      object.diffPairGap !== undefined && object.diffPairGap !== null
+        ? Distance.fromPartial(object.diffPairGap)
+        : undefined
+    message.diffPairViaGap =
+      object.diffPairViaGap !== undefined && object.diffPairViaGap !== null
+        ? Distance.fromPartial(object.diffPairViaGap)
+        : undefined
+    message.viaStack =
+      object.viaStack !== undefined && object.viaStack !== null
+        ? PadStack.fromPartial(object.viaStack)
+        : undefined
+    message.microviaStack =
+      object.microviaStack !== undefined && object.microviaStack !== null
+        ? PadStack.fromPartial(object.microviaStack)
+        : undefined
+    message.color =
+      object.color !== undefined && object.color !== null
+        ? Color.fromPartial(object.color)
+        : undefined
+    message.tuningProfile = object.tuningProfile ?? undefined
+    return message
   },
-};
-
-function createBaseNetClassSchematicSettings(): NetClassSchematicSettings {
-  return { wireWidth: undefined, busWidth: undefined, color: undefined, lineStyle: undefined };
 }
 
-export const NetClassSchematicSettings: MessageFns<NetClassSchematicSettings> = {
-  encode(message: NetClassSchematicSettings, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.wireWidth !== undefined) {
-      Distance.encode(message.wireWidth, writer.uint32(10).fork()).join();
-    }
-    if (message.busWidth !== undefined) {
-      Distance.encode(message.busWidth, writer.uint32(18).fork()).join();
-    }
-    if (message.color !== undefined) {
-      Color.encode(message.color, writer.uint32(26).fork()).join();
-    }
-    if (message.lineStyle !== undefined) {
-      writer.uint32(32).int32(message.lineStyle);
-    }
-    return writer;
-  },
+function createBaseNetClassSchematicSettings(): NetClassSchematicSettings {
+  return {
+    wireWidth: undefined,
+    busWidth: undefined,
+    color: undefined,
+    lineStyle: undefined,
+  }
+}
 
-  decode(input: BinaryReader | Uint8Array, length?: number): NetClassSchematicSettings {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseNetClassSchematicSettings();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.wireWidth = Distance.decode(reader, reader.uint32());
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.busWidth = Distance.decode(reader, reader.uint32());
-          continue;
-        }
-        case 3: {
-          if (tag !== 26) {
-            break;
-          }
-
-          message.color = Color.decode(reader, reader.uint32());
-          continue;
-        }
-        case 4: {
-          if (tag !== 32) {
-            break;
-          }
-
-          message.lineStyle = reader.int32() as any;
-          continue;
-        }
+export const NetClassSchematicSettings: MessageFns<NetClassSchematicSettings> =
+  {
+    encode(
+      message: NetClassSchematicSettings,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.wireWidth !== undefined) {
+        Distance.encode(message.wireWidth, writer.uint32(10).fork()).join()
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      if (message.busWidth !== undefined) {
+        Distance.encode(message.busWidth, writer.uint32(18).fork()).join()
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+      if (message.color !== undefined) {
+        Color.encode(message.color, writer.uint32(26).fork()).join()
+      }
+      if (message.lineStyle !== undefined) {
+        writer.uint32(32).int32(message.lineStyle)
+      }
+      return writer
+    },
 
-  fromJSON(object: any): NetClassSchematicSettings {
-    return {
-      wireWidth: isSet(object.wireWidth)
-        ? Distance.fromJSON(object.wireWidth)
-        : isSet(object.wire_width)
-        ? Distance.fromJSON(object.wire_width)
-        : undefined,
-      busWidth: isSet(object.busWidth)
-        ? Distance.fromJSON(object.busWidth)
-        : isSet(object.bus_width)
-        ? Distance.fromJSON(object.bus_width)
-        : undefined,
-      color: isSet(object.color) ? Color.fromJSON(object.color) : undefined,
-      lineStyle: isSet(object.lineStyle)
-        ? strokeLineStyleFromJSON(object.lineStyle)
-        : isSet(object.line_style)
-        ? strokeLineStyleFromJSON(object.line_style)
-        : undefined,
-    };
-  },
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): NetClassSchematicSettings {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseNetClassSchematicSettings()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break
+            }
 
-  toJSON(message: NetClassSchematicSettings): unknown {
-    const obj: any = {};
-    if (message.wireWidth !== undefined) {
-      obj.wireWidth = Distance.toJSON(message.wireWidth);
-    }
-    if (message.busWidth !== undefined) {
-      obj.busWidth = Distance.toJSON(message.busWidth);
-    }
-    if (message.color !== undefined) {
-      obj.color = Color.toJSON(message.color);
-    }
-    if (message.lineStyle !== undefined) {
-      obj.lineStyle = strokeLineStyleToJSON(message.lineStyle);
-    }
-    return obj;
-  },
+            message.wireWidth = Distance.decode(reader, reader.uint32())
+            continue
+          }
+          case 2: {
+            if (tag !== 18) {
+              break
+            }
 
-  create(base?: DeepPartial<NetClassSchematicSettings>): NetClassSchematicSettings {
-    return NetClassSchematicSettings.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<NetClassSchematicSettings>): NetClassSchematicSettings {
-    const message = createBaseNetClassSchematicSettings();
-    message.wireWidth = (object.wireWidth !== undefined && object.wireWidth !== null)
-      ? Distance.fromPartial(object.wireWidth)
-      : undefined;
-    message.busWidth = (object.busWidth !== undefined && object.busWidth !== null)
-      ? Distance.fromPartial(object.busWidth)
-      : undefined;
-    message.color = (object.color !== undefined && object.color !== null) ? Color.fromPartial(object.color) : undefined;
-    message.lineStyle = object.lineStyle ?? undefined;
-    return message;
-  },
-};
+            message.busWidth = Distance.decode(reader, reader.uint32())
+            continue
+          }
+          case 3: {
+            if (tag !== 26) {
+              break
+            }
+
+            message.color = Color.decode(reader, reader.uint32())
+            continue
+          }
+          case 4: {
+            if (tag !== 32) {
+              break
+            }
+
+            message.lineStyle = reader.int32() as any
+            continue
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
+      }
+      return message
+    },
+
+    fromJSON(object: any): NetClassSchematicSettings {
+      return {
+        wireWidth: isSet(object.wireWidth)
+          ? Distance.fromJSON(object.wireWidth)
+          : isSet(object.wire_width)
+            ? Distance.fromJSON(object.wire_width)
+            : undefined,
+        busWidth: isSet(object.busWidth)
+          ? Distance.fromJSON(object.busWidth)
+          : isSet(object.bus_width)
+            ? Distance.fromJSON(object.bus_width)
+            : undefined,
+        color: isSet(object.color) ? Color.fromJSON(object.color) : undefined,
+        lineStyle: isSet(object.lineStyle)
+          ? strokeLineStyleFromJSON(object.lineStyle)
+          : isSet(object.line_style)
+            ? strokeLineStyleFromJSON(object.line_style)
+            : undefined,
+      }
+    },
+
+    toJSON(message: NetClassSchematicSettings): unknown {
+      const obj: any = {}
+      if (message.wireWidth !== undefined) {
+        obj.wireWidth = Distance.toJSON(message.wireWidth)
+      }
+      if (message.busWidth !== undefined) {
+        obj.busWidth = Distance.toJSON(message.busWidth)
+      }
+      if (message.color !== undefined) {
+        obj.color = Color.toJSON(message.color)
+      }
+      if (message.lineStyle !== undefined) {
+        obj.lineStyle = strokeLineStyleToJSON(message.lineStyle)
+      }
+      return obj
+    },
+
+    create(
+      base?: DeepPartial<NetClassSchematicSettings>,
+    ): NetClassSchematicSettings {
+      return NetClassSchematicSettings.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<NetClassSchematicSettings>,
+    ): NetClassSchematicSettings {
+      const message = createBaseNetClassSchematicSettings()
+      message.wireWidth =
+        object.wireWidth !== undefined && object.wireWidth !== null
+          ? Distance.fromPartial(object.wireWidth)
+          : undefined
+      message.busWidth =
+        object.busWidth !== undefined && object.busWidth !== null
+          ? Distance.fromPartial(object.busWidth)
+          : undefined
+      message.color =
+        object.color !== undefined && object.color !== null
+          ? Color.fromPartial(object.color)
+          : undefined
+      message.lineStyle = object.lineStyle ?? undefined
+      return message
+    },
+  }
 
 function createBaseNetClass(): NetClass {
-  return { name: "", priority: undefined, board: undefined, schematic: undefined, type: 0, constituents: [] };
+  return {
+    name: "",
+    priority: undefined,
+    board: undefined,
+    schematic: undefined,
+    type: 0,
+    constituents: [],
+  }
 }
 
 export const NetClass: MessageFns<NetClass> = {
-  encode(message: NetClass, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: NetClass,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.name !== "") {
-      writer.uint32(10).string(message.name);
+      writer.uint32(10).string(message.name)
     }
     if (message.priority !== undefined) {
-      writer.uint32(16).int32(message.priority);
+      writer.uint32(16).int32(message.priority)
     }
     if (message.board !== undefined) {
-      NetClassBoardSettings.encode(message.board, writer.uint32(26).fork()).join();
+      NetClassBoardSettings.encode(
+        message.board,
+        writer.uint32(26).fork(),
+      ).join()
     }
     if (message.schematic !== undefined) {
-      NetClassSchematicSettings.encode(message.schematic, writer.uint32(34).fork()).join();
+      NetClassSchematicSettings.encode(
+        message.schematic,
+        writer.uint32(34).fork(),
+      ).join()
     }
     if (message.type !== 0) {
-      writer.uint32(40).int32(message.type);
+      writer.uint32(40).int32(message.type)
     }
     for (const v of message.constituents) {
-      writer.uint32(50).string(v!);
+      writer.uint32(50).string(v!)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): NetClass {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseNetClass();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseNetClass()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.name = reader.string();
-          continue;
+          message.name = reader.string()
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.priority = reader.int32();
-          continue;
+          message.priority = reader.int32()
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.board = NetClassBoardSettings.decode(reader, reader.uint32());
-          continue;
+          message.board = NetClassBoardSettings.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.schematic = NetClassSchematicSettings.decode(reader, reader.uint32());
-          continue;
+          message.schematic = NetClassSchematicSettings.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 5: {
           if (tag !== 40) {
-            break;
+            break
           }
 
-          message.type = reader.int32() as any;
-          continue;
+          message.type = reader.int32() as any
+          continue
         }
         case 6: {
           if (tag !== 50) {
-            break;
+            break
           }
 
-          message.constituents.push(reader.string());
-          continue;
+          message.constituents.push(reader.string())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): NetClass {
     return {
       name: isSet(object.name) ? globalThis.String(object.name) : "",
-      priority: isSet(object.priority) ? globalThis.Number(object.priority) : undefined,
-      board: isSet(object.board) ? NetClassBoardSettings.fromJSON(object.board) : undefined,
-      schematic: isSet(object.schematic) ? NetClassSchematicSettings.fromJSON(object.schematic) : undefined,
+      priority: isSet(object.priority)
+        ? globalThis.Number(object.priority)
+        : undefined,
+      board: isSet(object.board)
+        ? NetClassBoardSettings.fromJSON(object.board)
+        : undefined,
+      schematic: isSet(object.schematic)
+        ? NetClassSchematicSettings.fromJSON(object.schematic)
+        : undefined,
       type: isSet(object.type) ? netClassTypeFromJSON(object.type) : 0,
       constituents: globalThis.Array.isArray(object?.constituents)
         ? object.constituents.map((e: any) => globalThis.String(e))
         : [],
-    };
+    }
   },
 
   toJSON(message: NetClass): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.name !== "") {
-      obj.name = message.name;
+      obj.name = message.name
     }
     if (message.priority !== undefined) {
-      obj.priority = Math.round(message.priority);
+      obj.priority = Math.round(message.priority)
     }
     if (message.board !== undefined) {
-      obj.board = NetClassBoardSettings.toJSON(message.board);
+      obj.board = NetClassBoardSettings.toJSON(message.board)
     }
     if (message.schematic !== undefined) {
-      obj.schematic = NetClassSchematicSettings.toJSON(message.schematic);
+      obj.schematic = NetClassSchematicSettings.toJSON(message.schematic)
     }
     if (message.type !== 0) {
-      obj.type = netClassTypeToJSON(message.type);
+      obj.type = netClassTypeToJSON(message.type)
     }
     if (message.constituents?.length) {
-      obj.constituents = message.constituents;
+      obj.constituents = message.constituents
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<NetClass>): NetClass {
-    return NetClass.fromPartial(base ?? {});
+    return NetClass.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<NetClass>): NetClass {
-    const message = createBaseNetClass();
-    message.name = object.name ?? "";
-    message.priority = object.priority ?? undefined;
-    message.board = (object.board !== undefined && object.board !== null)
-      ? NetClassBoardSettings.fromPartial(object.board)
-      : undefined;
-    message.schematic = (object.schematic !== undefined && object.schematic !== null)
-      ? NetClassSchematicSettings.fromPartial(object.schematic)
-      : undefined;
-    message.type = object.type ?? 0;
-    message.constituents = object.constituents?.map((e) => e) || [];
-    return message;
+    const message = createBaseNetClass()
+    message.name = object.name ?? ""
+    message.priority = object.priority ?? undefined
+    message.board =
+      object.board !== undefined && object.board !== null
+        ? NetClassBoardSettings.fromPartial(object.board)
+        : undefined
+    message.schematic =
+      object.schematic !== undefined && object.schematic !== null
+        ? NetClassSchematicSettings.fromPartial(object.schematic)
+        : undefined
+    message.type = object.type ?? 0
+    message.constituents = object.constituents?.map((e) => e) || []
+    return message
   },
-};
+}
 
 function createBaseTextVariables(): TextVariables {
-  return { variables: {} };
+  return { variables: {} }
 }
 
 export const TextVariables: MessageFns<TextVariables> = {
-  encode(message: TextVariables, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    globalThis.Object.entries(message.variables).forEach(([key, value]: [string, string]) => {
-      TextVariables_VariablesEntry.encode({ key: key as any, value }, writer.uint32(10).fork()).join();
-    });
-    return writer;
+  encode(
+    message: TextVariables,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
+    globalThis.Object.entries(message.variables).forEach(
+      ([key, value]: [string, string]) => {
+        TextVariables_VariablesEntry.encode(
+          { key: key as any, value },
+          writer.uint32(10).fork(),
+        ).join()
+      },
+    )
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): TextVariables {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTextVariables();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseTextVariables()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          const entry1 = TextVariables_VariablesEntry.decode(reader, reader.uint32());
+          const entry1 = TextVariables_VariablesEntry.decode(
+            reader,
+            reader.uint32(),
+          )
           if (entry1.value !== undefined) {
-            message.variables[entry1.key] = entry1.value;
+            message.variables[entry1.key] = entry1.value
           }
-          continue;
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): TextVariables {
     return {
       variables: isObject(object.variables)
-        ? (globalThis.Object.entries(object.variables) as [string, any][]).reduce(
-          (acc: { [key: string]: string }, [key, value]: [string, any]) => {
-            acc[key] = globalThis.String(value);
-            return acc;
-          },
-          {},
-        )
+        ? (
+            globalThis.Object.entries(object.variables) as [string, any][]
+          ).reduce(
+            (acc: { [key: string]: string }, [key, value]: [string, any]) => {
+              acc[key] = globalThis.String(value)
+              return acc
+            },
+            {},
+          )
         : {},
-    };
+    }
   },
 
   toJSON(message: TextVariables): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.variables) {
-      const entries = globalThis.Object.entries(message.variables) as [string, string][];
+      const entries = globalThis.Object.entries(message.variables) as [
+        string,
+        string,
+      ][]
       if (entries.length > 0) {
-        obj.variables = {};
+        obj.variables = {}
         entries.forEach(([k, v]) => {
-          obj.variables[k] = v;
-        });
+          obj.variables[k] = v
+        })
       }
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<TextVariables>): TextVariables {
-    return TextVariables.fromPartial(base ?? {});
+    return TextVariables.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<TextVariables>): TextVariables {
-    const message = createBaseTextVariables();
-    message.variables = (globalThis.Object.entries(object.variables ?? {}) as [string, string][]).reduce(
+    const message = createBaseTextVariables()
+    message.variables = (
+      globalThis.Object.entries(object.variables ?? {}) as [string, string][]
+    ).reduce(
       (acc: { [key: string]: string }, [key, value]: [string, string]) => {
         if (value !== undefined) {
-          acc[key] = globalThis.String(value);
+          acc[key] = globalThis.String(value)
         }
-        return acc;
+        return acc
       },
       {},
-    );
-    return message;
+    )
+    return message
   },
-};
-
-function createBaseTextVariables_VariablesEntry(): TextVariables_VariablesEntry {
-  return { key: "", value: "" };
 }
 
-export const TextVariables_VariablesEntry: MessageFns<TextVariables_VariablesEntry> = {
-  encode(message: TextVariables_VariablesEntry, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.key !== "") {
-      writer.uint32(10).string(message.key);
-    }
-    if (message.value !== "") {
-      writer.uint32(18).string(message.value);
-    }
-    return writer;
-  },
+function createBaseTextVariables_VariablesEntry(): TextVariables_VariablesEntry {
+  return { key: "", value: "" }
+}
 
-  decode(input: BinaryReader | Uint8Array, length?: number): TextVariables_VariablesEntry {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTextVariables_VariablesEntry();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.key = reader.string();
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.value = reader.string();
-          continue;
-        }
+export const TextVariables_VariablesEntry: MessageFns<TextVariables_VariablesEntry> =
+  {
+    encode(
+      message: TextVariables_VariablesEntry,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.key !== "") {
+        writer.uint32(10).string(message.key)
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      if (message.value !== "") {
+        writer.uint32(18).string(message.value)
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+      return writer
+    },
 
-  fromJSON(object: any): TextVariables_VariablesEntry {
-    return {
-      key: isSet(object.key) ? globalThis.String(object.key) : "",
-      value: isSet(object.value) ? globalThis.String(object.value) : "",
-    };
-  },
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): TextVariables_VariablesEntry {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseTextVariables_VariablesEntry()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break
+            }
 
-  toJSON(message: TextVariables_VariablesEntry): unknown {
-    const obj: any = {};
-    if (message.key !== "") {
-      obj.key = message.key;
-    }
-    if (message.value !== "") {
-      obj.value = message.value;
-    }
-    return obj;
-  },
+            message.key = reader.string()
+            continue
+          }
+          case 2: {
+            if (tag !== 18) {
+              break
+            }
 
-  create(base?: DeepPartial<TextVariables_VariablesEntry>): TextVariables_VariablesEntry {
-    return TextVariables_VariablesEntry.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<TextVariables_VariablesEntry>): TextVariables_VariablesEntry {
-    const message = createBaseTextVariables_VariablesEntry();
-    message.key = object.key ?? "";
-    message.value = object.value ?? "";
-    return message;
-  },
-};
+            message.value = reader.string()
+            continue
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
+      }
+      return message
+    },
 
-type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
+    fromJSON(object: any): TextVariables_VariablesEntry {
+      return {
+        key: isSet(object.key) ? globalThis.String(object.key) : "",
+        value: isSet(object.value) ? globalThis.String(object.value) : "",
+      }
+    },
 
-export type DeepPartial<T> = T extends Builtin ? T
-  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
-  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
-  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
-  : Partial<T>;
+    toJSON(message: TextVariables_VariablesEntry): unknown {
+      const obj: any = {}
+      if (message.key !== "") {
+        obj.key = message.key
+      }
+      if (message.value !== "") {
+        obj.value = message.value
+      }
+      return obj
+    },
+
+    create(
+      base?: DeepPartial<TextVariables_VariablesEntry>,
+    ): TextVariables_VariablesEntry {
+      return TextVariables_VariablesEntry.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<TextVariables_VariablesEntry>,
+    ): TextVariables_VariablesEntry {
+      const message = createBaseTextVariables_VariablesEntry()
+      message.key = object.key ?? ""
+      message.value = object.value ?? ""
+      return message
+    },
+  }
+
+type Builtin =
+  | Date
+  | Function
+  | Uint8Array
+  | string
+  | number
+  | boolean
+  | undefined
+
+export type DeepPartial<T> = T extends Builtin
+  ? T
+  : T extends globalThis.Array<infer U>
+    ? globalThis.Array<DeepPartial<U>>
+    : T extends ReadonlyArray<infer U>
+      ? ReadonlyArray<DeepPartial<U>>
+      : T extends {}
+        ? { [K in keyof T]?: DeepPartial<T[K]> }
+        : Partial<T>
 
 function isObject(value: any): boolean {
-  return typeof value === "object" && value !== null;
+  return typeof value === "object" && value !== null
 }
 
 function isSet(value: any): boolean {
-  return value !== null && value !== undefined;
+  return value !== null && value !== undefined
 }
 
 export interface MessageFns<T> {
-  encode(message: T, writer?: BinaryWriter): BinaryWriter;
-  decode(input: BinaryReader | Uint8Array, length?: number): T;
-  fromJSON(object: any): T;
-  toJSON(message: T): unknown;
-  create(base?: DeepPartial<T>): T;
-  fromPartial(object: DeepPartial<T>): T;
+  encode(message: T, writer?: BinaryWriter): BinaryWriter
+  decode(input: BinaryReader | Uint8Array, length?: number): T
+  fromJSON(object: any): T
+  toJSON(message: T): unknown
+  create(base?: DeepPartial<T>): T
+  fromPartial(object: DeepPartial<T>): T
 }

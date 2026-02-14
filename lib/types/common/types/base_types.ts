@@ -5,8 +5,8 @@
 // source: common/types/base_types.proto
 
 /* eslint-disable */
-import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
-import { FieldMask } from "../../google/protobuf/field_mask";
+import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire"
+import { FieldMask } from "../../google/protobuf/field_mask"
 import {
   HorizontalAlignment,
   horizontalAlignmentFromJSON,
@@ -17,9 +17,9 @@ import {
   VerticalAlignment,
   verticalAlignmentFromJSON,
   verticalAlignmentToJSON,
-} from "./enums";
+} from "./enums"
 
-export const protobufPackage = "kiapi.common.types";
+export const protobufPackage = "kiapi.common.types"
 
 export enum CommandStatus {
   CS_UNKNOWN = 0,
@@ -34,31 +34,31 @@ export function commandStatusFromJSON(object: any): CommandStatus {
   switch (object) {
     case 0:
     case "CS_UNKNOWN":
-      return CommandStatus.CS_UNKNOWN;
+      return CommandStatus.CS_UNKNOWN
     case 1:
     case "CS_OK":
-      return CommandStatus.CS_OK;
+      return CommandStatus.CS_OK
     case 2:
     case "CS_FAILED":
-      return CommandStatus.CS_FAILED;
+      return CommandStatus.CS_FAILED
     case -1:
     case "UNRECOGNIZED":
     default:
-      return CommandStatus.UNRECOGNIZED;
+      return CommandStatus.UNRECOGNIZED
   }
 }
 
 export function commandStatusToJSON(object: CommandStatus): string {
   switch (object) {
     case CommandStatus.CS_UNKNOWN:
-      return "CS_UNKNOWN";
+      return "CS_UNKNOWN"
     case CommandStatus.CS_OK:
-      return "CS_OK";
+      return "CS_OK"
     case CommandStatus.CS_FAILED:
-      return "CS_FAILED";
+      return "CS_FAILED"
     case CommandStatus.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -79,56 +79,56 @@ export function frameTypeFromJSON(object: any): FrameType {
   switch (object) {
     case 0:
     case "FT_UNKNOWN":
-      return FrameType.FT_UNKNOWN;
+      return FrameType.FT_UNKNOWN
     case 1:
     case "FT_PROJECT_MANAGER":
-      return FrameType.FT_PROJECT_MANAGER;
+      return FrameType.FT_PROJECT_MANAGER
     case 2:
     case "FT_SCHEMATIC_EDITOR":
-      return FrameType.FT_SCHEMATIC_EDITOR;
+      return FrameType.FT_SCHEMATIC_EDITOR
     case 3:
     case "FT_PCB_EDITOR":
-      return FrameType.FT_PCB_EDITOR;
+      return FrameType.FT_PCB_EDITOR
     case 4:
     case "FT_SPICE_SIMULATOR":
-      return FrameType.FT_SPICE_SIMULATOR;
+      return FrameType.FT_SPICE_SIMULATOR
     case 5:
     case "FT_SYMBOL_EDITOR":
-      return FrameType.FT_SYMBOL_EDITOR;
+      return FrameType.FT_SYMBOL_EDITOR
     case 6:
     case "FT_FOOTPRINT_EDITOR":
-      return FrameType.FT_FOOTPRINT_EDITOR;
+      return FrameType.FT_FOOTPRINT_EDITOR
     case 7:
     case "FT_DRAWING_SHEET_EDITOR":
-      return FrameType.FT_DRAWING_SHEET_EDITOR;
+      return FrameType.FT_DRAWING_SHEET_EDITOR
     case -1:
     case "UNRECOGNIZED":
     default:
-      return FrameType.UNRECOGNIZED;
+      return FrameType.UNRECOGNIZED
   }
 }
 
 export function frameTypeToJSON(object: FrameType): string {
   switch (object) {
     case FrameType.FT_UNKNOWN:
-      return "FT_UNKNOWN";
+      return "FT_UNKNOWN"
     case FrameType.FT_PROJECT_MANAGER:
-      return "FT_PROJECT_MANAGER";
+      return "FT_PROJECT_MANAGER"
     case FrameType.FT_SCHEMATIC_EDITOR:
-      return "FT_SCHEMATIC_EDITOR";
+      return "FT_SCHEMATIC_EDITOR"
     case FrameType.FT_PCB_EDITOR:
-      return "FT_PCB_EDITOR";
+      return "FT_PCB_EDITOR"
     case FrameType.FT_SPICE_SIMULATOR:
-      return "FT_SPICE_SIMULATOR";
+      return "FT_SPICE_SIMULATOR"
     case FrameType.FT_SYMBOL_EDITOR:
-      return "FT_SYMBOL_EDITOR";
+      return "FT_SYMBOL_EDITOR"
     case FrameType.FT_FOOTPRINT_EDITOR:
-      return "FT_FOOTPRINT_EDITOR";
+      return "FT_FOOTPRINT_EDITOR"
     case FrameType.FT_DRAWING_SHEET_EDITOR:
-      return "FT_DRAWING_SHEET_EDITOR";
+      return "FT_DRAWING_SHEET_EDITOR"
     case FrameType.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -148,51 +148,51 @@ export function documentTypeFromJSON(object: any): DocumentType {
   switch (object) {
     case 0:
     case "DOCTYPE_UNKNOWN":
-      return DocumentType.DOCTYPE_UNKNOWN;
+      return DocumentType.DOCTYPE_UNKNOWN
     case 1:
     case "DOCTYPE_SCHEMATIC":
-      return DocumentType.DOCTYPE_SCHEMATIC;
+      return DocumentType.DOCTYPE_SCHEMATIC
     case 2:
     case "DOCTYPE_SYMBOL":
-      return DocumentType.DOCTYPE_SYMBOL;
+      return DocumentType.DOCTYPE_SYMBOL
     case 3:
     case "DOCTYPE_PCB":
-      return DocumentType.DOCTYPE_PCB;
+      return DocumentType.DOCTYPE_PCB
     case 4:
     case "DOCTYPE_FOOTPRINT":
-      return DocumentType.DOCTYPE_FOOTPRINT;
+      return DocumentType.DOCTYPE_FOOTPRINT
     case 5:
     case "DOCTYPE_DRAWING_SHEET":
-      return DocumentType.DOCTYPE_DRAWING_SHEET;
+      return DocumentType.DOCTYPE_DRAWING_SHEET
     case 6:
     case "DOCTYPE_PROJECT":
-      return DocumentType.DOCTYPE_PROJECT;
+      return DocumentType.DOCTYPE_PROJECT
     case -1:
     case "UNRECOGNIZED":
     default:
-      return DocumentType.UNRECOGNIZED;
+      return DocumentType.UNRECOGNIZED
   }
 }
 
 export function documentTypeToJSON(object: DocumentType): string {
   switch (object) {
     case DocumentType.DOCTYPE_UNKNOWN:
-      return "DOCTYPE_UNKNOWN";
+      return "DOCTYPE_UNKNOWN"
     case DocumentType.DOCTYPE_SCHEMATIC:
-      return "DOCTYPE_SCHEMATIC";
+      return "DOCTYPE_SCHEMATIC"
     case DocumentType.DOCTYPE_SYMBOL:
-      return "DOCTYPE_SYMBOL";
+      return "DOCTYPE_SYMBOL"
     case DocumentType.DOCTYPE_PCB:
-      return "DOCTYPE_PCB";
+      return "DOCTYPE_PCB"
     case DocumentType.DOCTYPE_FOOTPRINT:
-      return "DOCTYPE_FOOTPRINT";
+      return "DOCTYPE_FOOTPRINT"
     case DocumentType.DOCTYPE_DRAWING_SHEET:
-      return "DOCTYPE_DRAWING_SHEET";
+      return "DOCTYPE_DRAWING_SHEET"
     case DocumentType.DOCTYPE_PROJECT:
-      return "DOCTYPE_PROJECT";
+      return "DOCTYPE_PROJECT"
     case DocumentType.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -211,36 +211,36 @@ export function itemRequestStatusFromJSON(object: any): ItemRequestStatus {
   switch (object) {
     case 0:
     case "IRS_UNKNOWN":
-      return ItemRequestStatus.IRS_UNKNOWN;
+      return ItemRequestStatus.IRS_UNKNOWN
     case 1:
     case "IRS_OK":
-      return ItemRequestStatus.IRS_OK;
+      return ItemRequestStatus.IRS_OK
     case 2:
     case "IRS_DOCUMENT_NOT_FOUND":
-      return ItemRequestStatus.IRS_DOCUMENT_NOT_FOUND;
+      return ItemRequestStatus.IRS_DOCUMENT_NOT_FOUND
     case 3:
     case "IRS_FIELD_MASK_INVALID":
-      return ItemRequestStatus.IRS_FIELD_MASK_INVALID;
+      return ItemRequestStatus.IRS_FIELD_MASK_INVALID
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ItemRequestStatus.UNRECOGNIZED;
+      return ItemRequestStatus.UNRECOGNIZED
   }
 }
 
 export function itemRequestStatusToJSON(object: ItemRequestStatus): string {
   switch (object) {
     case ItemRequestStatus.IRS_UNKNOWN:
-      return "IRS_UNKNOWN";
+      return "IRS_UNKNOWN"
     case ItemRequestStatus.IRS_OK:
-      return "IRS_OK";
+      return "IRS_OK"
     case ItemRequestStatus.IRS_DOCUMENT_NOT_FOUND:
-      return "IRS_DOCUMENT_NOT_FOUND";
+      return "IRS_DOCUMENT_NOT_FOUND"
     case ItemRequestStatus.IRS_FIELD_MASK_INVALID:
-      return "IRS_FIELD_MASK_INVALID";
+      return "IRS_FIELD_MASK_INVALID"
     case ItemRequestStatus.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -256,31 +256,31 @@ export function lockedStateFromJSON(object: any): LockedState {
   switch (object) {
     case 0:
     case "LS_UNKNOWN":
-      return LockedState.LS_UNKNOWN;
+      return LockedState.LS_UNKNOWN
     case 1:
     case "LS_UNLOCKED":
-      return LockedState.LS_UNLOCKED;
+      return LockedState.LS_UNLOCKED
     case 2:
     case "LS_LOCKED":
-      return LockedState.LS_LOCKED;
+      return LockedState.LS_LOCKED
     case -1:
     case "UNRECOGNIZED":
     default:
-      return LockedState.UNRECOGNIZED;
+      return LockedState.UNRECOGNIZED
   }
 }
 
 export function lockedStateToJSON(object: LockedState): string {
   switch (object) {
     case LockedState.LS_UNKNOWN:
-      return "LS_UNKNOWN";
+      return "LS_UNKNOWN"
     case LockedState.LS_UNLOCKED:
-      return "LS_UNLOCKED";
+      return "LS_UNLOCKED"
     case LockedState.LS_LOCKED:
-      return "LS_LOCKED";
+      return "LS_LOCKED"
     case LockedState.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -295,31 +295,31 @@ export function graphicFillTypeFromJSON(object: any): GraphicFillType {
   switch (object) {
     case 0:
     case "GFT_UNKNOWN":
-      return GraphicFillType.GFT_UNKNOWN;
+      return GraphicFillType.GFT_UNKNOWN
     case 1:
     case "GFT_UNFILLED":
-      return GraphicFillType.GFT_UNFILLED;
+      return GraphicFillType.GFT_UNFILLED
     case 2:
     case "GFT_FILLED":
-      return GraphicFillType.GFT_FILLED;
+      return GraphicFillType.GFT_FILLED
     case -1:
     case "UNRECOGNIZED":
     default:
-      return GraphicFillType.UNRECOGNIZED;
+      return GraphicFillType.UNRECOGNIZED
   }
 }
 
 export function graphicFillTypeToJSON(object: GraphicFillType): string {
   switch (object) {
     case GraphicFillType.GFT_UNKNOWN:
-      return "GFT_UNKNOWN";
+      return "GFT_UNKNOWN"
     case GraphicFillType.GFT_UNFILLED:
-      return "GFT_UNFILLED";
+      return "GFT_UNFILLED"
     case GraphicFillType.GFT_FILLED:
-      return "GFT_FILLED";
+      return "GFT_FILLED"
     case GraphicFillType.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -334,31 +334,31 @@ export function axisAlignmentFromJSON(object: any): AxisAlignment {
   switch (object) {
     case 0:
     case "AA_UNKNOWN":
-      return AxisAlignment.AA_UNKNOWN;
+      return AxisAlignment.AA_UNKNOWN
     case 1:
     case "AA_X_AXIS":
-      return AxisAlignment.AA_X_AXIS;
+      return AxisAlignment.AA_X_AXIS
     case 2:
     case "AA_Y_AXIS":
-      return AxisAlignment.AA_Y_AXIS;
+      return AxisAlignment.AA_Y_AXIS
     case -1:
     case "UNRECOGNIZED":
     default:
-      return AxisAlignment.UNRECOGNIZED;
+      return AxisAlignment.UNRECOGNIZED
   }
 }
 
 export function axisAlignmentToJSON(object: AxisAlignment): string {
   switch (object) {
     case AxisAlignment.AA_UNKNOWN:
-      return "AA_UNKNOWN";
+      return "AA_UNKNOWN"
     case AxisAlignment.AA_X_AXIS:
-      return "AA_X_AXIS";
+      return "AA_X_AXIS"
     case AxisAlignment.AA_Y_AXIS:
-      return "AA_Y_AXIS";
+      return "AA_Y_AXIS"
     case AxisAlignment.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -378,31 +378,31 @@ export function mapMergeModeFromJSON(object: any): MapMergeMode {
   switch (object) {
     case 0:
     case "MMM_UNKNOWN":
-      return MapMergeMode.MMM_UNKNOWN;
+      return MapMergeMode.MMM_UNKNOWN
     case 1:
     case "MMM_MERGE":
-      return MapMergeMode.MMM_MERGE;
+      return MapMergeMode.MMM_MERGE
     case 2:
     case "MMM_REPLACE":
-      return MapMergeMode.MMM_REPLACE;
+      return MapMergeMode.MMM_REPLACE
     case -1:
     case "UNRECOGNIZED":
     default:
-      return MapMergeMode.UNRECOGNIZED;
+      return MapMergeMode.UNRECOGNIZED
   }
 }
 
 export function mapMergeModeToJSON(object: MapMergeMode): string {
   switch (object) {
     case MapMergeMode.MMM_UNKNOWN:
-      return "MMM_UNKNOWN";
+      return "MMM_UNKNOWN"
     case MapMergeMode.MMM_MERGE:
-      return "MMM_MERGE";
+      return "MMM_MERGE"
     case MapMergeMode.MMM_REPLACE:
-      return "MMM_REPLACE";
+      return "MMM_REPLACE"
     case MapMergeMode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -429,210 +429,202 @@ export function electricalPinTypeFromJSON(object: any): ElectricalPinType {
   switch (object) {
     case 0:
     case "EPT_UNKNOWN":
-      return ElectricalPinType.EPT_UNKNOWN;
+      return ElectricalPinType.EPT_UNKNOWN
     case 1:
     case "EPT_INPUT":
-      return ElectricalPinType.EPT_INPUT;
+      return ElectricalPinType.EPT_INPUT
     case 2:
     case "EPT_OUTPUT":
-      return ElectricalPinType.EPT_OUTPUT;
+      return ElectricalPinType.EPT_OUTPUT
     case 3:
     case "EPT_BIDIRECTIONAL":
-      return ElectricalPinType.EPT_BIDIRECTIONAL;
+      return ElectricalPinType.EPT_BIDIRECTIONAL
     case 4:
     case "EPT_TRISTATE":
-      return ElectricalPinType.EPT_TRISTATE;
+      return ElectricalPinType.EPT_TRISTATE
     case 5:
     case "EPT_PASSIVE":
-      return ElectricalPinType.EPT_PASSIVE;
+      return ElectricalPinType.EPT_PASSIVE
     case 6:
     case "EPT_FREE":
-      return ElectricalPinType.EPT_FREE;
+      return ElectricalPinType.EPT_FREE
     case 7:
     case "EPT_UNSPECIFIED":
-      return ElectricalPinType.EPT_UNSPECIFIED;
+      return ElectricalPinType.EPT_UNSPECIFIED
     case 8:
     case "EPT_POWER_INPUT":
-      return ElectricalPinType.EPT_POWER_INPUT;
+      return ElectricalPinType.EPT_POWER_INPUT
     case 9:
     case "EPT_POWER_OUTPUT":
-      return ElectricalPinType.EPT_POWER_OUTPUT;
+      return ElectricalPinType.EPT_POWER_OUTPUT
     case 10:
     case "EPT_OPEN_COLLECTOR":
-      return ElectricalPinType.EPT_OPEN_COLLECTOR;
+      return ElectricalPinType.EPT_OPEN_COLLECTOR
     case 11:
     case "EPT_OPEN_EMITTER":
-      return ElectricalPinType.EPT_OPEN_EMITTER;
+      return ElectricalPinType.EPT_OPEN_EMITTER
     case 12:
     case "EPT_NO_CONNECT":
-      return ElectricalPinType.EPT_NO_CONNECT;
+      return ElectricalPinType.EPT_NO_CONNECT
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ElectricalPinType.UNRECOGNIZED;
+      return ElectricalPinType.UNRECOGNIZED
   }
 }
 
 export function electricalPinTypeToJSON(object: ElectricalPinType): string {
   switch (object) {
     case ElectricalPinType.EPT_UNKNOWN:
-      return "EPT_UNKNOWN";
+      return "EPT_UNKNOWN"
     case ElectricalPinType.EPT_INPUT:
-      return "EPT_INPUT";
+      return "EPT_INPUT"
     case ElectricalPinType.EPT_OUTPUT:
-      return "EPT_OUTPUT";
+      return "EPT_OUTPUT"
     case ElectricalPinType.EPT_BIDIRECTIONAL:
-      return "EPT_BIDIRECTIONAL";
+      return "EPT_BIDIRECTIONAL"
     case ElectricalPinType.EPT_TRISTATE:
-      return "EPT_TRISTATE";
+      return "EPT_TRISTATE"
     case ElectricalPinType.EPT_PASSIVE:
-      return "EPT_PASSIVE";
+      return "EPT_PASSIVE"
     case ElectricalPinType.EPT_FREE:
-      return "EPT_FREE";
+      return "EPT_FREE"
     case ElectricalPinType.EPT_UNSPECIFIED:
-      return "EPT_UNSPECIFIED";
+      return "EPT_UNSPECIFIED"
     case ElectricalPinType.EPT_POWER_INPUT:
-      return "EPT_POWER_INPUT";
+      return "EPT_POWER_INPUT"
     case ElectricalPinType.EPT_POWER_OUTPUT:
-      return "EPT_POWER_OUTPUT";
+      return "EPT_POWER_OUTPUT"
     case ElectricalPinType.EPT_OPEN_COLLECTOR:
-      return "EPT_OPEN_COLLECTOR";
+      return "EPT_OPEN_COLLECTOR"
     case ElectricalPinType.EPT_OPEN_EMITTER:
-      return "EPT_OPEN_EMITTER";
+      return "EPT_OPEN_EMITTER"
     case ElectricalPinType.EPT_NO_CONNECT:
-      return "EPT_NO_CONNECT";
+      return "EPT_NO_CONNECT"
     case ElectricalPinType.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
 export interface CommandStatusResponse {
-  status: CommandStatus;
+  status: CommandStatus
 }
 
 /** Describes a particular version of KiCad */
 export interface KiCadVersion {
-  major: number;
-  minor: number;
-  patch: number;
+  major: number
+  minor: number
+  patch: number
   /** Full identifier string, potentially containing git hashes, packager-added info, etc. */
-  fullVersion: string;
+  fullVersion: string
 }
 
 /** Describes a KIID, or UUID of an object in a KiCad editor model. */
 export interface KIID {
   /** The KIID's value in standard UUID format, stored as a string for easy portability */
-  value: string;
+  value: string
 }
 
 /** Describes a KiCad LIB_ID; a unique identifier for a loaded symbol or footprint */
 export interface LibraryIdentifier {
   /** The library portion of the LIB_ID */
-  libraryNickname: string;
+  libraryNickname: string
   /** The symbol or footprint name */
-  entryName: string;
+  entryName: string
 }
 
 /** Describes a unique sheet in a schematic */
 export interface SheetPath {
   /** The canonical path to the sheet.  The first KIID will be the root sheet, etc. */
-  path: KIID[];
+  path: KIID[]
   /** The path converted to a human readable form such as "/", "/child", or "/child/grandchild" */
-  pathHumanReadable: string;
+  pathHumanReadable: string
 }
 
 /** Describes a KiCad project */
 export interface ProjectSpecifier {
   /** The name of the project (without the kicad_pro extension) */
-  name: string;
+  name: string
   /** The path to the project directory */
-  path: string;
+  path: string
 }
 
 /** Describes a document that will be the target of a request */
 export interface DocumentSpecifier {
-  type: DocumentType;
+  type: DocumentType
   /** If type == DT_SYMBOL or DT_FOOTPRINT, identifies a certain library entry */
-  libId?:
-    | LibraryIdentifier
-    | undefined;
+  libId?: LibraryIdentifier | undefined
   /** If type == DT_SCHEMATIC, identifies a sheet with a given path */
-  sheetPath?:
-    | SheetPath
-    | undefined;
+  sheetPath?: SheetPath | undefined
   /** If type == DT_PCB, identifies a PCB with a given filename, e.g. "board.kicad_pcb" */
-  boardFilename?: string | undefined;
-  project: ProjectSpecifier | undefined;
+  boardFilename?: string | undefined
+  project: ProjectSpecifier | undefined
 }
 
 /** This header is included in requests and responses about item(s) in a document */
 export interface ItemHeader {
   /** Which document is this request targeting? */
-  document:
-    | DocumentSpecifier
-    | undefined;
+  document: DocumentSpecifier | undefined
   /**
    * Which container within the document is this request targeting?
    * If container is omitted or empty, the document is used as the container.
    */
-  container:
-    | KIID
-    | undefined;
+  container: KIID | undefined
   /** Which fields on the item(s) are included with this request or response */
-  fieldMask: string[] | undefined;
+  fieldMask: string[] | undefined
 }
 
 /** Describes a point or distance in 2D space.  All coordinates are in nanometers. */
 export interface Vector2 {
-  xNm: number;
-  yNm: number;
+  xNm: number
+  yNm: number
 }
 
 /** Describes a point or distance in 3D space.  All coordinates are in nanometers. */
 export interface Vector3 {
-  xNm: number;
-  yNm: number;
-  zNm: number;
+  xNm: number
+  yNm: number
+  zNm: number
 }
 
 export interface Vector3D {
-  xNm: number;
-  yNm: number;
-  zNm: number;
+  xNm: number
+  yNm: number
+  zNm: number
 }
 
 export interface Box2 {
-  position: Vector2 | undefined;
-  size: Vector2 | undefined;
+  position: Vector2 | undefined
+  size: Vector2 | undefined
 }
 
 /** Describes a quantity of distance (size, length, etc).  All coordinates are in nanometers. */
 export interface Distance {
-  valueNm: number;
+  valueNm: number
 }
 
 /** Corresponds to EDA_ANGLE, where the underlying storage is degrees */
 export interface Angle {
-  valueDegrees: number;
+  valueDegrees: number
 }
 
 /** Represents a value from 0.0 to 1.0 */
 export interface Ratio {
-  value: number;
+  value: number
 }
 
 /** Represents a time delay in attoseconds. Since 10.0.0. */
 export interface Time {
-  valueAs: number;
+  valueAs: number
 }
 
 /** Corresponds to COLOR4D.  Each color channel is a double from 0.0 to 1.0. */
 export interface Color {
-  r: number;
-  g: number;
-  b: number;
-  a: number;
+  r: number
+  g: number
+  b: number
+  a: number
 }
 
 /**
@@ -640,14 +632,14 @@ export interface Color {
  * Start, midpoint (on the arc) and end are stored.  Angle, center point, etc are calculated.
  */
 export interface ArcStartMidEnd {
-  start: Vector2 | undefined;
-  mid: Vector2 | undefined;
-  end: Vector2 | undefined;
+  start: Vector2 | undefined
+  mid: Vector2 | undefined
+  end: Vector2 | undefined
 }
 
 export interface PolyLineNode {
-  point?: Vector2 | undefined;
-  arc?: ArcStartMidEnd | undefined;
+  point?: Vector2 | undefined
+  arc?: ArcStartMidEnd | undefined
 }
 
 /**
@@ -658,36 +650,36 @@ export interface PolyLineNode {
  * corners could be represented with four arc nodes and no point nodes).
  */
 export interface PolyLine {
-  nodes: PolyLineNode[];
-  closed: boolean;
+  nodes: PolyLineNode[]
+  closed: boolean
 }
 
 export interface PolygonWithHoles {
-  outline: PolyLine | undefined;
-  holes: PolyLine[];
+  outline: PolyLine | undefined
+  holes: PolyLine[]
 }
 
 /** Corresponds to SHAPE_POLY_SET: a set of polygons or polylines */
 export interface PolySet {
-  polygons: PolygonWithHoles[];
+  polygons: PolygonWithHoles[]
 }
 
 export interface TextAttributes {
-  fontName: string;
-  horizontalAlignment: HorizontalAlignment;
-  verticalAlignment: VerticalAlignment;
-  angle: Angle | undefined;
-  lineSpacing: number;
-  strokeWidth: Distance | undefined;
-  italic: boolean;
-  bold: boolean;
-  underlined: boolean;
+  fontName: string
+  horizontalAlignment: HorizontalAlignment
+  verticalAlignment: VerticalAlignment
+  angle: Angle | undefined
+  lineSpacing: number
+  strokeWidth: Distance | undefined
+  italic: boolean
+  bold: boolean
+  underlined: boolean
   /** Deprecated since 9.0.1 (text items are now always visible, only Fields can be hidden) */
-  visible: boolean;
-  mirrored: boolean;
-  multiline: boolean;
-  keepUpright: boolean;
-  size: Vector2 | undefined;
+  visible: boolean
+  mirrored: boolean
+  multiline: boolean
+  keepUpright: boolean
+  size: Vector2 | undefined
 }
 
 export interface Text {
@@ -695,69 +687,67 @@ export interface Text {
    * Reserved for future use; base text objects don't have IDs right now
    * kiapi.common.types.KIID           id         = 1;
    */
-  position: Vector2 | undefined;
-  attributes: TextAttributes | undefined;
-  text: string;
-  hyperlink: string;
+  position: Vector2 | undefined
+  attributes: TextAttributes | undefined
+  text: string
+  hyperlink: string
 }
 
 export interface TextBox {
-  topLeft: Vector2 | undefined;
-  bottomRight: Vector2 | undefined;
-  attributes: TextAttributes | undefined;
-  text: string;
+  topLeft: Vector2 | undefined
+  bottomRight: Vector2 | undefined
+  attributes: TextAttributes | undefined
+  text: string
 }
 
 export interface StrokeAttributes {
-  width: Distance | undefined;
-  style: StrokeLineStyle;
-  color: Color | undefined;
+  width: Distance | undefined
+  style: StrokeLineStyle
+  color: Color | undefined
 }
 
 export interface GraphicFillAttributes {
-  fillType: GraphicFillType;
+  fillType: GraphicFillType
   /** Color of the fill (not used in board and footprints) */
-  color: Color | undefined;
+  color: Color | undefined
 }
 
 export interface GraphicAttributes {
-  stroke: StrokeAttributes | undefined;
-  fill: GraphicFillAttributes | undefined;
+  stroke: StrokeAttributes | undefined
+  fill: GraphicFillAttributes | undefined
 }
 
 export interface GraphicSegmentAttributes {
-  start: Vector2 | undefined;
-  end: Vector2 | undefined;
+  start: Vector2 | undefined
+  end: Vector2 | undefined
 }
 
 export interface GraphicRectangleAttributes {
-  topLeft: Vector2 | undefined;
-  bottomRight: Vector2 | undefined;
-  cornerRadius: Distance | undefined;
+  topLeft: Vector2 | undefined
+  bottomRight: Vector2 | undefined
+  cornerRadius: Distance | undefined
 }
 
 export interface GraphicArcAttributes {
-  start: Vector2 | undefined;
-  mid: Vector2 | undefined;
-  end: Vector2 | undefined;
+  start: Vector2 | undefined
+  mid: Vector2 | undefined
+  end: Vector2 | undefined
 }
 
 export interface GraphicCircleAttributes {
-  center:
-    | Vector2
-    | undefined;
+  center: Vector2 | undefined
   /**
    * A point on the radius of the circle.  This is stored instead of just a radius so that the point
    * by which the user can adjust the circle radius is persisted.
    */
-  radiusPoint: Vector2 | undefined;
+  radiusPoint: Vector2 | undefined
 }
 
 export interface GraphicBezierAttributes {
-  start: Vector2 | undefined;
-  control1: Vector2 | undefined;
-  control2: Vector2 | undefined;
-  end: Vector2 | undefined;
+  start: Vector2 | undefined
+  control1: Vector2 | undefined
+  control2: Vector2 | undefined
+  end: Vector2 | undefined
 }
 
 export interface GraphicShape {
@@ -766,162 +756,177 @@ export interface GraphicShape {
    * KIID              id         = 1;
    * LockedState       locked     = 2;
    */
-  attributes: GraphicAttributes | undefined;
-  segment?: GraphicSegmentAttributes | undefined;
-  rectangle?: GraphicRectangleAttributes | undefined;
-  arc?: GraphicArcAttributes | undefined;
-  circle?: GraphicCircleAttributes | undefined;
-  polygon?: PolySet | undefined;
-  bezier?: GraphicBezierAttributes | undefined;
+  attributes: GraphicAttributes | undefined
+  segment?: GraphicSegmentAttributes | undefined
+  rectangle?: GraphicRectangleAttributes | undefined
+  arc?: GraphicArcAttributes | undefined
+  circle?: GraphicCircleAttributes | undefined
+  polygon?: PolySet | undefined
+  bezier?: GraphicBezierAttributes | undefined
 }
 
 /** A SHAPE_COMPOUND in KiCad */
 export interface CompoundShape {
-  shapes: GraphicShape[];
+  shapes: GraphicShape[]
 }
 
 /** The text strings that can be set in a drawing sheet for the title block */
 export interface TitleBlockInfo {
-  title: string;
-  date: string;
-  revision: string;
-  company: string;
-  comment1: string;
-  comment2: string;
-  comment3: string;
-  comment4: string;
-  comment5: string;
-  comment6: string;
-  comment7: string;
-  comment8: string;
-  comment9: string;
+  title: string
+  date: string
+  revision: string
+  company: string
+  comment1: string
+  comment2: string
+  comment3: string
+  comment4: string
+  comment5: string
+  comment6: string
+  comment7: string
+  comment8: string
+  comment9: string
 }
 
 function createBaseCommandStatusResponse(): CommandStatusResponse {
-  return { status: 0 };
+  return { status: 0 }
 }
 
 export const CommandStatusResponse: MessageFns<CommandStatusResponse> = {
-  encode(message: CommandStatusResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: CommandStatusResponse,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.status !== 0) {
-      writer.uint32(8).int32(message.status);
+      writer.uint32(8).int32(message.status)
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): CommandStatusResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseCommandStatusResponse();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): CommandStatusResponse {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseCommandStatusResponse()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.status = reader.int32() as any;
-          continue;
+          message.status = reader.int32() as any
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): CommandStatusResponse {
-    return { status: isSet(object.status) ? commandStatusFromJSON(object.status) : 0 };
+    return {
+      status: isSet(object.status) ? commandStatusFromJSON(object.status) : 0,
+    }
   },
 
   toJSON(message: CommandStatusResponse): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.status !== 0) {
-      obj.status = commandStatusToJSON(message.status);
+      obj.status = commandStatusToJSON(message.status)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<CommandStatusResponse>): CommandStatusResponse {
-    return CommandStatusResponse.fromPartial(base ?? {});
+    return CommandStatusResponse.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<CommandStatusResponse>): CommandStatusResponse {
-    const message = createBaseCommandStatusResponse();
-    message.status = object.status ?? 0;
-    return message;
+  fromPartial(
+    object: DeepPartial<CommandStatusResponse>,
+  ): CommandStatusResponse {
+    const message = createBaseCommandStatusResponse()
+    message.status = object.status ?? 0
+    return message
   },
-};
+}
 
 function createBaseKiCadVersion(): KiCadVersion {
-  return { major: 0, minor: 0, patch: 0, fullVersion: "" };
+  return { major: 0, minor: 0, patch: 0, fullVersion: "" }
 }
 
 export const KiCadVersion: MessageFns<KiCadVersion> = {
-  encode(message: KiCadVersion, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: KiCadVersion,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.major !== 0) {
-      writer.uint32(8).uint32(message.major);
+      writer.uint32(8).uint32(message.major)
     }
     if (message.minor !== 0) {
-      writer.uint32(16).uint32(message.minor);
+      writer.uint32(16).uint32(message.minor)
     }
     if (message.patch !== 0) {
-      writer.uint32(24).uint32(message.patch);
+      writer.uint32(24).uint32(message.patch)
     }
     if (message.fullVersion !== "") {
-      writer.uint32(34).string(message.fullVersion);
+      writer.uint32(34).string(message.fullVersion)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): KiCadVersion {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseKiCadVersion();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseKiCadVersion()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.major = reader.uint32();
-          continue;
+          message.major = reader.uint32()
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.minor = reader.uint32();
-          continue;
+          message.minor = reader.uint32()
+          continue
         }
         case 3: {
           if (tag !== 24) {
-            break;
+            break
           }
 
-          message.patch = reader.uint32();
-          continue;
+          message.patch = reader.uint32()
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.fullVersion = reader.string();
-          continue;
+          message.fullVersion = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): KiCadVersion {
@@ -932,144 +937,152 @@ export const KiCadVersion: MessageFns<KiCadVersion> = {
       fullVersion: isSet(object.fullVersion)
         ? globalThis.String(object.fullVersion)
         : isSet(object.full_version)
-        ? globalThis.String(object.full_version)
-        : "",
-    };
+          ? globalThis.String(object.full_version)
+          : "",
+    }
   },
 
   toJSON(message: KiCadVersion): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.major !== 0) {
-      obj.major = Math.round(message.major);
+      obj.major = Math.round(message.major)
     }
     if (message.minor !== 0) {
-      obj.minor = Math.round(message.minor);
+      obj.minor = Math.round(message.minor)
     }
     if (message.patch !== 0) {
-      obj.patch = Math.round(message.patch);
+      obj.patch = Math.round(message.patch)
     }
     if (message.fullVersion !== "") {
-      obj.fullVersion = message.fullVersion;
+      obj.fullVersion = message.fullVersion
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<KiCadVersion>): KiCadVersion {
-    return KiCadVersion.fromPartial(base ?? {});
+    return KiCadVersion.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<KiCadVersion>): KiCadVersion {
-    const message = createBaseKiCadVersion();
-    message.major = object.major ?? 0;
-    message.minor = object.minor ?? 0;
-    message.patch = object.patch ?? 0;
-    message.fullVersion = object.fullVersion ?? "";
-    return message;
+    const message = createBaseKiCadVersion()
+    message.major = object.major ?? 0
+    message.minor = object.minor ?? 0
+    message.patch = object.patch ?? 0
+    message.fullVersion = object.fullVersion ?? ""
+    return message
   },
-};
+}
 
 function createBaseKIID(): KIID {
-  return { value: "" };
+  return { value: "" }
 }
 
 export const KIID: MessageFns<KIID> = {
-  encode(message: KIID, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: KIID,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.value !== "") {
-      writer.uint32(10).string(message.value);
+      writer.uint32(10).string(message.value)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): KIID {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseKIID();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseKIID()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.value = reader.string();
-          continue;
+          message.value = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): KIID {
-    return { value: isSet(object.value) ? globalThis.String(object.value) : "" };
+    return { value: isSet(object.value) ? globalThis.String(object.value) : "" }
   },
 
   toJSON(message: KIID): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.value !== "") {
-      obj.value = message.value;
+      obj.value = message.value
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<KIID>): KIID {
-    return KIID.fromPartial(base ?? {});
+    return KIID.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<KIID>): KIID {
-    const message = createBaseKIID();
-    message.value = object.value ?? "";
-    return message;
+    const message = createBaseKIID()
+    message.value = object.value ?? ""
+    return message
   },
-};
+}
 
 function createBaseLibraryIdentifier(): LibraryIdentifier {
-  return { libraryNickname: "", entryName: "" };
+  return { libraryNickname: "", entryName: "" }
 }
 
 export const LibraryIdentifier: MessageFns<LibraryIdentifier> = {
-  encode(message: LibraryIdentifier, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: LibraryIdentifier,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.libraryNickname !== "") {
-      writer.uint32(10).string(message.libraryNickname);
+      writer.uint32(10).string(message.libraryNickname)
     }
     if (message.entryName !== "") {
-      writer.uint32(18).string(message.entryName);
+      writer.uint32(18).string(message.entryName)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): LibraryIdentifier {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseLibraryIdentifier();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseLibraryIdentifier()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.libraryNickname = reader.string();
-          continue;
+          message.libraryNickname = reader.string()
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.entryName = reader.string();
-          continue;
+          message.entryName = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): LibraryIdentifier {
@@ -1077,272 +1090,292 @@ export const LibraryIdentifier: MessageFns<LibraryIdentifier> = {
       libraryNickname: isSet(object.libraryNickname)
         ? globalThis.String(object.libraryNickname)
         : isSet(object.library_nickname)
-        ? globalThis.String(object.library_nickname)
-        : "",
+          ? globalThis.String(object.library_nickname)
+          : "",
       entryName: isSet(object.entryName)
         ? globalThis.String(object.entryName)
         : isSet(object.entry_name)
-        ? globalThis.String(object.entry_name)
-        : "",
-    };
+          ? globalThis.String(object.entry_name)
+          : "",
+    }
   },
 
   toJSON(message: LibraryIdentifier): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.libraryNickname !== "") {
-      obj.libraryNickname = message.libraryNickname;
+      obj.libraryNickname = message.libraryNickname
     }
     if (message.entryName !== "") {
-      obj.entryName = message.entryName;
+      obj.entryName = message.entryName
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<LibraryIdentifier>): LibraryIdentifier {
-    return LibraryIdentifier.fromPartial(base ?? {});
+    return LibraryIdentifier.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<LibraryIdentifier>): LibraryIdentifier {
-    const message = createBaseLibraryIdentifier();
-    message.libraryNickname = object.libraryNickname ?? "";
-    message.entryName = object.entryName ?? "";
-    return message;
+    const message = createBaseLibraryIdentifier()
+    message.libraryNickname = object.libraryNickname ?? ""
+    message.entryName = object.entryName ?? ""
+    return message
   },
-};
+}
 
 function createBaseSheetPath(): SheetPath {
-  return { path: [], pathHumanReadable: "" };
+  return { path: [], pathHumanReadable: "" }
 }
 
 export const SheetPath: MessageFns<SheetPath> = {
-  encode(message: SheetPath, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: SheetPath,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     for (const v of message.path) {
-      KIID.encode(v!, writer.uint32(10).fork()).join();
+      KIID.encode(v!, writer.uint32(10).fork()).join()
     }
     if (message.pathHumanReadable !== "") {
-      writer.uint32(18).string(message.pathHumanReadable);
+      writer.uint32(18).string(message.pathHumanReadable)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): SheetPath {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseSheetPath();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseSheetPath()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.path.push(KIID.decode(reader, reader.uint32()));
-          continue;
+          message.path.push(KIID.decode(reader, reader.uint32()))
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.pathHumanReadable = reader.string();
-          continue;
+          message.pathHumanReadable = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): SheetPath {
     return {
-      path: globalThis.Array.isArray(object?.path) ? object.path.map((e: any) => KIID.fromJSON(e)) : [],
+      path: globalThis.Array.isArray(object?.path)
+        ? object.path.map((e: any) => KIID.fromJSON(e))
+        : [],
       pathHumanReadable: isSet(object.pathHumanReadable)
         ? globalThis.String(object.pathHumanReadable)
         : isSet(object.path_human_readable)
-        ? globalThis.String(object.path_human_readable)
-        : "",
-    };
+          ? globalThis.String(object.path_human_readable)
+          : "",
+    }
   },
 
   toJSON(message: SheetPath): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.path?.length) {
-      obj.path = message.path.map((e) => KIID.toJSON(e));
+      obj.path = message.path.map((e) => KIID.toJSON(e))
     }
     if (message.pathHumanReadable !== "") {
-      obj.pathHumanReadable = message.pathHumanReadable;
+      obj.pathHumanReadable = message.pathHumanReadable
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<SheetPath>): SheetPath {
-    return SheetPath.fromPartial(base ?? {});
+    return SheetPath.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<SheetPath>): SheetPath {
-    const message = createBaseSheetPath();
-    message.path = object.path?.map((e) => KIID.fromPartial(e)) || [];
-    message.pathHumanReadable = object.pathHumanReadable ?? "";
-    return message;
+    const message = createBaseSheetPath()
+    message.path = object.path?.map((e) => KIID.fromPartial(e)) || []
+    message.pathHumanReadable = object.pathHumanReadable ?? ""
+    return message
   },
-};
+}
 
 function createBaseProjectSpecifier(): ProjectSpecifier {
-  return { name: "", path: "" };
+  return { name: "", path: "" }
 }
 
 export const ProjectSpecifier: MessageFns<ProjectSpecifier> = {
-  encode(message: ProjectSpecifier, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ProjectSpecifier,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.name !== "") {
-      writer.uint32(10).string(message.name);
+      writer.uint32(10).string(message.name)
     }
     if (message.path !== "") {
-      writer.uint32(18).string(message.path);
+      writer.uint32(18).string(message.path)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): ProjectSpecifier {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseProjectSpecifier();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseProjectSpecifier()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.name = reader.string();
-          continue;
+          message.name = reader.string()
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.path = reader.string();
-          continue;
+          message.path = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ProjectSpecifier {
     return {
       name: isSet(object.name) ? globalThis.String(object.name) : "",
       path: isSet(object.path) ? globalThis.String(object.path) : "",
-    };
+    }
   },
 
   toJSON(message: ProjectSpecifier): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.name !== "") {
-      obj.name = message.name;
+      obj.name = message.name
     }
     if (message.path !== "") {
-      obj.path = message.path;
+      obj.path = message.path
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ProjectSpecifier>): ProjectSpecifier {
-    return ProjectSpecifier.fromPartial(base ?? {});
+    return ProjectSpecifier.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<ProjectSpecifier>): ProjectSpecifier {
-    const message = createBaseProjectSpecifier();
-    message.name = object.name ?? "";
-    message.path = object.path ?? "";
-    return message;
+    const message = createBaseProjectSpecifier()
+    message.name = object.name ?? ""
+    message.path = object.path ?? ""
+    return message
   },
-};
+}
 
 function createBaseDocumentSpecifier(): DocumentSpecifier {
-  return { type: 0, libId: undefined, sheetPath: undefined, boardFilename: undefined, project: undefined };
+  return {
+    type: 0,
+    libId: undefined,
+    sheetPath: undefined,
+    boardFilename: undefined,
+    project: undefined,
+  }
 }
 
 export const DocumentSpecifier: MessageFns<DocumentSpecifier> = {
-  encode(message: DocumentSpecifier, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: DocumentSpecifier,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.type !== 0) {
-      writer.uint32(8).int32(message.type);
+      writer.uint32(8).int32(message.type)
     }
     if (message.libId !== undefined) {
-      LibraryIdentifier.encode(message.libId, writer.uint32(18).fork()).join();
+      LibraryIdentifier.encode(message.libId, writer.uint32(18).fork()).join()
     }
     if (message.sheetPath !== undefined) {
-      SheetPath.encode(message.sheetPath, writer.uint32(26).fork()).join();
+      SheetPath.encode(message.sheetPath, writer.uint32(26).fork()).join()
     }
     if (message.boardFilename !== undefined) {
-      writer.uint32(34).string(message.boardFilename);
+      writer.uint32(34).string(message.boardFilename)
     }
     if (message.project !== undefined) {
-      ProjectSpecifier.encode(message.project, writer.uint32(42).fork()).join();
+      ProjectSpecifier.encode(message.project, writer.uint32(42).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): DocumentSpecifier {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseDocumentSpecifier();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseDocumentSpecifier()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.type = reader.int32() as any;
-          continue;
+          message.type = reader.int32() as any
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.libId = LibraryIdentifier.decode(reader, reader.uint32());
-          continue;
+          message.libId = LibraryIdentifier.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.sheetPath = SheetPath.decode(reader, reader.uint32());
-          continue;
+          message.sheetPath = SheetPath.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.boardFilename = reader.string();
-          continue;
+          message.boardFilename = reader.string()
+          continue
         }
         case 5: {
           if (tag !== 42) {
-            break;
+            break
           }
 
-          message.project = ProjectSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.project = ProjectSpecifier.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): DocumentSpecifier {
@@ -1351,534 +1384,615 @@ export const DocumentSpecifier: MessageFns<DocumentSpecifier> = {
       libId: isSet(object.libId)
         ? LibraryIdentifier.fromJSON(object.libId)
         : isSet(object.lib_id)
-        ? LibraryIdentifier.fromJSON(object.lib_id)
-        : undefined,
+          ? LibraryIdentifier.fromJSON(object.lib_id)
+          : undefined,
       sheetPath: isSet(object.sheetPath)
         ? SheetPath.fromJSON(object.sheetPath)
         : isSet(object.sheet_path)
-        ? SheetPath.fromJSON(object.sheet_path)
-        : undefined,
+          ? SheetPath.fromJSON(object.sheet_path)
+          : undefined,
       boardFilename: isSet(object.boardFilename)
         ? globalThis.String(object.boardFilename)
         : isSet(object.board_filename)
-        ? globalThis.String(object.board_filename)
+          ? globalThis.String(object.board_filename)
+          : undefined,
+      project: isSet(object.project)
+        ? ProjectSpecifier.fromJSON(object.project)
         : undefined,
-      project: isSet(object.project) ? ProjectSpecifier.fromJSON(object.project) : undefined,
-    };
+    }
   },
 
   toJSON(message: DocumentSpecifier): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.type !== 0) {
-      obj.type = documentTypeToJSON(message.type);
+      obj.type = documentTypeToJSON(message.type)
     }
     if (message.libId !== undefined) {
-      obj.libId = LibraryIdentifier.toJSON(message.libId);
+      obj.libId = LibraryIdentifier.toJSON(message.libId)
     }
     if (message.sheetPath !== undefined) {
-      obj.sheetPath = SheetPath.toJSON(message.sheetPath);
+      obj.sheetPath = SheetPath.toJSON(message.sheetPath)
     }
     if (message.boardFilename !== undefined) {
-      obj.boardFilename = message.boardFilename;
+      obj.boardFilename = message.boardFilename
     }
     if (message.project !== undefined) {
-      obj.project = ProjectSpecifier.toJSON(message.project);
+      obj.project = ProjectSpecifier.toJSON(message.project)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<DocumentSpecifier>): DocumentSpecifier {
-    return DocumentSpecifier.fromPartial(base ?? {});
+    return DocumentSpecifier.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<DocumentSpecifier>): DocumentSpecifier {
-    const message = createBaseDocumentSpecifier();
-    message.type = object.type ?? 0;
-    message.libId = (object.libId !== undefined && object.libId !== null)
-      ? LibraryIdentifier.fromPartial(object.libId)
-      : undefined;
-    message.sheetPath = (object.sheetPath !== undefined && object.sheetPath !== null)
-      ? SheetPath.fromPartial(object.sheetPath)
-      : undefined;
-    message.boardFilename = object.boardFilename ?? undefined;
-    message.project = (object.project !== undefined && object.project !== null)
-      ? ProjectSpecifier.fromPartial(object.project)
-      : undefined;
-    return message;
+    const message = createBaseDocumentSpecifier()
+    message.type = object.type ?? 0
+    message.libId =
+      object.libId !== undefined && object.libId !== null
+        ? LibraryIdentifier.fromPartial(object.libId)
+        : undefined
+    message.sheetPath =
+      object.sheetPath !== undefined && object.sheetPath !== null
+        ? SheetPath.fromPartial(object.sheetPath)
+        : undefined
+    message.boardFilename = object.boardFilename ?? undefined
+    message.project =
+      object.project !== undefined && object.project !== null
+        ? ProjectSpecifier.fromPartial(object.project)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseItemHeader(): ItemHeader {
-  return { document: undefined, container: undefined, fieldMask: undefined };
+  return { document: undefined, container: undefined, fieldMask: undefined }
 }
 
 export const ItemHeader: MessageFns<ItemHeader> = {
-  encode(message: ItemHeader, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ItemHeader,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.document !== undefined) {
-      DocumentSpecifier.encode(message.document, writer.uint32(10).fork()).join();
+      DocumentSpecifier.encode(
+        message.document,
+        writer.uint32(10).fork(),
+      ).join()
     }
     if (message.container !== undefined) {
-      KIID.encode(message.container, writer.uint32(18).fork()).join();
+      KIID.encode(message.container, writer.uint32(18).fork()).join()
     }
     if (message.fieldMask !== undefined) {
-      FieldMask.encode(FieldMask.wrap(message.fieldMask), writer.uint32(26).fork()).join();
+      FieldMask.encode(
+        FieldMask.wrap(message.fieldMask),
+        writer.uint32(26).fork(),
+      ).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): ItemHeader {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseItemHeader();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseItemHeader()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.document = DocumentSpecifier.decode(reader, reader.uint32());
-          continue;
+          message.document = DocumentSpecifier.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.container = KIID.decode(reader, reader.uint32());
-          continue;
+          message.container = KIID.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.fieldMask = FieldMask.unwrap(FieldMask.decode(reader, reader.uint32()));
-          continue;
+          message.fieldMask = FieldMask.unwrap(
+            FieldMask.decode(reader, reader.uint32()),
+          )
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ItemHeader {
     return {
-      document: isSet(object.document) ? DocumentSpecifier.fromJSON(object.document) : undefined,
-      container: isSet(object.container) ? KIID.fromJSON(object.container) : undefined,
+      document: isSet(object.document)
+        ? DocumentSpecifier.fromJSON(object.document)
+        : undefined,
+      container: isSet(object.container)
+        ? KIID.fromJSON(object.container)
+        : undefined,
       fieldMask: isSet(object.fieldMask)
         ? FieldMask.unwrap(FieldMask.fromJSON(object.fieldMask))
         : isSet(object.field_mask)
-        ? FieldMask.unwrap(FieldMask.fromJSON(object.field_mask))
-        : undefined,
-    };
+          ? FieldMask.unwrap(FieldMask.fromJSON(object.field_mask))
+          : undefined,
+    }
   },
 
   toJSON(message: ItemHeader): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.document !== undefined) {
-      obj.document = DocumentSpecifier.toJSON(message.document);
+      obj.document = DocumentSpecifier.toJSON(message.document)
     }
     if (message.container !== undefined) {
-      obj.container = KIID.toJSON(message.container);
+      obj.container = KIID.toJSON(message.container)
     }
     if (message.fieldMask !== undefined) {
-      obj.fieldMask = FieldMask.toJSON(FieldMask.wrap(message.fieldMask));
+      obj.fieldMask = FieldMask.toJSON(FieldMask.wrap(message.fieldMask))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ItemHeader>): ItemHeader {
-    return ItemHeader.fromPartial(base ?? {});
+    return ItemHeader.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<ItemHeader>): ItemHeader {
-    const message = createBaseItemHeader();
-    message.document = (object.document !== undefined && object.document !== null)
-      ? DocumentSpecifier.fromPartial(object.document)
-      : undefined;
-    message.container = (object.container !== undefined && object.container !== null)
-      ? KIID.fromPartial(object.container)
-      : undefined;
-    message.fieldMask = object.fieldMask ?? undefined;
-    return message;
+    const message = createBaseItemHeader()
+    message.document =
+      object.document !== undefined && object.document !== null
+        ? DocumentSpecifier.fromPartial(object.document)
+        : undefined
+    message.container =
+      object.container !== undefined && object.container !== null
+        ? KIID.fromPartial(object.container)
+        : undefined
+    message.fieldMask = object.fieldMask ?? undefined
+    return message
   },
-};
+}
 
 function createBaseVector2(): Vector2 {
-  return { xNm: 0, yNm: 0 };
+  return { xNm: 0, yNm: 0 }
 }
 
 export const Vector2: MessageFns<Vector2> = {
-  encode(message: Vector2, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Vector2,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.xNm !== 0) {
-      writer.uint32(8).int64(message.xNm);
+      writer.uint32(8).int64(message.xNm)
     }
     if (message.yNm !== 0) {
-      writer.uint32(16).int64(message.yNm);
+      writer.uint32(16).int64(message.yNm)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Vector2 {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseVector2();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseVector2()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.xNm = longToNumber(reader.int64());
-          continue;
+          message.xNm = longToNumber(reader.int64())
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.yNm = longToNumber(reader.int64());
-          continue;
+          message.yNm = longToNumber(reader.int64())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Vector2 {
     return {
-      xNm: isSet(object.xNm) ? globalThis.Number(object.xNm) : isSet(object.x_nm) ? globalThis.Number(object.x_nm) : 0,
-      yNm: isSet(object.yNm) ? globalThis.Number(object.yNm) : isSet(object.y_nm) ? globalThis.Number(object.y_nm) : 0,
-    };
+      xNm: isSet(object.xNm)
+        ? globalThis.Number(object.xNm)
+        : isSet(object.x_nm)
+          ? globalThis.Number(object.x_nm)
+          : 0,
+      yNm: isSet(object.yNm)
+        ? globalThis.Number(object.yNm)
+        : isSet(object.y_nm)
+          ? globalThis.Number(object.y_nm)
+          : 0,
+    }
   },
 
   toJSON(message: Vector2): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.xNm !== 0) {
-      obj.xNm = Math.round(message.xNm);
+      obj.xNm = Math.round(message.xNm)
     }
     if (message.yNm !== 0) {
-      obj.yNm = Math.round(message.yNm);
+      obj.yNm = Math.round(message.yNm)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Vector2>): Vector2 {
-    return Vector2.fromPartial(base ?? {});
+    return Vector2.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Vector2>): Vector2 {
-    const message = createBaseVector2();
-    message.xNm = object.xNm ?? 0;
-    message.yNm = object.yNm ?? 0;
-    return message;
+    const message = createBaseVector2()
+    message.xNm = object.xNm ?? 0
+    message.yNm = object.yNm ?? 0
+    return message
   },
-};
+}
 
 function createBaseVector3(): Vector3 {
-  return { xNm: 0, yNm: 0, zNm: 0 };
+  return { xNm: 0, yNm: 0, zNm: 0 }
 }
 
 export const Vector3: MessageFns<Vector3> = {
-  encode(message: Vector3, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Vector3,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.xNm !== 0) {
-      writer.uint32(8).int64(message.xNm);
+      writer.uint32(8).int64(message.xNm)
     }
     if (message.yNm !== 0) {
-      writer.uint32(16).int64(message.yNm);
+      writer.uint32(16).int64(message.yNm)
     }
     if (message.zNm !== 0) {
-      writer.uint32(24).int64(message.zNm);
+      writer.uint32(24).int64(message.zNm)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Vector3 {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseVector3();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseVector3()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.xNm = longToNumber(reader.int64());
-          continue;
+          message.xNm = longToNumber(reader.int64())
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.yNm = longToNumber(reader.int64());
-          continue;
+          message.yNm = longToNumber(reader.int64())
+          continue
         }
         case 3: {
           if (tag !== 24) {
-            break;
+            break
           }
 
-          message.zNm = longToNumber(reader.int64());
-          continue;
+          message.zNm = longToNumber(reader.int64())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Vector3 {
     return {
-      xNm: isSet(object.xNm) ? globalThis.Number(object.xNm) : isSet(object.x_nm) ? globalThis.Number(object.x_nm) : 0,
-      yNm: isSet(object.yNm) ? globalThis.Number(object.yNm) : isSet(object.y_nm) ? globalThis.Number(object.y_nm) : 0,
-      zNm: isSet(object.zNm) ? globalThis.Number(object.zNm) : isSet(object.z_nm) ? globalThis.Number(object.z_nm) : 0,
-    };
+      xNm: isSet(object.xNm)
+        ? globalThis.Number(object.xNm)
+        : isSet(object.x_nm)
+          ? globalThis.Number(object.x_nm)
+          : 0,
+      yNm: isSet(object.yNm)
+        ? globalThis.Number(object.yNm)
+        : isSet(object.y_nm)
+          ? globalThis.Number(object.y_nm)
+          : 0,
+      zNm: isSet(object.zNm)
+        ? globalThis.Number(object.zNm)
+        : isSet(object.z_nm)
+          ? globalThis.Number(object.z_nm)
+          : 0,
+    }
   },
 
   toJSON(message: Vector3): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.xNm !== 0) {
-      obj.xNm = Math.round(message.xNm);
+      obj.xNm = Math.round(message.xNm)
     }
     if (message.yNm !== 0) {
-      obj.yNm = Math.round(message.yNm);
+      obj.yNm = Math.round(message.yNm)
     }
     if (message.zNm !== 0) {
-      obj.zNm = Math.round(message.zNm);
+      obj.zNm = Math.round(message.zNm)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Vector3>): Vector3 {
-    return Vector3.fromPartial(base ?? {});
+    return Vector3.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Vector3>): Vector3 {
-    const message = createBaseVector3();
-    message.xNm = object.xNm ?? 0;
-    message.yNm = object.yNm ?? 0;
-    message.zNm = object.zNm ?? 0;
-    return message;
+    const message = createBaseVector3()
+    message.xNm = object.xNm ?? 0
+    message.yNm = object.yNm ?? 0
+    message.zNm = object.zNm ?? 0
+    return message
   },
-};
+}
 
 function createBaseVector3D(): Vector3D {
-  return { xNm: 0, yNm: 0, zNm: 0 };
+  return { xNm: 0, yNm: 0, zNm: 0 }
 }
 
 export const Vector3D: MessageFns<Vector3D> = {
-  encode(message: Vector3D, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Vector3D,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.xNm !== 0) {
-      writer.uint32(9).double(message.xNm);
+      writer.uint32(9).double(message.xNm)
     }
     if (message.yNm !== 0) {
-      writer.uint32(17).double(message.yNm);
+      writer.uint32(17).double(message.yNm)
     }
     if (message.zNm !== 0) {
-      writer.uint32(25).double(message.zNm);
+      writer.uint32(25).double(message.zNm)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Vector3D {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseVector3D();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseVector3D()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 9) {
-            break;
+            break
           }
 
-          message.xNm = reader.double();
-          continue;
+          message.xNm = reader.double()
+          continue
         }
         case 2: {
           if (tag !== 17) {
-            break;
+            break
           }
 
-          message.yNm = reader.double();
-          continue;
+          message.yNm = reader.double()
+          continue
         }
         case 3: {
           if (tag !== 25) {
-            break;
+            break
           }
 
-          message.zNm = reader.double();
-          continue;
+          message.zNm = reader.double()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Vector3D {
     return {
-      xNm: isSet(object.xNm) ? globalThis.Number(object.xNm) : isSet(object.x_nm) ? globalThis.Number(object.x_nm) : 0,
-      yNm: isSet(object.yNm) ? globalThis.Number(object.yNm) : isSet(object.y_nm) ? globalThis.Number(object.y_nm) : 0,
-      zNm: isSet(object.zNm) ? globalThis.Number(object.zNm) : isSet(object.z_nm) ? globalThis.Number(object.z_nm) : 0,
-    };
+      xNm: isSet(object.xNm)
+        ? globalThis.Number(object.xNm)
+        : isSet(object.x_nm)
+          ? globalThis.Number(object.x_nm)
+          : 0,
+      yNm: isSet(object.yNm)
+        ? globalThis.Number(object.yNm)
+        : isSet(object.y_nm)
+          ? globalThis.Number(object.y_nm)
+          : 0,
+      zNm: isSet(object.zNm)
+        ? globalThis.Number(object.zNm)
+        : isSet(object.z_nm)
+          ? globalThis.Number(object.z_nm)
+          : 0,
+    }
   },
 
   toJSON(message: Vector3D): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.xNm !== 0) {
-      obj.xNm = message.xNm;
+      obj.xNm = message.xNm
     }
     if (message.yNm !== 0) {
-      obj.yNm = message.yNm;
+      obj.yNm = message.yNm
     }
     if (message.zNm !== 0) {
-      obj.zNm = message.zNm;
+      obj.zNm = message.zNm
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Vector3D>): Vector3D {
-    return Vector3D.fromPartial(base ?? {});
+    return Vector3D.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Vector3D>): Vector3D {
-    const message = createBaseVector3D();
-    message.xNm = object.xNm ?? 0;
-    message.yNm = object.yNm ?? 0;
-    message.zNm = object.zNm ?? 0;
-    return message;
+    const message = createBaseVector3D()
+    message.xNm = object.xNm ?? 0
+    message.yNm = object.yNm ?? 0
+    message.zNm = object.zNm ?? 0
+    return message
   },
-};
+}
 
 function createBaseBox2(): Box2 {
-  return { position: undefined, size: undefined };
+  return { position: undefined, size: undefined }
 }
 
 export const Box2: MessageFns<Box2> = {
-  encode(message: Box2, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Box2,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.position !== undefined) {
-      Vector2.encode(message.position, writer.uint32(10).fork()).join();
+      Vector2.encode(message.position, writer.uint32(10).fork()).join()
     }
     if (message.size !== undefined) {
-      Vector2.encode(message.size, writer.uint32(18).fork()).join();
+      Vector2.encode(message.size, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Box2 {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseBox2();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseBox2()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.position = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.position = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.size = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.size = Vector2.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Box2 {
     return {
-      position: isSet(object.position) ? Vector2.fromJSON(object.position) : undefined,
+      position: isSet(object.position)
+        ? Vector2.fromJSON(object.position)
+        : undefined,
       size: isSet(object.size) ? Vector2.fromJSON(object.size) : undefined,
-    };
+    }
   },
 
   toJSON(message: Box2): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.position !== undefined) {
-      obj.position = Vector2.toJSON(message.position);
+      obj.position = Vector2.toJSON(message.position)
     }
     if (message.size !== undefined) {
-      obj.size = Vector2.toJSON(message.size);
+      obj.size = Vector2.toJSON(message.size)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Box2>): Box2 {
-    return Box2.fromPartial(base ?? {});
+    return Box2.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Box2>): Box2 {
-    const message = createBaseBox2();
-    message.position = (object.position !== undefined && object.position !== null)
-      ? Vector2.fromPartial(object.position)
-      : undefined;
-    message.size = (object.size !== undefined && object.size !== null) ? Vector2.fromPartial(object.size) : undefined;
-    return message;
+    const message = createBaseBox2()
+    message.position =
+      object.position !== undefined && object.position !== null
+        ? Vector2.fromPartial(object.position)
+        : undefined
+    message.size =
+      object.size !== undefined && object.size !== null
+        ? Vector2.fromPartial(object.size)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseDistance(): Distance {
-  return { valueNm: 0 };
+  return { valueNm: 0 }
 }
 
 export const Distance: MessageFns<Distance> = {
-  encode(message: Distance, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Distance,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.valueNm !== 0) {
-      writer.uint32(8).int64(message.valueNm);
+      writer.uint32(8).int64(message.valueNm)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Distance {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseDistance();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseDistance()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.valueNm = longToNumber(reader.int64());
-          continue;
+          message.valueNm = longToNumber(reader.int64())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Distance {
@@ -1886,63 +2000,67 @@ export const Distance: MessageFns<Distance> = {
       valueNm: isSet(object.valueNm)
         ? globalThis.Number(object.valueNm)
         : isSet(object.value_nm)
-        ? globalThis.Number(object.value_nm)
-        : 0,
-    };
+          ? globalThis.Number(object.value_nm)
+          : 0,
+    }
   },
 
   toJSON(message: Distance): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.valueNm !== 0) {
-      obj.valueNm = Math.round(message.valueNm);
+      obj.valueNm = Math.round(message.valueNm)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Distance>): Distance {
-    return Distance.fromPartial(base ?? {});
+    return Distance.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Distance>): Distance {
-    const message = createBaseDistance();
-    message.valueNm = object.valueNm ?? 0;
-    return message;
+    const message = createBaseDistance()
+    message.valueNm = object.valueNm ?? 0
+    return message
   },
-};
+}
 
 function createBaseAngle(): Angle {
-  return { valueDegrees: 0 };
+  return { valueDegrees: 0 }
 }
 
 export const Angle: MessageFns<Angle> = {
-  encode(message: Angle, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Angle,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.valueDegrees !== 0) {
-      writer.uint32(9).double(message.valueDegrees);
+      writer.uint32(9).double(message.valueDegrees)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Angle {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseAngle();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseAngle()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 9) {
-            break;
+            break
           }
 
-          message.valueDegrees = reader.double();
-          continue;
+          message.valueDegrees = reader.double()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Angle {
@@ -1950,121 +2068,129 @@ export const Angle: MessageFns<Angle> = {
       valueDegrees: isSet(object.valueDegrees)
         ? globalThis.Number(object.valueDegrees)
         : isSet(object.value_degrees)
-        ? globalThis.Number(object.value_degrees)
-        : 0,
-    };
+          ? globalThis.Number(object.value_degrees)
+          : 0,
+    }
   },
 
   toJSON(message: Angle): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.valueDegrees !== 0) {
-      obj.valueDegrees = message.valueDegrees;
+      obj.valueDegrees = message.valueDegrees
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Angle>): Angle {
-    return Angle.fromPartial(base ?? {});
+    return Angle.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Angle>): Angle {
-    const message = createBaseAngle();
-    message.valueDegrees = object.valueDegrees ?? 0;
-    return message;
+    const message = createBaseAngle()
+    message.valueDegrees = object.valueDegrees ?? 0
+    return message
   },
-};
+}
 
 function createBaseRatio(): Ratio {
-  return { value: 0 };
+  return { value: 0 }
 }
 
 export const Ratio: MessageFns<Ratio> = {
-  encode(message: Ratio, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Ratio,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.value !== 0) {
-      writer.uint32(9).double(message.value);
+      writer.uint32(9).double(message.value)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Ratio {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseRatio();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseRatio()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 9) {
-            break;
+            break
           }
 
-          message.value = reader.double();
-          continue;
+          message.value = reader.double()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Ratio {
-    return { value: isSet(object.value) ? globalThis.Number(object.value) : 0 };
+    return { value: isSet(object.value) ? globalThis.Number(object.value) : 0 }
   },
 
   toJSON(message: Ratio): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.value !== 0) {
-      obj.value = message.value;
+      obj.value = message.value
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Ratio>): Ratio {
-    return Ratio.fromPartial(base ?? {});
+    return Ratio.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Ratio>): Ratio {
-    const message = createBaseRatio();
-    message.value = object.value ?? 0;
-    return message;
+    const message = createBaseRatio()
+    message.value = object.value ?? 0
+    return message
   },
-};
+}
 
 function createBaseTime(): Time {
-  return { valueAs: 0 };
+  return { valueAs: 0 }
 }
 
 export const Time: MessageFns<Time> = {
-  encode(message: Time, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Time,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.valueAs !== 0) {
-      writer.uint32(8).int64(message.valueAs);
+      writer.uint32(8).int64(message.valueAs)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Time {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTime();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseTime()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.valueAs = longToNumber(reader.int64());
-          continue;
+          message.valueAs = longToNumber(reader.int64())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Time {
@@ -2072,96 +2198,100 @@ export const Time: MessageFns<Time> = {
       valueAs: isSet(object.valueAs)
         ? globalThis.Number(object.valueAs)
         : isSet(object.value_as)
-        ? globalThis.Number(object.value_as)
-        : 0,
-    };
+          ? globalThis.Number(object.value_as)
+          : 0,
+    }
   },
 
   toJSON(message: Time): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.valueAs !== 0) {
-      obj.valueAs = Math.round(message.valueAs);
+      obj.valueAs = Math.round(message.valueAs)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Time>): Time {
-    return Time.fromPartial(base ?? {});
+    return Time.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Time>): Time {
-    const message = createBaseTime();
-    message.valueAs = object.valueAs ?? 0;
-    return message;
+    const message = createBaseTime()
+    message.valueAs = object.valueAs ?? 0
+    return message
   },
-};
+}
 
 function createBaseColor(): Color {
-  return { r: 0, g: 0, b: 0, a: 0 };
+  return { r: 0, g: 0, b: 0, a: 0 }
 }
 
 export const Color: MessageFns<Color> = {
-  encode(message: Color, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Color,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.r !== 0) {
-      writer.uint32(9).double(message.r);
+      writer.uint32(9).double(message.r)
     }
     if (message.g !== 0) {
-      writer.uint32(17).double(message.g);
+      writer.uint32(17).double(message.g)
     }
     if (message.b !== 0) {
-      writer.uint32(25).double(message.b);
+      writer.uint32(25).double(message.b)
     }
     if (message.a !== 0) {
-      writer.uint32(33).double(message.a);
+      writer.uint32(33).double(message.a)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Color {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseColor();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseColor()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 9) {
-            break;
+            break
           }
 
-          message.r = reader.double();
-          continue;
+          message.r = reader.double()
+          continue
         }
         case 2: {
           if (tag !== 17) {
-            break;
+            break
           }
 
-          message.g = reader.double();
-          continue;
+          message.g = reader.double()
+          continue
         }
         case 3: {
           if (tag !== 25) {
-            break;
+            break
           }
 
-          message.b = reader.double();
-          continue;
+          message.b = reader.double()
+          continue
         }
         case 4: {
           if (tag !== 33) {
-            break;
+            break
           }
 
-          message.a = reader.double();
-          continue;
+          message.a = reader.double()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Color {
@@ -2170,95 +2300,99 @@ export const Color: MessageFns<Color> = {
       g: isSet(object.g) ? globalThis.Number(object.g) : 0,
       b: isSet(object.b) ? globalThis.Number(object.b) : 0,
       a: isSet(object.a) ? globalThis.Number(object.a) : 0,
-    };
+    }
   },
 
   toJSON(message: Color): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.r !== 0) {
-      obj.r = message.r;
+      obj.r = message.r
     }
     if (message.g !== 0) {
-      obj.g = message.g;
+      obj.g = message.g
     }
     if (message.b !== 0) {
-      obj.b = message.b;
+      obj.b = message.b
     }
     if (message.a !== 0) {
-      obj.a = message.a;
+      obj.a = message.a
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Color>): Color {
-    return Color.fromPartial(base ?? {});
+    return Color.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Color>): Color {
-    const message = createBaseColor();
-    message.r = object.r ?? 0;
-    message.g = object.g ?? 0;
-    message.b = object.b ?? 0;
-    message.a = object.a ?? 0;
-    return message;
+    const message = createBaseColor()
+    message.r = object.r ?? 0
+    message.g = object.g ?? 0
+    message.b = object.b ?? 0
+    message.a = object.a ?? 0
+    return message
   },
-};
+}
 
 function createBaseArcStartMidEnd(): ArcStartMidEnd {
-  return { start: undefined, mid: undefined, end: undefined };
+  return { start: undefined, mid: undefined, end: undefined }
 }
 
 export const ArcStartMidEnd: MessageFns<ArcStartMidEnd> = {
-  encode(message: ArcStartMidEnd, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ArcStartMidEnd,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.start !== undefined) {
-      Vector2.encode(message.start, writer.uint32(10).fork()).join();
+      Vector2.encode(message.start, writer.uint32(10).fork()).join()
     }
     if (message.mid !== undefined) {
-      Vector2.encode(message.mid, writer.uint32(18).fork()).join();
+      Vector2.encode(message.mid, writer.uint32(18).fork()).join()
     }
     if (message.end !== undefined) {
-      Vector2.encode(message.end, writer.uint32(26).fork()).join();
+      Vector2.encode(message.end, writer.uint32(26).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): ArcStartMidEnd {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseArcStartMidEnd();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseArcStartMidEnd()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.start = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.start = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.mid = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.mid = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.end = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.end = Vector2.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ArcStartMidEnd {
@@ -2266,305 +2400,339 @@ export const ArcStartMidEnd: MessageFns<ArcStartMidEnd> = {
       start: isSet(object.start) ? Vector2.fromJSON(object.start) : undefined,
       mid: isSet(object.mid) ? Vector2.fromJSON(object.mid) : undefined,
       end: isSet(object.end) ? Vector2.fromJSON(object.end) : undefined,
-    };
+    }
   },
 
   toJSON(message: ArcStartMidEnd): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.start !== undefined) {
-      obj.start = Vector2.toJSON(message.start);
+      obj.start = Vector2.toJSON(message.start)
     }
     if (message.mid !== undefined) {
-      obj.mid = Vector2.toJSON(message.mid);
+      obj.mid = Vector2.toJSON(message.mid)
     }
     if (message.end !== undefined) {
-      obj.end = Vector2.toJSON(message.end);
+      obj.end = Vector2.toJSON(message.end)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ArcStartMidEnd>): ArcStartMidEnd {
-    return ArcStartMidEnd.fromPartial(base ?? {});
+    return ArcStartMidEnd.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<ArcStartMidEnd>): ArcStartMidEnd {
-    const message = createBaseArcStartMidEnd();
-    message.start = (object.start !== undefined && object.start !== null)
-      ? Vector2.fromPartial(object.start)
-      : undefined;
-    message.mid = (object.mid !== undefined && object.mid !== null) ? Vector2.fromPartial(object.mid) : undefined;
-    message.end = (object.end !== undefined && object.end !== null) ? Vector2.fromPartial(object.end) : undefined;
-    return message;
+    const message = createBaseArcStartMidEnd()
+    message.start =
+      object.start !== undefined && object.start !== null
+        ? Vector2.fromPartial(object.start)
+        : undefined
+    message.mid =
+      object.mid !== undefined && object.mid !== null
+        ? Vector2.fromPartial(object.mid)
+        : undefined
+    message.end =
+      object.end !== undefined && object.end !== null
+        ? Vector2.fromPartial(object.end)
+        : undefined
+    return message
   },
-};
+}
 
 function createBasePolyLineNode(): PolyLineNode {
-  return { point: undefined, arc: undefined };
+  return { point: undefined, arc: undefined }
 }
 
 export const PolyLineNode: MessageFns<PolyLineNode> = {
-  encode(message: PolyLineNode, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: PolyLineNode,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.point !== undefined) {
-      Vector2.encode(message.point, writer.uint32(10).fork()).join();
+      Vector2.encode(message.point, writer.uint32(10).fork()).join()
     }
     if (message.arc !== undefined) {
-      ArcStartMidEnd.encode(message.arc, writer.uint32(18).fork()).join();
+      ArcStartMidEnd.encode(message.arc, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): PolyLineNode {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBasePolyLineNode();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBasePolyLineNode()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.point = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.point = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.arc = ArcStartMidEnd.decode(reader, reader.uint32());
-          continue;
+          message.arc = ArcStartMidEnd.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): PolyLineNode {
     return {
       point: isSet(object.point) ? Vector2.fromJSON(object.point) : undefined,
       arc: isSet(object.arc) ? ArcStartMidEnd.fromJSON(object.arc) : undefined,
-    };
+    }
   },
 
   toJSON(message: PolyLineNode): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.point !== undefined) {
-      obj.point = Vector2.toJSON(message.point);
+      obj.point = Vector2.toJSON(message.point)
     }
     if (message.arc !== undefined) {
-      obj.arc = ArcStartMidEnd.toJSON(message.arc);
+      obj.arc = ArcStartMidEnd.toJSON(message.arc)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<PolyLineNode>): PolyLineNode {
-    return PolyLineNode.fromPartial(base ?? {});
+    return PolyLineNode.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<PolyLineNode>): PolyLineNode {
-    const message = createBasePolyLineNode();
-    message.point = (object.point !== undefined && object.point !== null)
-      ? Vector2.fromPartial(object.point)
-      : undefined;
-    message.arc = (object.arc !== undefined && object.arc !== null)
-      ? ArcStartMidEnd.fromPartial(object.arc)
-      : undefined;
-    return message;
+    const message = createBasePolyLineNode()
+    message.point =
+      object.point !== undefined && object.point !== null
+        ? Vector2.fromPartial(object.point)
+        : undefined
+    message.arc =
+      object.arc !== undefined && object.arc !== null
+        ? ArcStartMidEnd.fromPartial(object.arc)
+        : undefined
+    return message
   },
-};
+}
 
 function createBasePolyLine(): PolyLine {
-  return { nodes: [], closed: false };
+  return { nodes: [], closed: false }
 }
 
 export const PolyLine: MessageFns<PolyLine> = {
-  encode(message: PolyLine, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: PolyLine,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     for (const v of message.nodes) {
-      PolyLineNode.encode(v!, writer.uint32(10).fork()).join();
+      PolyLineNode.encode(v!, writer.uint32(10).fork()).join()
     }
     if (message.closed !== false) {
-      writer.uint32(16).bool(message.closed);
+      writer.uint32(16).bool(message.closed)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): PolyLine {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBasePolyLine();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBasePolyLine()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.nodes.push(PolyLineNode.decode(reader, reader.uint32()));
-          continue;
+          message.nodes.push(PolyLineNode.decode(reader, reader.uint32()))
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.closed = reader.bool();
-          continue;
+          message.closed = reader.bool()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): PolyLine {
     return {
-      nodes: globalThis.Array.isArray(object?.nodes) ? object.nodes.map((e: any) => PolyLineNode.fromJSON(e)) : [],
+      nodes: globalThis.Array.isArray(object?.nodes)
+        ? object.nodes.map((e: any) => PolyLineNode.fromJSON(e))
+        : [],
       closed: isSet(object.closed) ? globalThis.Boolean(object.closed) : false,
-    };
+    }
   },
 
   toJSON(message: PolyLine): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.nodes?.length) {
-      obj.nodes = message.nodes.map((e) => PolyLineNode.toJSON(e));
+      obj.nodes = message.nodes.map((e) => PolyLineNode.toJSON(e))
     }
     if (message.closed !== false) {
-      obj.closed = message.closed;
+      obj.closed = message.closed
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<PolyLine>): PolyLine {
-    return PolyLine.fromPartial(base ?? {});
+    return PolyLine.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<PolyLine>): PolyLine {
-    const message = createBasePolyLine();
-    message.nodes = object.nodes?.map((e) => PolyLineNode.fromPartial(e)) || [];
-    message.closed = object.closed ?? false;
-    return message;
+    const message = createBasePolyLine()
+    message.nodes = object.nodes?.map((e) => PolyLineNode.fromPartial(e)) || []
+    message.closed = object.closed ?? false
+    return message
   },
-};
+}
 
 function createBasePolygonWithHoles(): PolygonWithHoles {
-  return { outline: undefined, holes: [] };
+  return { outline: undefined, holes: [] }
 }
 
 export const PolygonWithHoles: MessageFns<PolygonWithHoles> = {
-  encode(message: PolygonWithHoles, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: PolygonWithHoles,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.outline !== undefined) {
-      PolyLine.encode(message.outline, writer.uint32(10).fork()).join();
+      PolyLine.encode(message.outline, writer.uint32(10).fork()).join()
     }
     for (const v of message.holes) {
-      PolyLine.encode(v!, writer.uint32(18).fork()).join();
+      PolyLine.encode(v!, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): PolygonWithHoles {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBasePolygonWithHoles();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBasePolygonWithHoles()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.outline = PolyLine.decode(reader, reader.uint32());
-          continue;
+          message.outline = PolyLine.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.holes.push(PolyLine.decode(reader, reader.uint32()));
-          continue;
+          message.holes.push(PolyLine.decode(reader, reader.uint32()))
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): PolygonWithHoles {
     return {
-      outline: isSet(object.outline) ? PolyLine.fromJSON(object.outline) : undefined,
-      holes: globalThis.Array.isArray(object?.holes) ? object.holes.map((e: any) => PolyLine.fromJSON(e)) : [],
-    };
+      outline: isSet(object.outline)
+        ? PolyLine.fromJSON(object.outline)
+        : undefined,
+      holes: globalThis.Array.isArray(object?.holes)
+        ? object.holes.map((e: any) => PolyLine.fromJSON(e))
+        : [],
+    }
   },
 
   toJSON(message: PolygonWithHoles): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.outline !== undefined) {
-      obj.outline = PolyLine.toJSON(message.outline);
+      obj.outline = PolyLine.toJSON(message.outline)
     }
     if (message.holes?.length) {
-      obj.holes = message.holes.map((e) => PolyLine.toJSON(e));
+      obj.holes = message.holes.map((e) => PolyLine.toJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<PolygonWithHoles>): PolygonWithHoles {
-    return PolygonWithHoles.fromPartial(base ?? {});
+    return PolygonWithHoles.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<PolygonWithHoles>): PolygonWithHoles {
-    const message = createBasePolygonWithHoles();
-    message.outline = (object.outline !== undefined && object.outline !== null)
-      ? PolyLine.fromPartial(object.outline)
-      : undefined;
-    message.holes = object.holes?.map((e) => PolyLine.fromPartial(e)) || [];
-    return message;
+    const message = createBasePolygonWithHoles()
+    message.outline =
+      object.outline !== undefined && object.outline !== null
+        ? PolyLine.fromPartial(object.outline)
+        : undefined
+    message.holes = object.holes?.map((e) => PolyLine.fromPartial(e)) || []
+    return message
   },
-};
+}
 
 function createBasePolySet(): PolySet {
-  return { polygons: [] };
+  return { polygons: [] }
 }
 
 export const PolySet: MessageFns<PolySet> = {
-  encode(message: PolySet, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: PolySet,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     for (const v of message.polygons) {
-      PolygonWithHoles.encode(v!, writer.uint32(10).fork()).join();
+      PolygonWithHoles.encode(v!, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): PolySet {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBasePolySet();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBasePolySet()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.polygons.push(PolygonWithHoles.decode(reader, reader.uint32()));
-          continue;
+          message.polygons.push(
+            PolygonWithHoles.decode(reader, reader.uint32()),
+          )
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): PolySet {
@@ -2572,26 +2740,27 @@ export const PolySet: MessageFns<PolySet> = {
       polygons: globalThis.Array.isArray(object?.polygons)
         ? object.polygons.map((e: any) => PolygonWithHoles.fromJSON(e))
         : [],
-    };
+    }
   },
 
   toJSON(message: PolySet): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.polygons?.length) {
-      obj.polygons = message.polygons.map((e) => PolygonWithHoles.toJSON(e));
+      obj.polygons = message.polygons.map((e) => PolygonWithHoles.toJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<PolySet>): PolySet {
-    return PolySet.fromPartial(base ?? {});
+    return PolySet.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<PolySet>): PolySet {
-    const message = createBasePolySet();
-    message.polygons = object.polygons?.map((e) => PolygonWithHoles.fromPartial(e)) || [];
-    return message;
+    const message = createBasePolySet()
+    message.polygons =
+      object.polygons?.map((e) => PolygonWithHoles.fromPartial(e)) || []
+    return message
   },
-};
+}
 
 function createBaseTextAttributes(): TextAttributes {
   return {
@@ -2609,182 +2778,186 @@ function createBaseTextAttributes(): TextAttributes {
     multiline: false,
     keepUpright: false,
     size: undefined,
-  };
+  }
 }
 
 export const TextAttributes: MessageFns<TextAttributes> = {
-  encode(message: TextAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: TextAttributes,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.fontName !== "") {
-      writer.uint32(10).string(message.fontName);
+      writer.uint32(10).string(message.fontName)
     }
     if (message.horizontalAlignment !== 0) {
-      writer.uint32(16).int32(message.horizontalAlignment);
+      writer.uint32(16).int32(message.horizontalAlignment)
     }
     if (message.verticalAlignment !== 0) {
-      writer.uint32(24).int32(message.verticalAlignment);
+      writer.uint32(24).int32(message.verticalAlignment)
     }
     if (message.angle !== undefined) {
-      Angle.encode(message.angle, writer.uint32(34).fork()).join();
+      Angle.encode(message.angle, writer.uint32(34).fork()).join()
     }
     if (message.lineSpacing !== 0) {
-      writer.uint32(41).double(message.lineSpacing);
+      writer.uint32(41).double(message.lineSpacing)
     }
     if (message.strokeWidth !== undefined) {
-      Distance.encode(message.strokeWidth, writer.uint32(50).fork()).join();
+      Distance.encode(message.strokeWidth, writer.uint32(50).fork()).join()
     }
     if (message.italic !== false) {
-      writer.uint32(56).bool(message.italic);
+      writer.uint32(56).bool(message.italic)
     }
     if (message.bold !== false) {
-      writer.uint32(64).bool(message.bold);
+      writer.uint32(64).bool(message.bold)
     }
     if (message.underlined !== false) {
-      writer.uint32(72).bool(message.underlined);
+      writer.uint32(72).bool(message.underlined)
     }
     if (message.visible !== false) {
-      writer.uint32(80).bool(message.visible);
+      writer.uint32(80).bool(message.visible)
     }
     if (message.mirrored !== false) {
-      writer.uint32(88).bool(message.mirrored);
+      writer.uint32(88).bool(message.mirrored)
     }
     if (message.multiline !== false) {
-      writer.uint32(96).bool(message.multiline);
+      writer.uint32(96).bool(message.multiline)
     }
     if (message.keepUpright !== false) {
-      writer.uint32(104).bool(message.keepUpright);
+      writer.uint32(104).bool(message.keepUpright)
     }
     if (message.size !== undefined) {
-      Vector2.encode(message.size, writer.uint32(114).fork()).join();
+      Vector2.encode(message.size, writer.uint32(114).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): TextAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTextAttributes();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseTextAttributes()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.fontName = reader.string();
-          continue;
+          message.fontName = reader.string()
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.horizontalAlignment = reader.int32() as any;
-          continue;
+          message.horizontalAlignment = reader.int32() as any
+          continue
         }
         case 3: {
           if (tag !== 24) {
-            break;
+            break
           }
 
-          message.verticalAlignment = reader.int32() as any;
-          continue;
+          message.verticalAlignment = reader.int32() as any
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.angle = Angle.decode(reader, reader.uint32());
-          continue;
+          message.angle = Angle.decode(reader, reader.uint32())
+          continue
         }
         case 5: {
           if (tag !== 41) {
-            break;
+            break
           }
 
-          message.lineSpacing = reader.double();
-          continue;
+          message.lineSpacing = reader.double()
+          continue
         }
         case 6: {
           if (tag !== 50) {
-            break;
+            break
           }
 
-          message.strokeWidth = Distance.decode(reader, reader.uint32());
-          continue;
+          message.strokeWidth = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 7: {
           if (tag !== 56) {
-            break;
+            break
           }
 
-          message.italic = reader.bool();
-          continue;
+          message.italic = reader.bool()
+          continue
         }
         case 8: {
           if (tag !== 64) {
-            break;
+            break
           }
 
-          message.bold = reader.bool();
-          continue;
+          message.bold = reader.bool()
+          continue
         }
         case 9: {
           if (tag !== 72) {
-            break;
+            break
           }
 
-          message.underlined = reader.bool();
-          continue;
+          message.underlined = reader.bool()
+          continue
         }
         case 10: {
           if (tag !== 80) {
-            break;
+            break
           }
 
-          message.visible = reader.bool();
-          continue;
+          message.visible = reader.bool()
+          continue
         }
         case 11: {
           if (tag !== 88) {
-            break;
+            break
           }
 
-          message.mirrored = reader.bool();
-          continue;
+          message.mirrored = reader.bool()
+          continue
         }
         case 12: {
           if (tag !== 96) {
-            break;
+            break
           }
 
-          message.multiline = reader.bool();
-          continue;
+          message.multiline = reader.bool()
+          continue
         }
         case 13: {
           if (tag !== 104) {
-            break;
+            break
           }
 
-          message.keepUpright = reader.bool();
-          continue;
+          message.keepUpright = reader.bool()
+          continue
         }
         case 14: {
           if (tag !== 114) {
-            break;
+            break
           }
 
-          message.size = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.size = Vector2.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): TextAttributes {
@@ -2792,295 +2965,333 @@ export const TextAttributes: MessageFns<TextAttributes> = {
       fontName: isSet(object.fontName)
         ? globalThis.String(object.fontName)
         : isSet(object.font_name)
-        ? globalThis.String(object.font_name)
-        : "",
+          ? globalThis.String(object.font_name)
+          : "",
       horizontalAlignment: isSet(object.horizontalAlignment)
         ? horizontalAlignmentFromJSON(object.horizontalAlignment)
         : isSet(object.horizontal_alignment)
-        ? horizontalAlignmentFromJSON(object.horizontal_alignment)
-        : 0,
+          ? horizontalAlignmentFromJSON(object.horizontal_alignment)
+          : 0,
       verticalAlignment: isSet(object.verticalAlignment)
         ? verticalAlignmentFromJSON(object.verticalAlignment)
         : isSet(object.vertical_alignment)
-        ? verticalAlignmentFromJSON(object.vertical_alignment)
-        : 0,
+          ? verticalAlignmentFromJSON(object.vertical_alignment)
+          : 0,
       angle: isSet(object.angle) ? Angle.fromJSON(object.angle) : undefined,
       lineSpacing: isSet(object.lineSpacing)
         ? globalThis.Number(object.lineSpacing)
         : isSet(object.line_spacing)
-        ? globalThis.Number(object.line_spacing)
-        : 0,
+          ? globalThis.Number(object.line_spacing)
+          : 0,
       strokeWidth: isSet(object.strokeWidth)
         ? Distance.fromJSON(object.strokeWidth)
         : isSet(object.stroke_width)
-        ? Distance.fromJSON(object.stroke_width)
-        : undefined,
+          ? Distance.fromJSON(object.stroke_width)
+          : undefined,
       italic: isSet(object.italic) ? globalThis.Boolean(object.italic) : false,
       bold: isSet(object.bold) ? globalThis.Boolean(object.bold) : false,
-      underlined: isSet(object.underlined) ? globalThis.Boolean(object.underlined) : false,
-      visible: isSet(object.visible) ? globalThis.Boolean(object.visible) : false,
-      mirrored: isSet(object.mirrored) ? globalThis.Boolean(object.mirrored) : false,
-      multiline: isSet(object.multiline) ? globalThis.Boolean(object.multiline) : false,
+      underlined: isSet(object.underlined)
+        ? globalThis.Boolean(object.underlined)
+        : false,
+      visible: isSet(object.visible)
+        ? globalThis.Boolean(object.visible)
+        : false,
+      mirrored: isSet(object.mirrored)
+        ? globalThis.Boolean(object.mirrored)
+        : false,
+      multiline: isSet(object.multiline)
+        ? globalThis.Boolean(object.multiline)
+        : false,
       keepUpright: isSet(object.keepUpright)
         ? globalThis.Boolean(object.keepUpright)
         : isSet(object.keep_upright)
-        ? globalThis.Boolean(object.keep_upright)
-        : false,
+          ? globalThis.Boolean(object.keep_upright)
+          : false,
       size: isSet(object.size) ? Vector2.fromJSON(object.size) : undefined,
-    };
+    }
   },
 
   toJSON(message: TextAttributes): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.fontName !== "") {
-      obj.fontName = message.fontName;
+      obj.fontName = message.fontName
     }
     if (message.horizontalAlignment !== 0) {
-      obj.horizontalAlignment = horizontalAlignmentToJSON(message.horizontalAlignment);
+      obj.horizontalAlignment = horizontalAlignmentToJSON(
+        message.horizontalAlignment,
+      )
     }
     if (message.verticalAlignment !== 0) {
-      obj.verticalAlignment = verticalAlignmentToJSON(message.verticalAlignment);
+      obj.verticalAlignment = verticalAlignmentToJSON(message.verticalAlignment)
     }
     if (message.angle !== undefined) {
-      obj.angle = Angle.toJSON(message.angle);
+      obj.angle = Angle.toJSON(message.angle)
     }
     if (message.lineSpacing !== 0) {
-      obj.lineSpacing = message.lineSpacing;
+      obj.lineSpacing = message.lineSpacing
     }
     if (message.strokeWidth !== undefined) {
-      obj.strokeWidth = Distance.toJSON(message.strokeWidth);
+      obj.strokeWidth = Distance.toJSON(message.strokeWidth)
     }
     if (message.italic !== false) {
-      obj.italic = message.italic;
+      obj.italic = message.italic
     }
     if (message.bold !== false) {
-      obj.bold = message.bold;
+      obj.bold = message.bold
     }
     if (message.underlined !== false) {
-      obj.underlined = message.underlined;
+      obj.underlined = message.underlined
     }
     if (message.visible !== false) {
-      obj.visible = message.visible;
+      obj.visible = message.visible
     }
     if (message.mirrored !== false) {
-      obj.mirrored = message.mirrored;
+      obj.mirrored = message.mirrored
     }
     if (message.multiline !== false) {
-      obj.multiline = message.multiline;
+      obj.multiline = message.multiline
     }
     if (message.keepUpright !== false) {
-      obj.keepUpright = message.keepUpright;
+      obj.keepUpright = message.keepUpright
     }
     if (message.size !== undefined) {
-      obj.size = Vector2.toJSON(message.size);
+      obj.size = Vector2.toJSON(message.size)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<TextAttributes>): TextAttributes {
-    return TextAttributes.fromPartial(base ?? {});
+    return TextAttributes.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<TextAttributes>): TextAttributes {
-    const message = createBaseTextAttributes();
-    message.fontName = object.fontName ?? "";
-    message.horizontalAlignment = object.horizontalAlignment ?? 0;
-    message.verticalAlignment = object.verticalAlignment ?? 0;
-    message.angle = (object.angle !== undefined && object.angle !== null) ? Angle.fromPartial(object.angle) : undefined;
-    message.lineSpacing = object.lineSpacing ?? 0;
-    message.strokeWidth = (object.strokeWidth !== undefined && object.strokeWidth !== null)
-      ? Distance.fromPartial(object.strokeWidth)
-      : undefined;
-    message.italic = object.italic ?? false;
-    message.bold = object.bold ?? false;
-    message.underlined = object.underlined ?? false;
-    message.visible = object.visible ?? false;
-    message.mirrored = object.mirrored ?? false;
-    message.multiline = object.multiline ?? false;
-    message.keepUpright = object.keepUpright ?? false;
-    message.size = (object.size !== undefined && object.size !== null) ? Vector2.fromPartial(object.size) : undefined;
-    return message;
+    const message = createBaseTextAttributes()
+    message.fontName = object.fontName ?? ""
+    message.horizontalAlignment = object.horizontalAlignment ?? 0
+    message.verticalAlignment = object.verticalAlignment ?? 0
+    message.angle =
+      object.angle !== undefined && object.angle !== null
+        ? Angle.fromPartial(object.angle)
+        : undefined
+    message.lineSpacing = object.lineSpacing ?? 0
+    message.strokeWidth =
+      object.strokeWidth !== undefined && object.strokeWidth !== null
+        ? Distance.fromPartial(object.strokeWidth)
+        : undefined
+    message.italic = object.italic ?? false
+    message.bold = object.bold ?? false
+    message.underlined = object.underlined ?? false
+    message.visible = object.visible ?? false
+    message.mirrored = object.mirrored ?? false
+    message.multiline = object.multiline ?? false
+    message.keepUpright = object.keepUpright ?? false
+    message.size =
+      object.size !== undefined && object.size !== null
+        ? Vector2.fromPartial(object.size)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseText(): Text {
-  return { position: undefined, attributes: undefined, text: "", hyperlink: "" };
+  return { position: undefined, attributes: undefined, text: "", hyperlink: "" }
 }
 
 export const Text: MessageFns<Text> = {
-  encode(message: Text, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: Text,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.position !== undefined) {
-      Vector2.encode(message.position, writer.uint32(18).fork()).join();
+      Vector2.encode(message.position, writer.uint32(18).fork()).join()
     }
     if (message.attributes !== undefined) {
-      TextAttributes.encode(message.attributes, writer.uint32(26).fork()).join();
+      TextAttributes.encode(message.attributes, writer.uint32(26).fork()).join()
     }
     if (message.text !== "") {
-      writer.uint32(42).string(message.text);
+      writer.uint32(42).string(message.text)
     }
     if (message.hyperlink !== "") {
-      writer.uint32(50).string(message.hyperlink);
+      writer.uint32(50).string(message.hyperlink)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): Text {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseText();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseText()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.position = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.position = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.attributes = TextAttributes.decode(reader, reader.uint32());
-          continue;
+          message.attributes = TextAttributes.decode(reader, reader.uint32())
+          continue
         }
         case 5: {
           if (tag !== 42) {
-            break;
+            break
           }
 
-          message.text = reader.string();
-          continue;
+          message.text = reader.string()
+          continue
         }
         case 6: {
           if (tag !== 50) {
-            break;
+            break
           }
 
-          message.hyperlink = reader.string();
-          continue;
+          message.hyperlink = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): Text {
     return {
-      position: isSet(object.position) ? Vector2.fromJSON(object.position) : undefined,
-      attributes: isSet(object.attributes) ? TextAttributes.fromJSON(object.attributes) : undefined,
+      position: isSet(object.position)
+        ? Vector2.fromJSON(object.position)
+        : undefined,
+      attributes: isSet(object.attributes)
+        ? TextAttributes.fromJSON(object.attributes)
+        : undefined,
       text: isSet(object.text) ? globalThis.String(object.text) : "",
-      hyperlink: isSet(object.hyperlink) ? globalThis.String(object.hyperlink) : "",
-    };
+      hyperlink: isSet(object.hyperlink)
+        ? globalThis.String(object.hyperlink)
+        : "",
+    }
   },
 
   toJSON(message: Text): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.position !== undefined) {
-      obj.position = Vector2.toJSON(message.position);
+      obj.position = Vector2.toJSON(message.position)
     }
     if (message.attributes !== undefined) {
-      obj.attributes = TextAttributes.toJSON(message.attributes);
+      obj.attributes = TextAttributes.toJSON(message.attributes)
     }
     if (message.text !== "") {
-      obj.text = message.text;
+      obj.text = message.text
     }
     if (message.hyperlink !== "") {
-      obj.hyperlink = message.hyperlink;
+      obj.hyperlink = message.hyperlink
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<Text>): Text {
-    return Text.fromPartial(base ?? {});
+    return Text.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<Text>): Text {
-    const message = createBaseText();
-    message.position = (object.position !== undefined && object.position !== null)
-      ? Vector2.fromPartial(object.position)
-      : undefined;
-    message.attributes = (object.attributes !== undefined && object.attributes !== null)
-      ? TextAttributes.fromPartial(object.attributes)
-      : undefined;
-    message.text = object.text ?? "";
-    message.hyperlink = object.hyperlink ?? "";
-    return message;
+    const message = createBaseText()
+    message.position =
+      object.position !== undefined && object.position !== null
+        ? Vector2.fromPartial(object.position)
+        : undefined
+    message.attributes =
+      object.attributes !== undefined && object.attributes !== null
+        ? TextAttributes.fromPartial(object.attributes)
+        : undefined
+    message.text = object.text ?? ""
+    message.hyperlink = object.hyperlink ?? ""
+    return message
   },
-};
+}
 
 function createBaseTextBox(): TextBox {
-  return { topLeft: undefined, bottomRight: undefined, attributes: undefined, text: "" };
+  return {
+    topLeft: undefined,
+    bottomRight: undefined,
+    attributes: undefined,
+    text: "",
+  }
 }
 
 export const TextBox: MessageFns<TextBox> = {
-  encode(message: TextBox, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: TextBox,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.topLeft !== undefined) {
-      Vector2.encode(message.topLeft, writer.uint32(18).fork()).join();
+      Vector2.encode(message.topLeft, writer.uint32(18).fork()).join()
     }
     if (message.bottomRight !== undefined) {
-      Vector2.encode(message.bottomRight, writer.uint32(26).fork()).join();
+      Vector2.encode(message.bottomRight, writer.uint32(26).fork()).join()
     }
     if (message.attributes !== undefined) {
-      TextAttributes.encode(message.attributes, writer.uint32(34).fork()).join();
+      TextAttributes.encode(message.attributes, writer.uint32(34).fork()).join()
     }
     if (message.text !== "") {
-      writer.uint32(50).string(message.text);
+      writer.uint32(50).string(message.text)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): TextBox {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTextBox();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseTextBox()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.topLeft = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.topLeft = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.bottomRight = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.bottomRight = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.attributes = TextAttributes.decode(reader, reader.uint32());
-          continue;
+          message.attributes = TextAttributes.decode(reader, reader.uint32())
+          continue
         }
         case 6: {
           if (tag !== 50) {
-            break;
+            break
           }
 
-          message.text = reader.string();
-          continue;
+          message.text = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): TextBox {
@@ -3088,110 +3299,119 @@ export const TextBox: MessageFns<TextBox> = {
       topLeft: isSet(object.topLeft)
         ? Vector2.fromJSON(object.topLeft)
         : isSet(object.top_left)
-        ? Vector2.fromJSON(object.top_left)
-        : undefined,
+          ? Vector2.fromJSON(object.top_left)
+          : undefined,
       bottomRight: isSet(object.bottomRight)
         ? Vector2.fromJSON(object.bottomRight)
         : isSet(object.bottom_right)
-        ? Vector2.fromJSON(object.bottom_right)
+          ? Vector2.fromJSON(object.bottom_right)
+          : undefined,
+      attributes: isSet(object.attributes)
+        ? TextAttributes.fromJSON(object.attributes)
         : undefined,
-      attributes: isSet(object.attributes) ? TextAttributes.fromJSON(object.attributes) : undefined,
       text: isSet(object.text) ? globalThis.String(object.text) : "",
-    };
+    }
   },
 
   toJSON(message: TextBox): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.topLeft !== undefined) {
-      obj.topLeft = Vector2.toJSON(message.topLeft);
+      obj.topLeft = Vector2.toJSON(message.topLeft)
     }
     if (message.bottomRight !== undefined) {
-      obj.bottomRight = Vector2.toJSON(message.bottomRight);
+      obj.bottomRight = Vector2.toJSON(message.bottomRight)
     }
     if (message.attributes !== undefined) {
-      obj.attributes = TextAttributes.toJSON(message.attributes);
+      obj.attributes = TextAttributes.toJSON(message.attributes)
     }
     if (message.text !== "") {
-      obj.text = message.text;
+      obj.text = message.text
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<TextBox>): TextBox {
-    return TextBox.fromPartial(base ?? {});
+    return TextBox.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<TextBox>): TextBox {
-    const message = createBaseTextBox();
-    message.topLeft = (object.topLeft !== undefined && object.topLeft !== null)
-      ? Vector2.fromPartial(object.topLeft)
-      : undefined;
-    message.bottomRight = (object.bottomRight !== undefined && object.bottomRight !== null)
-      ? Vector2.fromPartial(object.bottomRight)
-      : undefined;
-    message.attributes = (object.attributes !== undefined && object.attributes !== null)
-      ? TextAttributes.fromPartial(object.attributes)
-      : undefined;
-    message.text = object.text ?? "";
-    return message;
+    const message = createBaseTextBox()
+    message.topLeft =
+      object.topLeft !== undefined && object.topLeft !== null
+        ? Vector2.fromPartial(object.topLeft)
+        : undefined
+    message.bottomRight =
+      object.bottomRight !== undefined && object.bottomRight !== null
+        ? Vector2.fromPartial(object.bottomRight)
+        : undefined
+    message.attributes =
+      object.attributes !== undefined && object.attributes !== null
+        ? TextAttributes.fromPartial(object.attributes)
+        : undefined
+    message.text = object.text ?? ""
+    return message
   },
-};
+}
 
 function createBaseStrokeAttributes(): StrokeAttributes {
-  return { width: undefined, style: 0, color: undefined };
+  return { width: undefined, style: 0, color: undefined }
 }
 
 export const StrokeAttributes: MessageFns<StrokeAttributes> = {
-  encode(message: StrokeAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: StrokeAttributes,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.width !== undefined) {
-      Distance.encode(message.width, writer.uint32(10).fork()).join();
+      Distance.encode(message.width, writer.uint32(10).fork()).join()
     }
     if (message.style !== 0) {
-      writer.uint32(16).int32(message.style);
+      writer.uint32(16).int32(message.style)
     }
     if (message.color !== undefined) {
-      Color.encode(message.color, writer.uint32(26).fork()).join();
+      Color.encode(message.color, writer.uint32(26).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): StrokeAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseStrokeAttributes();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseStrokeAttributes()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.width = Distance.decode(reader, reader.uint32());
-          continue;
+          message.width = Distance.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 16) {
-            break;
+            break
           }
 
-          message.style = reader.int32() as any;
-          continue;
+          message.style = reader.int32() as any
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.color = Color.decode(reader, reader.uint32());
-          continue;
+          message.color = Color.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): StrokeAttributes {
@@ -3199,82 +3419,93 @@ export const StrokeAttributes: MessageFns<StrokeAttributes> = {
       width: isSet(object.width) ? Distance.fromJSON(object.width) : undefined,
       style: isSet(object.style) ? strokeLineStyleFromJSON(object.style) : 0,
       color: isSet(object.color) ? Color.fromJSON(object.color) : undefined,
-    };
+    }
   },
 
   toJSON(message: StrokeAttributes): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.width !== undefined) {
-      obj.width = Distance.toJSON(message.width);
+      obj.width = Distance.toJSON(message.width)
     }
     if (message.style !== 0) {
-      obj.style = strokeLineStyleToJSON(message.style);
+      obj.style = strokeLineStyleToJSON(message.style)
     }
     if (message.color !== undefined) {
-      obj.color = Color.toJSON(message.color);
+      obj.color = Color.toJSON(message.color)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<StrokeAttributes>): StrokeAttributes {
-    return StrokeAttributes.fromPartial(base ?? {});
+    return StrokeAttributes.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<StrokeAttributes>): StrokeAttributes {
-    const message = createBaseStrokeAttributes();
-    message.width = (object.width !== undefined && object.width !== null)
-      ? Distance.fromPartial(object.width)
-      : undefined;
-    message.style = object.style ?? 0;
-    message.color = (object.color !== undefined && object.color !== null) ? Color.fromPartial(object.color) : undefined;
-    return message;
+    const message = createBaseStrokeAttributes()
+    message.width =
+      object.width !== undefined && object.width !== null
+        ? Distance.fromPartial(object.width)
+        : undefined
+    message.style = object.style ?? 0
+    message.color =
+      object.color !== undefined && object.color !== null
+        ? Color.fromPartial(object.color)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseGraphicFillAttributes(): GraphicFillAttributes {
-  return { fillType: 0, color: undefined };
+  return { fillType: 0, color: undefined }
 }
 
 export const GraphicFillAttributes: MessageFns<GraphicFillAttributes> = {
-  encode(message: GraphicFillAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GraphicFillAttributes,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.fillType !== 0) {
-      writer.uint32(8).int32(message.fillType);
+      writer.uint32(8).int32(message.fillType)
     }
     if (message.color !== undefined) {
-      Color.encode(message.color, writer.uint32(18).fork()).join();
+      Color.encode(message.color, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): GraphicFillAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGraphicFillAttributes();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): GraphicFillAttributes {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGraphicFillAttributes()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.fillType = reader.int32() as any;
-          continue;
+          message.fillType = reader.int32() as any
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.color = Color.decode(reader, reader.uint32());
-          continue;
+          message.color = Color.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GraphicFillAttributes {
@@ -3282,358 +3513,413 @@ export const GraphicFillAttributes: MessageFns<GraphicFillAttributes> = {
       fillType: isSet(object.fillType)
         ? graphicFillTypeFromJSON(object.fillType)
         : isSet(object.fill_type)
-        ? graphicFillTypeFromJSON(object.fill_type)
-        : 0,
+          ? graphicFillTypeFromJSON(object.fill_type)
+          : 0,
       color: isSet(object.color) ? Color.fromJSON(object.color) : undefined,
-    };
+    }
   },
 
   toJSON(message: GraphicFillAttributes): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.fillType !== 0) {
-      obj.fillType = graphicFillTypeToJSON(message.fillType);
+      obj.fillType = graphicFillTypeToJSON(message.fillType)
     }
     if (message.color !== undefined) {
-      obj.color = Color.toJSON(message.color);
+      obj.color = Color.toJSON(message.color)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GraphicFillAttributes>): GraphicFillAttributes {
-    return GraphicFillAttributes.fromPartial(base ?? {});
+    return GraphicFillAttributes.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<GraphicFillAttributes>): GraphicFillAttributes {
-    const message = createBaseGraphicFillAttributes();
-    message.fillType = object.fillType ?? 0;
-    message.color = (object.color !== undefined && object.color !== null) ? Color.fromPartial(object.color) : undefined;
-    return message;
+  fromPartial(
+    object: DeepPartial<GraphicFillAttributes>,
+  ): GraphicFillAttributes {
+    const message = createBaseGraphicFillAttributes()
+    message.fillType = object.fillType ?? 0
+    message.color =
+      object.color !== undefined && object.color !== null
+        ? Color.fromPartial(object.color)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseGraphicAttributes(): GraphicAttributes {
-  return { stroke: undefined, fill: undefined };
+  return { stroke: undefined, fill: undefined }
 }
 
 export const GraphicAttributes: MessageFns<GraphicAttributes> = {
-  encode(message: GraphicAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GraphicAttributes,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.stroke !== undefined) {
-      StrokeAttributes.encode(message.stroke, writer.uint32(10).fork()).join();
+      StrokeAttributes.encode(message.stroke, writer.uint32(10).fork()).join()
     }
     if (message.fill !== undefined) {
-      GraphicFillAttributes.encode(message.fill, writer.uint32(18).fork()).join();
+      GraphicFillAttributes.encode(
+        message.fill,
+        writer.uint32(18).fork(),
+      ).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): GraphicAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGraphicAttributes();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGraphicAttributes()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.stroke = StrokeAttributes.decode(reader, reader.uint32());
-          continue;
+          message.stroke = StrokeAttributes.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.fill = GraphicFillAttributes.decode(reader, reader.uint32());
-          continue;
+          message.fill = GraphicFillAttributes.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GraphicAttributes {
     return {
-      stroke: isSet(object.stroke) ? StrokeAttributes.fromJSON(object.stroke) : undefined,
-      fill: isSet(object.fill) ? GraphicFillAttributes.fromJSON(object.fill) : undefined,
-    };
+      stroke: isSet(object.stroke)
+        ? StrokeAttributes.fromJSON(object.stroke)
+        : undefined,
+      fill: isSet(object.fill)
+        ? GraphicFillAttributes.fromJSON(object.fill)
+        : undefined,
+    }
   },
 
   toJSON(message: GraphicAttributes): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.stroke !== undefined) {
-      obj.stroke = StrokeAttributes.toJSON(message.stroke);
+      obj.stroke = StrokeAttributes.toJSON(message.stroke)
     }
     if (message.fill !== undefined) {
-      obj.fill = GraphicFillAttributes.toJSON(message.fill);
+      obj.fill = GraphicFillAttributes.toJSON(message.fill)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GraphicAttributes>): GraphicAttributes {
-    return GraphicAttributes.fromPartial(base ?? {});
+    return GraphicAttributes.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GraphicAttributes>): GraphicAttributes {
-    const message = createBaseGraphicAttributes();
-    message.stroke = (object.stroke !== undefined && object.stroke !== null)
-      ? StrokeAttributes.fromPartial(object.stroke)
-      : undefined;
-    message.fill = (object.fill !== undefined && object.fill !== null)
-      ? GraphicFillAttributes.fromPartial(object.fill)
-      : undefined;
-    return message;
+    const message = createBaseGraphicAttributes()
+    message.stroke =
+      object.stroke !== undefined && object.stroke !== null
+        ? StrokeAttributes.fromPartial(object.stroke)
+        : undefined
+    message.fill =
+      object.fill !== undefined && object.fill !== null
+        ? GraphicFillAttributes.fromPartial(object.fill)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseGraphicSegmentAttributes(): GraphicSegmentAttributes {
-  return { start: undefined, end: undefined };
+  return { start: undefined, end: undefined }
 }
 
 export const GraphicSegmentAttributes: MessageFns<GraphicSegmentAttributes> = {
-  encode(message: GraphicSegmentAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GraphicSegmentAttributes,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.start !== undefined) {
-      Vector2.encode(message.start, writer.uint32(10).fork()).join();
+      Vector2.encode(message.start, writer.uint32(10).fork()).join()
     }
     if (message.end !== undefined) {
-      Vector2.encode(message.end, writer.uint32(18).fork()).join();
+      Vector2.encode(message.end, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): GraphicSegmentAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGraphicSegmentAttributes();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): GraphicSegmentAttributes {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGraphicSegmentAttributes()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.start = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.start = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.end = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.end = Vector2.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GraphicSegmentAttributes {
     return {
       start: isSet(object.start) ? Vector2.fromJSON(object.start) : undefined,
       end: isSet(object.end) ? Vector2.fromJSON(object.end) : undefined,
-    };
+    }
   },
 
   toJSON(message: GraphicSegmentAttributes): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.start !== undefined) {
-      obj.start = Vector2.toJSON(message.start);
+      obj.start = Vector2.toJSON(message.start)
     }
     if (message.end !== undefined) {
-      obj.end = Vector2.toJSON(message.end);
+      obj.end = Vector2.toJSON(message.end)
     }
-    return obj;
+    return obj
   },
 
-  create(base?: DeepPartial<GraphicSegmentAttributes>): GraphicSegmentAttributes {
-    return GraphicSegmentAttributes.fromPartial(base ?? {});
+  create(
+    base?: DeepPartial<GraphicSegmentAttributes>,
+  ): GraphicSegmentAttributes {
+    return GraphicSegmentAttributes.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<GraphicSegmentAttributes>): GraphicSegmentAttributes {
-    const message = createBaseGraphicSegmentAttributes();
-    message.start = (object.start !== undefined && object.start !== null)
-      ? Vector2.fromPartial(object.start)
-      : undefined;
-    message.end = (object.end !== undefined && object.end !== null) ? Vector2.fromPartial(object.end) : undefined;
-    return message;
+  fromPartial(
+    object: DeepPartial<GraphicSegmentAttributes>,
+  ): GraphicSegmentAttributes {
+    const message = createBaseGraphicSegmentAttributes()
+    message.start =
+      object.start !== undefined && object.start !== null
+        ? Vector2.fromPartial(object.start)
+        : undefined
+    message.end =
+      object.end !== undefined && object.end !== null
+        ? Vector2.fromPartial(object.end)
+        : undefined
+    return message
   },
-};
-
-function createBaseGraphicRectangleAttributes(): GraphicRectangleAttributes {
-  return { topLeft: undefined, bottomRight: undefined, cornerRadius: undefined };
 }
 
-export const GraphicRectangleAttributes: MessageFns<GraphicRectangleAttributes> = {
-  encode(message: GraphicRectangleAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
-    if (message.topLeft !== undefined) {
-      Vector2.encode(message.topLeft, writer.uint32(10).fork()).join();
-    }
-    if (message.bottomRight !== undefined) {
-      Vector2.encode(message.bottomRight, writer.uint32(18).fork()).join();
-    }
-    if (message.cornerRadius !== undefined) {
-      Distance.encode(message.cornerRadius, writer.uint32(26).fork()).join();
-    }
-    return writer;
-  },
+function createBaseGraphicRectangleAttributes(): GraphicRectangleAttributes {
+  return { topLeft: undefined, bottomRight: undefined, cornerRadius: undefined }
+}
 
-  decode(input: BinaryReader | Uint8Array, length?: number): GraphicRectangleAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGraphicRectangleAttributes();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1: {
-          if (tag !== 10) {
-            break;
-          }
-
-          message.topLeft = Vector2.decode(reader, reader.uint32());
-          continue;
-        }
-        case 2: {
-          if (tag !== 18) {
-            break;
-          }
-
-          message.bottomRight = Vector2.decode(reader, reader.uint32());
-          continue;
-        }
-        case 3: {
-          if (tag !== 26) {
-            break;
-          }
-
-          message.cornerRadius = Distance.decode(reader, reader.uint32());
-          continue;
-        }
+export const GraphicRectangleAttributes: MessageFns<GraphicRectangleAttributes> =
+  {
+    encode(
+      message: GraphicRectangleAttributes,
+      writer: BinaryWriter = new BinaryWriter(),
+    ): BinaryWriter {
+      if (message.topLeft !== undefined) {
+        Vector2.encode(message.topLeft, writer.uint32(10).fork()).join()
       }
-      if ((tag & 7) === 4 || tag === 0) {
-        break;
+      if (message.bottomRight !== undefined) {
+        Vector2.encode(message.bottomRight, writer.uint32(18).fork()).join()
       }
-      reader.skip(tag & 7);
-    }
-    return message;
-  },
+      if (message.cornerRadius !== undefined) {
+        Distance.encode(message.cornerRadius, writer.uint32(26).fork()).join()
+      }
+      return writer
+    },
 
-  fromJSON(object: any): GraphicRectangleAttributes {
-    return {
-      topLeft: isSet(object.topLeft)
-        ? Vector2.fromJSON(object.topLeft)
-        : isSet(object.top_left)
-        ? Vector2.fromJSON(object.top_left)
-        : undefined,
-      bottomRight: isSet(object.bottomRight)
-        ? Vector2.fromJSON(object.bottomRight)
-        : isSet(object.bottom_right)
-        ? Vector2.fromJSON(object.bottom_right)
-        : undefined,
-      cornerRadius: isSet(object.cornerRadius)
-        ? Distance.fromJSON(object.cornerRadius)
-        : isSet(object.corner_radius)
-        ? Distance.fromJSON(object.corner_radius)
-        : undefined,
-    };
-  },
+    decode(
+      input: BinaryReader | Uint8Array,
+      length?: number,
+    ): GraphicRectangleAttributes {
+      const reader =
+        input instanceof BinaryReader ? input : new BinaryReader(input)
+      const end = length === undefined ? reader.len : reader.pos + length
+      const message = createBaseGraphicRectangleAttributes()
+      while (reader.pos < end) {
+        const tag = reader.uint32()
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 10) {
+              break
+            }
 
-  toJSON(message: GraphicRectangleAttributes): unknown {
-    const obj: any = {};
-    if (message.topLeft !== undefined) {
-      obj.topLeft = Vector2.toJSON(message.topLeft);
-    }
-    if (message.bottomRight !== undefined) {
-      obj.bottomRight = Vector2.toJSON(message.bottomRight);
-    }
-    if (message.cornerRadius !== undefined) {
-      obj.cornerRadius = Distance.toJSON(message.cornerRadius);
-    }
-    return obj;
-  },
+            message.topLeft = Vector2.decode(reader, reader.uint32())
+            continue
+          }
+          case 2: {
+            if (tag !== 18) {
+              break
+            }
 
-  create(base?: DeepPartial<GraphicRectangleAttributes>): GraphicRectangleAttributes {
-    return GraphicRectangleAttributes.fromPartial(base ?? {});
-  },
-  fromPartial(object: DeepPartial<GraphicRectangleAttributes>): GraphicRectangleAttributes {
-    const message = createBaseGraphicRectangleAttributes();
-    message.topLeft = (object.topLeft !== undefined && object.topLeft !== null)
-      ? Vector2.fromPartial(object.topLeft)
-      : undefined;
-    message.bottomRight = (object.bottomRight !== undefined && object.bottomRight !== null)
-      ? Vector2.fromPartial(object.bottomRight)
-      : undefined;
-    message.cornerRadius = (object.cornerRadius !== undefined && object.cornerRadius !== null)
-      ? Distance.fromPartial(object.cornerRadius)
-      : undefined;
-    return message;
-  },
-};
+            message.bottomRight = Vector2.decode(reader, reader.uint32())
+            continue
+          }
+          case 3: {
+            if (tag !== 26) {
+              break
+            }
+
+            message.cornerRadius = Distance.decode(reader, reader.uint32())
+            continue
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break
+        }
+        reader.skip(tag & 7)
+      }
+      return message
+    },
+
+    fromJSON(object: any): GraphicRectangleAttributes {
+      return {
+        topLeft: isSet(object.topLeft)
+          ? Vector2.fromJSON(object.topLeft)
+          : isSet(object.top_left)
+            ? Vector2.fromJSON(object.top_left)
+            : undefined,
+        bottomRight: isSet(object.bottomRight)
+          ? Vector2.fromJSON(object.bottomRight)
+          : isSet(object.bottom_right)
+            ? Vector2.fromJSON(object.bottom_right)
+            : undefined,
+        cornerRadius: isSet(object.cornerRadius)
+          ? Distance.fromJSON(object.cornerRadius)
+          : isSet(object.corner_radius)
+            ? Distance.fromJSON(object.corner_radius)
+            : undefined,
+      }
+    },
+
+    toJSON(message: GraphicRectangleAttributes): unknown {
+      const obj: any = {}
+      if (message.topLeft !== undefined) {
+        obj.topLeft = Vector2.toJSON(message.topLeft)
+      }
+      if (message.bottomRight !== undefined) {
+        obj.bottomRight = Vector2.toJSON(message.bottomRight)
+      }
+      if (message.cornerRadius !== undefined) {
+        obj.cornerRadius = Distance.toJSON(message.cornerRadius)
+      }
+      return obj
+    },
+
+    create(
+      base?: DeepPartial<GraphicRectangleAttributes>,
+    ): GraphicRectangleAttributes {
+      return GraphicRectangleAttributes.fromPartial(base ?? {})
+    },
+    fromPartial(
+      object: DeepPartial<GraphicRectangleAttributes>,
+    ): GraphicRectangleAttributes {
+      const message = createBaseGraphicRectangleAttributes()
+      message.topLeft =
+        object.topLeft !== undefined && object.topLeft !== null
+          ? Vector2.fromPartial(object.topLeft)
+          : undefined
+      message.bottomRight =
+        object.bottomRight !== undefined && object.bottomRight !== null
+          ? Vector2.fromPartial(object.bottomRight)
+          : undefined
+      message.cornerRadius =
+        object.cornerRadius !== undefined && object.cornerRadius !== null
+          ? Distance.fromPartial(object.cornerRadius)
+          : undefined
+      return message
+    },
+  }
 
 function createBaseGraphicArcAttributes(): GraphicArcAttributes {
-  return { start: undefined, mid: undefined, end: undefined };
+  return { start: undefined, mid: undefined, end: undefined }
 }
 
 export const GraphicArcAttributes: MessageFns<GraphicArcAttributes> = {
-  encode(message: GraphicArcAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GraphicArcAttributes,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.start !== undefined) {
-      Vector2.encode(message.start, writer.uint32(10).fork()).join();
+      Vector2.encode(message.start, writer.uint32(10).fork()).join()
     }
     if (message.mid !== undefined) {
-      Vector2.encode(message.mid, writer.uint32(18).fork()).join();
+      Vector2.encode(message.mid, writer.uint32(18).fork()).join()
     }
     if (message.end !== undefined) {
-      Vector2.encode(message.end, writer.uint32(26).fork()).join();
+      Vector2.encode(message.end, writer.uint32(26).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): GraphicArcAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGraphicArcAttributes();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): GraphicArcAttributes {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGraphicArcAttributes()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.start = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.start = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.mid = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.mid = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.end = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.end = Vector2.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GraphicArcAttributes {
@@ -3641,234 +3927,278 @@ export const GraphicArcAttributes: MessageFns<GraphicArcAttributes> = {
       start: isSet(object.start) ? Vector2.fromJSON(object.start) : undefined,
       mid: isSet(object.mid) ? Vector2.fromJSON(object.mid) : undefined,
       end: isSet(object.end) ? Vector2.fromJSON(object.end) : undefined,
-    };
+    }
   },
 
   toJSON(message: GraphicArcAttributes): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.start !== undefined) {
-      obj.start = Vector2.toJSON(message.start);
+      obj.start = Vector2.toJSON(message.start)
     }
     if (message.mid !== undefined) {
-      obj.mid = Vector2.toJSON(message.mid);
+      obj.mid = Vector2.toJSON(message.mid)
     }
     if (message.end !== undefined) {
-      obj.end = Vector2.toJSON(message.end);
+      obj.end = Vector2.toJSON(message.end)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GraphicArcAttributes>): GraphicArcAttributes {
-    return GraphicArcAttributes.fromPartial(base ?? {});
+    return GraphicArcAttributes.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GraphicArcAttributes>): GraphicArcAttributes {
-    const message = createBaseGraphicArcAttributes();
-    message.start = (object.start !== undefined && object.start !== null)
-      ? Vector2.fromPartial(object.start)
-      : undefined;
-    message.mid = (object.mid !== undefined && object.mid !== null) ? Vector2.fromPartial(object.mid) : undefined;
-    message.end = (object.end !== undefined && object.end !== null) ? Vector2.fromPartial(object.end) : undefined;
-    return message;
+    const message = createBaseGraphicArcAttributes()
+    message.start =
+      object.start !== undefined && object.start !== null
+        ? Vector2.fromPartial(object.start)
+        : undefined
+    message.mid =
+      object.mid !== undefined && object.mid !== null
+        ? Vector2.fromPartial(object.mid)
+        : undefined
+    message.end =
+      object.end !== undefined && object.end !== null
+        ? Vector2.fromPartial(object.end)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseGraphicCircleAttributes(): GraphicCircleAttributes {
-  return { center: undefined, radiusPoint: undefined };
+  return { center: undefined, radiusPoint: undefined }
 }
 
 export const GraphicCircleAttributes: MessageFns<GraphicCircleAttributes> = {
-  encode(message: GraphicCircleAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GraphicCircleAttributes,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.center !== undefined) {
-      Vector2.encode(message.center, writer.uint32(10).fork()).join();
+      Vector2.encode(message.center, writer.uint32(10).fork()).join()
     }
     if (message.radiusPoint !== undefined) {
-      Vector2.encode(message.radiusPoint, writer.uint32(18).fork()).join();
+      Vector2.encode(message.radiusPoint, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): GraphicCircleAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGraphicCircleAttributes();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): GraphicCircleAttributes {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGraphicCircleAttributes()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.center = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.center = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.radiusPoint = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.radiusPoint = Vector2.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GraphicCircleAttributes {
     return {
-      center: isSet(object.center) ? Vector2.fromJSON(object.center) : undefined,
+      center: isSet(object.center)
+        ? Vector2.fromJSON(object.center)
+        : undefined,
       radiusPoint: isSet(object.radiusPoint)
         ? Vector2.fromJSON(object.radiusPoint)
         : isSet(object.radius_point)
-        ? Vector2.fromJSON(object.radius_point)
-        : undefined,
-    };
+          ? Vector2.fromJSON(object.radius_point)
+          : undefined,
+    }
   },
 
   toJSON(message: GraphicCircleAttributes): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.center !== undefined) {
-      obj.center = Vector2.toJSON(message.center);
+      obj.center = Vector2.toJSON(message.center)
     }
     if (message.radiusPoint !== undefined) {
-      obj.radiusPoint = Vector2.toJSON(message.radiusPoint);
+      obj.radiusPoint = Vector2.toJSON(message.radiusPoint)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GraphicCircleAttributes>): GraphicCircleAttributes {
-    return GraphicCircleAttributes.fromPartial(base ?? {});
+    return GraphicCircleAttributes.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<GraphicCircleAttributes>): GraphicCircleAttributes {
-    const message = createBaseGraphicCircleAttributes();
-    message.center = (object.center !== undefined && object.center !== null)
-      ? Vector2.fromPartial(object.center)
-      : undefined;
-    message.radiusPoint = (object.radiusPoint !== undefined && object.radiusPoint !== null)
-      ? Vector2.fromPartial(object.radiusPoint)
-      : undefined;
-    return message;
+  fromPartial(
+    object: DeepPartial<GraphicCircleAttributes>,
+  ): GraphicCircleAttributes {
+    const message = createBaseGraphicCircleAttributes()
+    message.center =
+      object.center !== undefined && object.center !== null
+        ? Vector2.fromPartial(object.center)
+        : undefined
+    message.radiusPoint =
+      object.radiusPoint !== undefined && object.radiusPoint !== null
+        ? Vector2.fromPartial(object.radiusPoint)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseGraphicBezierAttributes(): GraphicBezierAttributes {
-  return { start: undefined, control1: undefined, control2: undefined, end: undefined };
+  return {
+    start: undefined,
+    control1: undefined,
+    control2: undefined,
+    end: undefined,
+  }
 }
 
 export const GraphicBezierAttributes: MessageFns<GraphicBezierAttributes> = {
-  encode(message: GraphicBezierAttributes, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GraphicBezierAttributes,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.start !== undefined) {
-      Vector2.encode(message.start, writer.uint32(10).fork()).join();
+      Vector2.encode(message.start, writer.uint32(10).fork()).join()
     }
     if (message.control1 !== undefined) {
-      Vector2.encode(message.control1, writer.uint32(18).fork()).join();
+      Vector2.encode(message.control1, writer.uint32(18).fork()).join()
     }
     if (message.control2 !== undefined) {
-      Vector2.encode(message.control2, writer.uint32(26).fork()).join();
+      Vector2.encode(message.control2, writer.uint32(26).fork()).join()
     }
     if (message.end !== undefined) {
-      Vector2.encode(message.end, writer.uint32(34).fork()).join();
+      Vector2.encode(message.end, writer.uint32(34).fork()).join()
     }
-    return writer;
+    return writer
   },
 
-  decode(input: BinaryReader | Uint8Array, length?: number): GraphicBezierAttributes {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGraphicBezierAttributes();
+  decode(
+    input: BinaryReader | Uint8Array,
+    length?: number,
+  ): GraphicBezierAttributes {
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGraphicBezierAttributes()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.start = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.start = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.control1 = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.control1 = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.control2 = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.control2 = Vector2.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.end = Vector2.decode(reader, reader.uint32());
-          continue;
+          message.end = Vector2.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GraphicBezierAttributes {
     return {
       start: isSet(object.start) ? Vector2.fromJSON(object.start) : undefined,
-      control1: isSet(object.control1) ? Vector2.fromJSON(object.control1) : undefined,
-      control2: isSet(object.control2) ? Vector2.fromJSON(object.control2) : undefined,
+      control1: isSet(object.control1)
+        ? Vector2.fromJSON(object.control1)
+        : undefined,
+      control2: isSet(object.control2)
+        ? Vector2.fromJSON(object.control2)
+        : undefined,
       end: isSet(object.end) ? Vector2.fromJSON(object.end) : undefined,
-    };
+    }
   },
 
   toJSON(message: GraphicBezierAttributes): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.start !== undefined) {
-      obj.start = Vector2.toJSON(message.start);
+      obj.start = Vector2.toJSON(message.start)
     }
     if (message.control1 !== undefined) {
-      obj.control1 = Vector2.toJSON(message.control1);
+      obj.control1 = Vector2.toJSON(message.control1)
     }
     if (message.control2 !== undefined) {
-      obj.control2 = Vector2.toJSON(message.control2);
+      obj.control2 = Vector2.toJSON(message.control2)
     }
     if (message.end !== undefined) {
-      obj.end = Vector2.toJSON(message.end);
+      obj.end = Vector2.toJSON(message.end)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GraphicBezierAttributes>): GraphicBezierAttributes {
-    return GraphicBezierAttributes.fromPartial(base ?? {});
+    return GraphicBezierAttributes.fromPartial(base ?? {})
   },
-  fromPartial(object: DeepPartial<GraphicBezierAttributes>): GraphicBezierAttributes {
-    const message = createBaseGraphicBezierAttributes();
-    message.start = (object.start !== undefined && object.start !== null)
-      ? Vector2.fromPartial(object.start)
-      : undefined;
-    message.control1 = (object.control1 !== undefined && object.control1 !== null)
-      ? Vector2.fromPartial(object.control1)
-      : undefined;
-    message.control2 = (object.control2 !== undefined && object.control2 !== null)
-      ? Vector2.fromPartial(object.control2)
-      : undefined;
-    message.end = (object.end !== undefined && object.end !== null) ? Vector2.fromPartial(object.end) : undefined;
-    return message;
+  fromPartial(
+    object: DeepPartial<GraphicBezierAttributes>,
+  ): GraphicBezierAttributes {
+    const message = createBaseGraphicBezierAttributes()
+    message.start =
+      object.start !== undefined && object.start !== null
+        ? Vector2.fromPartial(object.start)
+        : undefined
+    message.control1 =
+      object.control1 !== undefined && object.control1 !== null
+        ? Vector2.fromPartial(object.control1)
+        : undefined
+    message.control2 =
+      object.control2 !== undefined && object.control2 !== null
+        ? Vector2.fromPartial(object.control2)
+        : undefined
+    message.end =
+      object.end !== undefined && object.end !== null
+        ? Vector2.fromPartial(object.end)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseGraphicShape(): GraphicShape {
   return {
@@ -3879,234 +4209,293 @@ function createBaseGraphicShape(): GraphicShape {
     circle: undefined,
     polygon: undefined,
     bezier: undefined,
-  };
+  }
 }
 
 export const GraphicShape: MessageFns<GraphicShape> = {
-  encode(message: GraphicShape, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: GraphicShape,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.attributes !== undefined) {
-      GraphicAttributes.encode(message.attributes, writer.uint32(26).fork()).join();
+      GraphicAttributes.encode(
+        message.attributes,
+        writer.uint32(26).fork(),
+      ).join()
     }
     if (message.segment !== undefined) {
-      GraphicSegmentAttributes.encode(message.segment, writer.uint32(34).fork()).join();
+      GraphicSegmentAttributes.encode(
+        message.segment,
+        writer.uint32(34).fork(),
+      ).join()
     }
     if (message.rectangle !== undefined) {
-      GraphicRectangleAttributes.encode(message.rectangle, writer.uint32(42).fork()).join();
+      GraphicRectangleAttributes.encode(
+        message.rectangle,
+        writer.uint32(42).fork(),
+      ).join()
     }
     if (message.arc !== undefined) {
-      GraphicArcAttributes.encode(message.arc, writer.uint32(50).fork()).join();
+      GraphicArcAttributes.encode(message.arc, writer.uint32(50).fork()).join()
     }
     if (message.circle !== undefined) {
-      GraphicCircleAttributes.encode(message.circle, writer.uint32(58).fork()).join();
+      GraphicCircleAttributes.encode(
+        message.circle,
+        writer.uint32(58).fork(),
+      ).join()
     }
     if (message.polygon !== undefined) {
-      PolySet.encode(message.polygon, writer.uint32(66).fork()).join();
+      PolySet.encode(message.polygon, writer.uint32(66).fork()).join()
     }
     if (message.bezier !== undefined) {
-      GraphicBezierAttributes.encode(message.bezier, writer.uint32(74).fork()).join();
+      GraphicBezierAttributes.encode(
+        message.bezier,
+        writer.uint32(74).fork(),
+      ).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): GraphicShape {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseGraphicShape();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseGraphicShape()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.attributes = GraphicAttributes.decode(reader, reader.uint32());
-          continue;
+          message.attributes = GraphicAttributes.decode(reader, reader.uint32())
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.segment = GraphicSegmentAttributes.decode(reader, reader.uint32());
-          continue;
+          message.segment = GraphicSegmentAttributes.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 5: {
           if (tag !== 42) {
-            break;
+            break
           }
 
-          message.rectangle = GraphicRectangleAttributes.decode(reader, reader.uint32());
-          continue;
+          message.rectangle = GraphicRectangleAttributes.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 6: {
           if (tag !== 50) {
-            break;
+            break
           }
 
-          message.arc = GraphicArcAttributes.decode(reader, reader.uint32());
-          continue;
+          message.arc = GraphicArcAttributes.decode(reader, reader.uint32())
+          continue
         }
         case 7: {
           if (tag !== 58) {
-            break;
+            break
           }
 
-          message.circle = GraphicCircleAttributes.decode(reader, reader.uint32());
-          continue;
+          message.circle = GraphicCircleAttributes.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
         case 8: {
           if (tag !== 66) {
-            break;
+            break
           }
 
-          message.polygon = PolySet.decode(reader, reader.uint32());
-          continue;
+          message.polygon = PolySet.decode(reader, reader.uint32())
+          continue
         }
         case 9: {
           if (tag !== 74) {
-            break;
+            break
           }
 
-          message.bezier = GraphicBezierAttributes.decode(reader, reader.uint32());
-          continue;
+          message.bezier = GraphicBezierAttributes.decode(
+            reader,
+            reader.uint32(),
+          )
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): GraphicShape {
     return {
-      attributes: isSet(object.attributes) ? GraphicAttributes.fromJSON(object.attributes) : undefined,
-      segment: isSet(object.segment) ? GraphicSegmentAttributes.fromJSON(object.segment) : undefined,
-      rectangle: isSet(object.rectangle) ? GraphicRectangleAttributes.fromJSON(object.rectangle) : undefined,
-      arc: isSet(object.arc) ? GraphicArcAttributes.fromJSON(object.arc) : undefined,
-      circle: isSet(object.circle) ? GraphicCircleAttributes.fromJSON(object.circle) : undefined,
-      polygon: isSet(object.polygon) ? PolySet.fromJSON(object.polygon) : undefined,
-      bezier: isSet(object.bezier) ? GraphicBezierAttributes.fromJSON(object.bezier) : undefined,
-    };
+      attributes: isSet(object.attributes)
+        ? GraphicAttributes.fromJSON(object.attributes)
+        : undefined,
+      segment: isSet(object.segment)
+        ? GraphicSegmentAttributes.fromJSON(object.segment)
+        : undefined,
+      rectangle: isSet(object.rectangle)
+        ? GraphicRectangleAttributes.fromJSON(object.rectangle)
+        : undefined,
+      arc: isSet(object.arc)
+        ? GraphicArcAttributes.fromJSON(object.arc)
+        : undefined,
+      circle: isSet(object.circle)
+        ? GraphicCircleAttributes.fromJSON(object.circle)
+        : undefined,
+      polygon: isSet(object.polygon)
+        ? PolySet.fromJSON(object.polygon)
+        : undefined,
+      bezier: isSet(object.bezier)
+        ? GraphicBezierAttributes.fromJSON(object.bezier)
+        : undefined,
+    }
   },
 
   toJSON(message: GraphicShape): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.attributes !== undefined) {
-      obj.attributes = GraphicAttributes.toJSON(message.attributes);
+      obj.attributes = GraphicAttributes.toJSON(message.attributes)
     }
     if (message.segment !== undefined) {
-      obj.segment = GraphicSegmentAttributes.toJSON(message.segment);
+      obj.segment = GraphicSegmentAttributes.toJSON(message.segment)
     }
     if (message.rectangle !== undefined) {
-      obj.rectangle = GraphicRectangleAttributes.toJSON(message.rectangle);
+      obj.rectangle = GraphicRectangleAttributes.toJSON(message.rectangle)
     }
     if (message.arc !== undefined) {
-      obj.arc = GraphicArcAttributes.toJSON(message.arc);
+      obj.arc = GraphicArcAttributes.toJSON(message.arc)
     }
     if (message.circle !== undefined) {
-      obj.circle = GraphicCircleAttributes.toJSON(message.circle);
+      obj.circle = GraphicCircleAttributes.toJSON(message.circle)
     }
     if (message.polygon !== undefined) {
-      obj.polygon = PolySet.toJSON(message.polygon);
+      obj.polygon = PolySet.toJSON(message.polygon)
     }
     if (message.bezier !== undefined) {
-      obj.bezier = GraphicBezierAttributes.toJSON(message.bezier);
+      obj.bezier = GraphicBezierAttributes.toJSON(message.bezier)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<GraphicShape>): GraphicShape {
-    return GraphicShape.fromPartial(base ?? {});
+    return GraphicShape.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<GraphicShape>): GraphicShape {
-    const message = createBaseGraphicShape();
-    message.attributes = (object.attributes !== undefined && object.attributes !== null)
-      ? GraphicAttributes.fromPartial(object.attributes)
-      : undefined;
-    message.segment = (object.segment !== undefined && object.segment !== null)
-      ? GraphicSegmentAttributes.fromPartial(object.segment)
-      : undefined;
-    message.rectangle = (object.rectangle !== undefined && object.rectangle !== null)
-      ? GraphicRectangleAttributes.fromPartial(object.rectangle)
-      : undefined;
-    message.arc = (object.arc !== undefined && object.arc !== null)
-      ? GraphicArcAttributes.fromPartial(object.arc)
-      : undefined;
-    message.circle = (object.circle !== undefined && object.circle !== null)
-      ? GraphicCircleAttributes.fromPartial(object.circle)
-      : undefined;
-    message.polygon = (object.polygon !== undefined && object.polygon !== null)
-      ? PolySet.fromPartial(object.polygon)
-      : undefined;
-    message.bezier = (object.bezier !== undefined && object.bezier !== null)
-      ? GraphicBezierAttributes.fromPartial(object.bezier)
-      : undefined;
-    return message;
+    const message = createBaseGraphicShape()
+    message.attributes =
+      object.attributes !== undefined && object.attributes !== null
+        ? GraphicAttributes.fromPartial(object.attributes)
+        : undefined
+    message.segment =
+      object.segment !== undefined && object.segment !== null
+        ? GraphicSegmentAttributes.fromPartial(object.segment)
+        : undefined
+    message.rectangle =
+      object.rectangle !== undefined && object.rectangle !== null
+        ? GraphicRectangleAttributes.fromPartial(object.rectangle)
+        : undefined
+    message.arc =
+      object.arc !== undefined && object.arc !== null
+        ? GraphicArcAttributes.fromPartial(object.arc)
+        : undefined
+    message.circle =
+      object.circle !== undefined && object.circle !== null
+        ? GraphicCircleAttributes.fromPartial(object.circle)
+        : undefined
+    message.polygon =
+      object.polygon !== undefined && object.polygon !== null
+        ? PolySet.fromPartial(object.polygon)
+        : undefined
+    message.bezier =
+      object.bezier !== undefined && object.bezier !== null
+        ? GraphicBezierAttributes.fromPartial(object.bezier)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseCompoundShape(): CompoundShape {
-  return { shapes: [] };
+  return { shapes: [] }
 }
 
 export const CompoundShape: MessageFns<CompoundShape> = {
-  encode(message: CompoundShape, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: CompoundShape,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     for (const v of message.shapes) {
-      GraphicShape.encode(v!, writer.uint32(10).fork()).join();
+      GraphicShape.encode(v!, writer.uint32(10).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): CompoundShape {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseCompoundShape();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseCompoundShape()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.shapes.push(GraphicShape.decode(reader, reader.uint32()));
-          continue;
+          message.shapes.push(GraphicShape.decode(reader, reader.uint32()))
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): CompoundShape {
     return {
-      shapes: globalThis.Array.isArray(object?.shapes) ? object.shapes.map((e: any) => GraphicShape.fromJSON(e)) : [],
-    };
+      shapes: globalThis.Array.isArray(object?.shapes)
+        ? object.shapes.map((e: any) => GraphicShape.fromJSON(e))
+        : [],
+    }
   },
 
   toJSON(message: CompoundShape): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.shapes?.length) {
-      obj.shapes = message.shapes.map((e) => GraphicShape.toJSON(e));
+      obj.shapes = message.shapes.map((e) => GraphicShape.toJSON(e))
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<CompoundShape>): CompoundShape {
-    return CompoundShape.fromPartial(base ?? {});
+    return CompoundShape.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<CompoundShape>): CompoundShape {
-    const message = createBaseCompoundShape();
-    message.shapes = object.shapes?.map((e) => GraphicShape.fromPartial(e)) || [];
-    return message;
+    const message = createBaseCompoundShape()
+    message.shapes =
+      object.shapes?.map((e) => GraphicShape.fromPartial(e)) || []
+    return message
   },
-};
+}
 
 function createBaseTitleBlockInfo(): TitleBlockInfo {
   return {
@@ -4123,285 +4512,320 @@ function createBaseTitleBlockInfo(): TitleBlockInfo {
     comment7: "",
     comment8: "",
     comment9: "",
-  };
+  }
 }
 
 export const TitleBlockInfo: MessageFns<TitleBlockInfo> = {
-  encode(message: TitleBlockInfo, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: TitleBlockInfo,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.title !== "") {
-      writer.uint32(10).string(message.title);
+      writer.uint32(10).string(message.title)
     }
     if (message.date !== "") {
-      writer.uint32(18).string(message.date);
+      writer.uint32(18).string(message.date)
     }
     if (message.revision !== "") {
-      writer.uint32(26).string(message.revision);
+      writer.uint32(26).string(message.revision)
     }
     if (message.company !== "") {
-      writer.uint32(34).string(message.company);
+      writer.uint32(34).string(message.company)
     }
     if (message.comment1 !== "") {
-      writer.uint32(42).string(message.comment1);
+      writer.uint32(42).string(message.comment1)
     }
     if (message.comment2 !== "") {
-      writer.uint32(50).string(message.comment2);
+      writer.uint32(50).string(message.comment2)
     }
     if (message.comment3 !== "") {
-      writer.uint32(58).string(message.comment3);
+      writer.uint32(58).string(message.comment3)
     }
     if (message.comment4 !== "") {
-      writer.uint32(66).string(message.comment4);
+      writer.uint32(66).string(message.comment4)
     }
     if (message.comment5 !== "") {
-      writer.uint32(74).string(message.comment5);
+      writer.uint32(74).string(message.comment5)
     }
     if (message.comment6 !== "") {
-      writer.uint32(82).string(message.comment6);
+      writer.uint32(82).string(message.comment6)
     }
     if (message.comment7 !== "") {
-      writer.uint32(90).string(message.comment7);
+      writer.uint32(90).string(message.comment7)
     }
     if (message.comment8 !== "") {
-      writer.uint32(98).string(message.comment8);
+      writer.uint32(98).string(message.comment8)
     }
     if (message.comment9 !== "") {
-      writer.uint32(106).string(message.comment9);
+      writer.uint32(106).string(message.comment9)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): TitleBlockInfo {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseTitleBlockInfo();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseTitleBlockInfo()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.title = reader.string();
-          continue;
+          message.title = reader.string()
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.date = reader.string();
-          continue;
+          message.date = reader.string()
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.revision = reader.string();
-          continue;
+          message.revision = reader.string()
+          continue
         }
         case 4: {
           if (tag !== 34) {
-            break;
+            break
           }
 
-          message.company = reader.string();
-          continue;
+          message.company = reader.string()
+          continue
         }
         case 5: {
           if (tag !== 42) {
-            break;
+            break
           }
 
-          message.comment1 = reader.string();
-          continue;
+          message.comment1 = reader.string()
+          continue
         }
         case 6: {
           if (tag !== 50) {
-            break;
+            break
           }
 
-          message.comment2 = reader.string();
-          continue;
+          message.comment2 = reader.string()
+          continue
         }
         case 7: {
           if (tag !== 58) {
-            break;
+            break
           }
 
-          message.comment3 = reader.string();
-          continue;
+          message.comment3 = reader.string()
+          continue
         }
         case 8: {
           if (tag !== 66) {
-            break;
+            break
           }
 
-          message.comment4 = reader.string();
-          continue;
+          message.comment4 = reader.string()
+          continue
         }
         case 9: {
           if (tag !== 74) {
-            break;
+            break
           }
 
-          message.comment5 = reader.string();
-          continue;
+          message.comment5 = reader.string()
+          continue
         }
         case 10: {
           if (tag !== 82) {
-            break;
+            break
           }
 
-          message.comment6 = reader.string();
-          continue;
+          message.comment6 = reader.string()
+          continue
         }
         case 11: {
           if (tag !== 90) {
-            break;
+            break
           }
 
-          message.comment7 = reader.string();
-          continue;
+          message.comment7 = reader.string()
+          continue
         }
         case 12: {
           if (tag !== 98) {
-            break;
+            break
           }
 
-          message.comment8 = reader.string();
-          continue;
+          message.comment8 = reader.string()
+          continue
         }
         case 13: {
           if (tag !== 106) {
-            break;
+            break
           }
 
-          message.comment9 = reader.string();
-          continue;
+          message.comment9 = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): TitleBlockInfo {
     return {
       title: isSet(object.title) ? globalThis.String(object.title) : "",
       date: isSet(object.date) ? globalThis.String(object.date) : "",
-      revision: isSet(object.revision) ? globalThis.String(object.revision) : "",
+      revision: isSet(object.revision)
+        ? globalThis.String(object.revision)
+        : "",
       company: isSet(object.company) ? globalThis.String(object.company) : "",
-      comment1: isSet(object.comment1) ? globalThis.String(object.comment1) : "",
-      comment2: isSet(object.comment2) ? globalThis.String(object.comment2) : "",
-      comment3: isSet(object.comment3) ? globalThis.String(object.comment3) : "",
-      comment4: isSet(object.comment4) ? globalThis.String(object.comment4) : "",
-      comment5: isSet(object.comment5) ? globalThis.String(object.comment5) : "",
-      comment6: isSet(object.comment6) ? globalThis.String(object.comment6) : "",
-      comment7: isSet(object.comment7) ? globalThis.String(object.comment7) : "",
-      comment8: isSet(object.comment8) ? globalThis.String(object.comment8) : "",
-      comment9: isSet(object.comment9) ? globalThis.String(object.comment9) : "",
-    };
+      comment1: isSet(object.comment1)
+        ? globalThis.String(object.comment1)
+        : "",
+      comment2: isSet(object.comment2)
+        ? globalThis.String(object.comment2)
+        : "",
+      comment3: isSet(object.comment3)
+        ? globalThis.String(object.comment3)
+        : "",
+      comment4: isSet(object.comment4)
+        ? globalThis.String(object.comment4)
+        : "",
+      comment5: isSet(object.comment5)
+        ? globalThis.String(object.comment5)
+        : "",
+      comment6: isSet(object.comment6)
+        ? globalThis.String(object.comment6)
+        : "",
+      comment7: isSet(object.comment7)
+        ? globalThis.String(object.comment7)
+        : "",
+      comment8: isSet(object.comment8)
+        ? globalThis.String(object.comment8)
+        : "",
+      comment9: isSet(object.comment9)
+        ? globalThis.String(object.comment9)
+        : "",
+    }
   },
 
   toJSON(message: TitleBlockInfo): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.title !== "") {
-      obj.title = message.title;
+      obj.title = message.title
     }
     if (message.date !== "") {
-      obj.date = message.date;
+      obj.date = message.date
     }
     if (message.revision !== "") {
-      obj.revision = message.revision;
+      obj.revision = message.revision
     }
     if (message.company !== "") {
-      obj.company = message.company;
+      obj.company = message.company
     }
     if (message.comment1 !== "") {
-      obj.comment1 = message.comment1;
+      obj.comment1 = message.comment1
     }
     if (message.comment2 !== "") {
-      obj.comment2 = message.comment2;
+      obj.comment2 = message.comment2
     }
     if (message.comment3 !== "") {
-      obj.comment3 = message.comment3;
+      obj.comment3 = message.comment3
     }
     if (message.comment4 !== "") {
-      obj.comment4 = message.comment4;
+      obj.comment4 = message.comment4
     }
     if (message.comment5 !== "") {
-      obj.comment5 = message.comment5;
+      obj.comment5 = message.comment5
     }
     if (message.comment6 !== "") {
-      obj.comment6 = message.comment6;
+      obj.comment6 = message.comment6
     }
     if (message.comment7 !== "") {
-      obj.comment7 = message.comment7;
+      obj.comment7 = message.comment7
     }
     if (message.comment8 !== "") {
-      obj.comment8 = message.comment8;
+      obj.comment8 = message.comment8
     }
     if (message.comment9 !== "") {
-      obj.comment9 = message.comment9;
+      obj.comment9 = message.comment9
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<TitleBlockInfo>): TitleBlockInfo {
-    return TitleBlockInfo.fromPartial(base ?? {});
+    return TitleBlockInfo.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<TitleBlockInfo>): TitleBlockInfo {
-    const message = createBaseTitleBlockInfo();
-    message.title = object.title ?? "";
-    message.date = object.date ?? "";
-    message.revision = object.revision ?? "";
-    message.company = object.company ?? "";
-    message.comment1 = object.comment1 ?? "";
-    message.comment2 = object.comment2 ?? "";
-    message.comment3 = object.comment3 ?? "";
-    message.comment4 = object.comment4 ?? "";
-    message.comment5 = object.comment5 ?? "";
-    message.comment6 = object.comment6 ?? "";
-    message.comment7 = object.comment7 ?? "";
-    message.comment8 = object.comment8 ?? "";
-    message.comment9 = object.comment9 ?? "";
-    return message;
+    const message = createBaseTitleBlockInfo()
+    message.title = object.title ?? ""
+    message.date = object.date ?? ""
+    message.revision = object.revision ?? ""
+    message.company = object.company ?? ""
+    message.comment1 = object.comment1 ?? ""
+    message.comment2 = object.comment2 ?? ""
+    message.comment3 = object.comment3 ?? ""
+    message.comment4 = object.comment4 ?? ""
+    message.comment5 = object.comment5 ?? ""
+    message.comment6 = object.comment6 ?? ""
+    message.comment7 = object.comment7 ?? ""
+    message.comment8 = object.comment8 ?? ""
+    message.comment9 = object.comment9 ?? ""
+    return message
   },
-};
+}
 
-type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
+type Builtin =
+  | Date
+  | Function
+  | Uint8Array
+  | string
+  | number
+  | boolean
+  | undefined
 
-export type DeepPartial<T> = T extends Builtin ? T
-  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
-  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
-  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
-  : Partial<T>;
+export type DeepPartial<T> = T extends Builtin
+  ? T
+  : T extends globalThis.Array<infer U>
+    ? globalThis.Array<DeepPartial<U>>
+    : T extends ReadonlyArray<infer U>
+      ? ReadonlyArray<DeepPartial<U>>
+      : T extends {}
+        ? { [K in keyof T]?: DeepPartial<T[K]> }
+        : Partial<T>
 
 function longToNumber(int64: { toString(): string }): number {
-  const num = globalThis.Number(int64.toString());
+  const num = globalThis.Number(int64.toString())
   if (num > globalThis.Number.MAX_SAFE_INTEGER) {
-    throw new globalThis.Error("Value is larger than Number.MAX_SAFE_INTEGER");
+    throw new globalThis.Error("Value is larger than Number.MAX_SAFE_INTEGER")
   }
   if (num < globalThis.Number.MIN_SAFE_INTEGER) {
-    throw new globalThis.Error("Value is smaller than Number.MIN_SAFE_INTEGER");
+    throw new globalThis.Error("Value is smaller than Number.MIN_SAFE_INTEGER")
   }
-  return num;
+  return num
 }
 
 function isSet(value: any): boolean {
-  return value !== null && value !== undefined;
+  return value !== null && value !== undefined
 }
 
 export interface MessageFns<T> {
-  encode(message: T, writer?: BinaryWriter): BinaryWriter;
-  decode(input: BinaryReader | Uint8Array, length?: number): T;
-  fromJSON(object: any): T;
-  toJSON(message: T): unknown;
-  create(base?: DeepPartial<T>): T;
-  fromPartial(object: DeepPartial<T>): T;
+  encode(message: T, writer?: BinaryWriter): BinaryWriter
+  decode(input: BinaryReader | Uint8Array, length?: number): T
+  fromJSON(object: any): T
+  toJSON(message: T): unknown
+  create(base?: DeepPartial<T>): T
+  fromPartial(object: DeepPartial<T>): T
 }

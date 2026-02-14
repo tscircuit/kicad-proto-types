@@ -5,9 +5,9 @@
 // source: google/protobuf/field_mask.proto
 
 /* eslint-disable */
-import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
+import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire"
 
-export const protobufPackage = "google.protobuf";
+export const protobufPackage = "google.protobuf"
 
 /**
  * `FieldMask` represents a set of symbolic field paths, for example:
@@ -211,97 +211,113 @@ export const protobufPackage = "google.protobuf";
  */
 export interface FieldMask {
   /** The set of field mask paths. */
-  paths: string[];
+  paths: string[]
 }
 
 function createBaseFieldMask(): FieldMask {
-  return { paths: [] };
+  return { paths: [] }
 }
 
 export const FieldMask: MessageFns<FieldMask> & FieldMaskWrapperFns = {
-  encode(message: FieldMask, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: FieldMask,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     for (const v of message.paths) {
-      writer.uint32(10).string(v!);
+      writer.uint32(10).string(v!)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): FieldMask {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseFieldMask();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseFieldMask()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.paths.push(reader.string());
-          continue;
+          message.paths.push(reader.string())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): FieldMask {
     return {
-      paths: typeof object === "string"
-        ? object.split(",").filter(globalThis.Boolean)
-        : globalThis.Array.isArray(object?.paths)
-        ? object.paths.map(globalThis.String)
-        : [],
-    };
+      paths:
+        typeof object === "string"
+          ? object.split(",").filter(globalThis.Boolean)
+          : globalThis.Array.isArray(object?.paths)
+            ? object.paths.map(globalThis.String)
+            : [],
+    }
   },
 
   toJSON(message: FieldMask): string {
-    return message.paths.join(",");
+    return message.paths.join(",")
   },
 
   create(base?: DeepPartial<FieldMask>): FieldMask {
-    return FieldMask.fromPartial(base ?? {});
+    return FieldMask.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<FieldMask>): FieldMask {
-    const message = createBaseFieldMask();
-    message.paths = object.paths?.map((e) => e) || [];
-    return message;
+    const message = createBaseFieldMask()
+    message.paths = object.paths?.map((e) => e) || []
+    return message
   },
 
   wrap(paths: string[]): FieldMask {
-    const result = createBaseFieldMask();
-    result.paths = paths;
-    return result;
+    const result = createBaseFieldMask()
+    result.paths = paths
+    return result
   },
 
   unwrap(message: FieldMask): string[] {
-    return message.paths;
+    return message.paths
   },
-};
+}
 
-type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
+type Builtin =
+  | Date
+  | Function
+  | Uint8Array
+  | string
+  | number
+  | boolean
+  | undefined
 
-export type DeepPartial<T> = T extends Builtin ? T
-  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
-  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
-  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
-  : Partial<T>;
+export type DeepPartial<T> = T extends Builtin
+  ? T
+  : T extends globalThis.Array<infer U>
+    ? globalThis.Array<DeepPartial<U>>
+    : T extends ReadonlyArray<infer U>
+      ? ReadonlyArray<DeepPartial<U>>
+      : T extends {}
+        ? { [K in keyof T]?: DeepPartial<T[K]> }
+        : Partial<T>
 
 export interface MessageFns<T> {
-  encode(message: T, writer?: BinaryWriter): BinaryWriter;
-  decode(input: BinaryReader | Uint8Array, length?: number): T;
-  fromJSON(object: any): T;
-  toJSON(message: T): unknown;
-  create(base?: DeepPartial<T>): T;
-  fromPartial(object: DeepPartial<T>): T;
+  encode(message: T, writer?: BinaryWriter): BinaryWriter
+  decode(input: BinaryReader | Uint8Array, length?: number): T
+  fromJSON(object: any): T
+  toJSON(message: T): unknown
+  create(base?: DeepPartial<T>): T
+  fromPartial(object: DeepPartial<T>): T
 }
 
 export interface FieldMaskWrapperFns {
-  wrap(paths: string[]): FieldMask;
-  unwrap(message: FieldMask): string[];
+  wrap(paths: string[]): FieldMask
+  unwrap(message: FieldMask): string[]
 }

@@ -39,12 +39,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/0hmx/kicad-type-binding.git"
+    "url": "git+https://github.com/tscircuit/kicad-proto-types.git"
   },
   "bugs": {
-    "url": "https://github.com/0hmx/kicad-type-binding/issues"
+    "url": "https://github.com/KiCad/kicad-source-mirror/issues"
   },
-  "homepage": "https://github.com/0hmx/kicad-type-binding#readme",
+  "homepage": "https://github.com/tscircuit/kicad-proto-types#readme",
   "packageManager": "pnpm@10.24.0",
   "engines": {
     "node": ">=18.0.0"

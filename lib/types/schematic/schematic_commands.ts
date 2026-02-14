@@ -6,4 +6,4 @@
 
 /* eslint-disable */
 
-export const protobufPackage = "kiapi.schematic.types";
+export const protobufPackage = "kiapi.schematic.types"

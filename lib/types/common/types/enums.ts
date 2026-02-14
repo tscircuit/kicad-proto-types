@@ -6,7 +6,7 @@
 
 /* eslint-disable */
 
-export const protobufPackage = "kiapi.common.types";
+export const protobufPackage = "kiapi.common.types"
 
 /** The set of object types (from KICAD_T) that are exposed to the API. */
 export enum KiCadObjectType {
@@ -72,256 +72,256 @@ export function kiCadObjectTypeFromJSON(object: any): KiCadObjectType {
   switch (object) {
     case 0:
     case "KOT_UNKNOWN":
-      return KiCadObjectType.KOT_UNKNOWN;
+      return KiCadObjectType.KOT_UNKNOWN
     case 1:
     case "KOT_PCB_FOOTPRINT":
-      return KiCadObjectType.KOT_PCB_FOOTPRINT;
+      return KiCadObjectType.KOT_PCB_FOOTPRINT
     case 2:
     case "KOT_PCB_PAD":
-      return KiCadObjectType.KOT_PCB_PAD;
+      return KiCadObjectType.KOT_PCB_PAD
     case 3:
     case "KOT_PCB_SHAPE":
-      return KiCadObjectType.KOT_PCB_SHAPE;
+      return KiCadObjectType.KOT_PCB_SHAPE
     case 4:
     case "KOT_PCB_REFERENCE_IMAGE":
-      return KiCadObjectType.KOT_PCB_REFERENCE_IMAGE;
+      return KiCadObjectType.KOT_PCB_REFERENCE_IMAGE
     case 5:
     case "KOT_PCB_FIELD":
-      return KiCadObjectType.KOT_PCB_FIELD;
+      return KiCadObjectType.KOT_PCB_FIELD
     case 6:
     case "KOT_PCB_GENERATOR":
-      return KiCadObjectType.KOT_PCB_GENERATOR;
+      return KiCadObjectType.KOT_PCB_GENERATOR
     case 7:
     case "KOT_PCB_TEXT":
-      return KiCadObjectType.KOT_PCB_TEXT;
+      return KiCadObjectType.KOT_PCB_TEXT
     case 8:
     case "KOT_PCB_TEXTBOX":
-      return KiCadObjectType.KOT_PCB_TEXTBOX;
+      return KiCadObjectType.KOT_PCB_TEXTBOX
     case 9:
     case "KOT_PCB_TABLE":
-      return KiCadObjectType.KOT_PCB_TABLE;
+      return KiCadObjectType.KOT_PCB_TABLE
     case 10:
     case "KOT_PCB_TABLECELL":
-      return KiCadObjectType.KOT_PCB_TABLECELL;
+      return KiCadObjectType.KOT_PCB_TABLECELL
     case 11:
     case "KOT_PCB_TRACE":
-      return KiCadObjectType.KOT_PCB_TRACE;
+      return KiCadObjectType.KOT_PCB_TRACE
     case 12:
     case "KOT_PCB_VIA":
-      return KiCadObjectType.KOT_PCB_VIA;
+      return KiCadObjectType.KOT_PCB_VIA
     case 13:
     case "KOT_PCB_ARC":
-      return KiCadObjectType.KOT_PCB_ARC;
+      return KiCadObjectType.KOT_PCB_ARC
     case 14:
     case "KOT_PCB_MARKER":
-      return KiCadObjectType.KOT_PCB_MARKER;
+      return KiCadObjectType.KOT_PCB_MARKER
     case 15:
     case "KOT_PCB_DIMENSION":
-      return KiCadObjectType.KOT_PCB_DIMENSION;
+      return KiCadObjectType.KOT_PCB_DIMENSION
     case 16:
     case "KOT_PCB_ZONE":
-      return KiCadObjectType.KOT_PCB_ZONE;
+      return KiCadObjectType.KOT_PCB_ZONE
     case 17:
     case "KOT_PCB_GROUP":
-      return KiCadObjectType.KOT_PCB_GROUP;
+      return KiCadObjectType.KOT_PCB_GROUP
     case 18:
     case "KOT_SCH_MARKER":
-      return KiCadObjectType.KOT_SCH_MARKER;
+      return KiCadObjectType.KOT_SCH_MARKER
     case 19:
     case "KOT_SCH_JUNCTION":
-      return KiCadObjectType.KOT_SCH_JUNCTION;
+      return KiCadObjectType.KOT_SCH_JUNCTION
     case 20:
     case "KOT_SCH_NO_CONNECT":
-      return KiCadObjectType.KOT_SCH_NO_CONNECT;
+      return KiCadObjectType.KOT_SCH_NO_CONNECT
     case 21:
     case "KOT_SCH_BUS_WIRE_ENTRY":
-      return KiCadObjectType.KOT_SCH_BUS_WIRE_ENTRY;
+      return KiCadObjectType.KOT_SCH_BUS_WIRE_ENTRY
     case 22:
     case "KOT_SCH_BUS_BUS_ENTRY":
-      return KiCadObjectType.KOT_SCH_BUS_BUS_ENTRY;
+      return KiCadObjectType.KOT_SCH_BUS_BUS_ENTRY
     case 23:
     case "KOT_SCH_LINE":
-      return KiCadObjectType.KOT_SCH_LINE;
+      return KiCadObjectType.KOT_SCH_LINE
     case 24:
     case "KOT_SCH_SHAPE":
-      return KiCadObjectType.KOT_SCH_SHAPE;
+      return KiCadObjectType.KOT_SCH_SHAPE
     case 25:
     case "KOT_SCH_BITMAP":
-      return KiCadObjectType.KOT_SCH_BITMAP;
+      return KiCadObjectType.KOT_SCH_BITMAP
     case 26:
     case "KOT_SCH_TEXTBOX":
-      return KiCadObjectType.KOT_SCH_TEXTBOX;
+      return KiCadObjectType.KOT_SCH_TEXTBOX
     case 27:
     case "KOT_SCH_TEXT":
-      return KiCadObjectType.KOT_SCH_TEXT;
+      return KiCadObjectType.KOT_SCH_TEXT
     case 28:
     case "KOT_SCH_TABLE":
-      return KiCadObjectType.KOT_SCH_TABLE;
+      return KiCadObjectType.KOT_SCH_TABLE
     case 29:
     case "KOT_SCH_TABLECELL":
-      return KiCadObjectType.KOT_SCH_TABLECELL;
+      return KiCadObjectType.KOT_SCH_TABLECELL
     case 30:
     case "KOT_SCH_LABEL":
-      return KiCadObjectType.KOT_SCH_LABEL;
+      return KiCadObjectType.KOT_SCH_LABEL
     case 31:
     case "KOT_SCH_GLOBAL_LABEL":
-      return KiCadObjectType.KOT_SCH_GLOBAL_LABEL;
+      return KiCadObjectType.KOT_SCH_GLOBAL_LABEL
     case 32:
     case "KOT_SCH_HIER_LABEL":
-      return KiCadObjectType.KOT_SCH_HIER_LABEL;
+      return KiCadObjectType.KOT_SCH_HIER_LABEL
     case 33:
     case "KOT_SCH_DIRECTIVE_LABEL":
-      return KiCadObjectType.KOT_SCH_DIRECTIVE_LABEL;
+      return KiCadObjectType.KOT_SCH_DIRECTIVE_LABEL
     case 34:
     case "KOT_SCH_FIELD":
-      return KiCadObjectType.KOT_SCH_FIELD;
+      return KiCadObjectType.KOT_SCH_FIELD
     case 35:
     case "KOT_SCH_SYMBOL":
-      return KiCadObjectType.KOT_SCH_SYMBOL;
+      return KiCadObjectType.KOT_SCH_SYMBOL
     case 36:
     case "KOT_SCH_SHEET_PIN":
-      return KiCadObjectType.KOT_SCH_SHEET_PIN;
+      return KiCadObjectType.KOT_SCH_SHEET_PIN
     case 37:
     case "KOT_SCH_SHEET":
-      return KiCadObjectType.KOT_SCH_SHEET;
+      return KiCadObjectType.KOT_SCH_SHEET
     case 38:
     case "KOT_SCH_PIN":
-      return KiCadObjectType.KOT_SCH_PIN;
+      return KiCadObjectType.KOT_SCH_PIN
     case 39:
     case "KOT_LIB_SYMBOL":
-      return KiCadObjectType.KOT_LIB_SYMBOL;
+      return KiCadObjectType.KOT_LIB_SYMBOL
     case 45:
     case "KOT_WSG_LINE":
-      return KiCadObjectType.KOT_WSG_LINE;
+      return KiCadObjectType.KOT_WSG_LINE
     case 46:
     case "KOT_WSG_RECT":
-      return KiCadObjectType.KOT_WSG_RECT;
+      return KiCadObjectType.KOT_WSG_RECT
     case 47:
     case "KOT_WSG_POLY":
-      return KiCadObjectType.KOT_WSG_POLY;
+      return KiCadObjectType.KOT_WSG_POLY
     case 48:
     case "KOT_WSG_TEXT":
-      return KiCadObjectType.KOT_WSG_TEXT;
+      return KiCadObjectType.KOT_WSG_TEXT
     case 49:
     case "KOT_WSG_BITMAP":
-      return KiCadObjectType.KOT_WSG_BITMAP;
+      return KiCadObjectType.KOT_WSG_BITMAP
     case 50:
     case "KOT_WSG_PAGE":
-      return KiCadObjectType.KOT_WSG_PAGE;
+      return KiCadObjectType.KOT_WSG_PAGE
     case 51:
     case "KOT_SCH_GROUP":
-      return KiCadObjectType.KOT_SCH_GROUP;
+      return KiCadObjectType.KOT_SCH_GROUP
     case 52:
     case "KOT_PCB_BARCODE":
-      return KiCadObjectType.KOT_PCB_BARCODE;
+      return KiCadObjectType.KOT_PCB_BARCODE
     case -1:
     case "UNRECOGNIZED":
     default:
-      return KiCadObjectType.UNRECOGNIZED;
+      return KiCadObjectType.UNRECOGNIZED
   }
 }
 
 export function kiCadObjectTypeToJSON(object: KiCadObjectType): string {
   switch (object) {
     case KiCadObjectType.KOT_UNKNOWN:
-      return "KOT_UNKNOWN";
+      return "KOT_UNKNOWN"
     case KiCadObjectType.KOT_PCB_FOOTPRINT:
-      return "KOT_PCB_FOOTPRINT";
+      return "KOT_PCB_FOOTPRINT"
     case KiCadObjectType.KOT_PCB_PAD:
-      return "KOT_PCB_PAD";
+      return "KOT_PCB_PAD"
     case KiCadObjectType.KOT_PCB_SHAPE:
-      return "KOT_PCB_SHAPE";
+      return "KOT_PCB_SHAPE"
     case KiCadObjectType.KOT_PCB_REFERENCE_IMAGE:
-      return "KOT_PCB_REFERENCE_IMAGE";
+      return "KOT_PCB_REFERENCE_IMAGE"
     case KiCadObjectType.KOT_PCB_FIELD:
-      return "KOT_PCB_FIELD";
+      return "KOT_PCB_FIELD"
     case KiCadObjectType.KOT_PCB_GENERATOR:
-      return "KOT_PCB_GENERATOR";
+      return "KOT_PCB_GENERATOR"
     case KiCadObjectType.KOT_PCB_TEXT:
-      return "KOT_PCB_TEXT";
+      return "KOT_PCB_TEXT"
     case KiCadObjectType.KOT_PCB_TEXTBOX:
-      return "KOT_PCB_TEXTBOX";
+      return "KOT_PCB_TEXTBOX"
     case KiCadObjectType.KOT_PCB_TABLE:
-      return "KOT_PCB_TABLE";
+      return "KOT_PCB_TABLE"
     case KiCadObjectType.KOT_PCB_TABLECELL:
-      return "KOT_PCB_TABLECELL";
+      return "KOT_PCB_TABLECELL"
     case KiCadObjectType.KOT_PCB_TRACE:
-      return "KOT_PCB_TRACE";
+      return "KOT_PCB_TRACE"
     case KiCadObjectType.KOT_PCB_VIA:
-      return "KOT_PCB_VIA";
+      return "KOT_PCB_VIA"
     case KiCadObjectType.KOT_PCB_ARC:
-      return "KOT_PCB_ARC";
+      return "KOT_PCB_ARC"
     case KiCadObjectType.KOT_PCB_MARKER:
-      return "KOT_PCB_MARKER";
+      return "KOT_PCB_MARKER"
     case KiCadObjectType.KOT_PCB_DIMENSION:
-      return "KOT_PCB_DIMENSION";
+      return "KOT_PCB_DIMENSION"
     case KiCadObjectType.KOT_PCB_ZONE:
-      return "KOT_PCB_ZONE";
+      return "KOT_PCB_ZONE"
     case KiCadObjectType.KOT_PCB_GROUP:
-      return "KOT_PCB_GROUP";
+      return "KOT_PCB_GROUP"
     case KiCadObjectType.KOT_SCH_MARKER:
-      return "KOT_SCH_MARKER";
+      return "KOT_SCH_MARKER"
     case KiCadObjectType.KOT_SCH_JUNCTION:
-      return "KOT_SCH_JUNCTION";
+      return "KOT_SCH_JUNCTION"
     case KiCadObjectType.KOT_SCH_NO_CONNECT:
-      return "KOT_SCH_NO_CONNECT";
+      return "KOT_SCH_NO_CONNECT"
     case KiCadObjectType.KOT_SCH_BUS_WIRE_ENTRY:
-      return "KOT_SCH_BUS_WIRE_ENTRY";
+      return "KOT_SCH_BUS_WIRE_ENTRY"
     case KiCadObjectType.KOT_SCH_BUS_BUS_ENTRY:
-      return "KOT_SCH_BUS_BUS_ENTRY";
+      return "KOT_SCH_BUS_BUS_ENTRY"
     case KiCadObjectType.KOT_SCH_LINE:
-      return "KOT_SCH_LINE";
+      return "KOT_SCH_LINE"
     case KiCadObjectType.KOT_SCH_SHAPE:
-      return "KOT_SCH_SHAPE";
+      return "KOT_SCH_SHAPE"
     case KiCadObjectType.KOT_SCH_BITMAP:
-      return "KOT_SCH_BITMAP";
+      return "KOT_SCH_BITMAP"
     case KiCadObjectType.KOT_SCH_TEXTBOX:
-      return "KOT_SCH_TEXTBOX";
+      return "KOT_SCH_TEXTBOX"
     case KiCadObjectType.KOT_SCH_TEXT:
-      return "KOT_SCH_TEXT";
+      return "KOT_SCH_TEXT"
     case KiCadObjectType.KOT_SCH_TABLE:
-      return "KOT_SCH_TABLE";
+      return "KOT_SCH_TABLE"
     case KiCadObjectType.KOT_SCH_TABLECELL:
-      return "KOT_SCH_TABLECELL";
+      return "KOT_SCH_TABLECELL"
     case KiCadObjectType.KOT_SCH_LABEL:
-      return "KOT_SCH_LABEL";
+      return "KOT_SCH_LABEL"
     case KiCadObjectType.KOT_SCH_GLOBAL_LABEL:
-      return "KOT_SCH_GLOBAL_LABEL";
+      return "KOT_SCH_GLOBAL_LABEL"
     case KiCadObjectType.KOT_SCH_HIER_LABEL:
-      return "KOT_SCH_HIER_LABEL";
+      return "KOT_SCH_HIER_LABEL"
     case KiCadObjectType.KOT_SCH_DIRECTIVE_LABEL:
-      return "KOT_SCH_DIRECTIVE_LABEL";
+      return "KOT_SCH_DIRECTIVE_LABEL"
     case KiCadObjectType.KOT_SCH_FIELD:
-      return "KOT_SCH_FIELD";
+      return "KOT_SCH_FIELD"
     case KiCadObjectType.KOT_SCH_SYMBOL:
-      return "KOT_SCH_SYMBOL";
+      return "KOT_SCH_SYMBOL"
     case KiCadObjectType.KOT_SCH_SHEET_PIN:
-      return "KOT_SCH_SHEET_PIN";
+      return "KOT_SCH_SHEET_PIN"
     case KiCadObjectType.KOT_SCH_SHEET:
-      return "KOT_SCH_SHEET";
+      return "KOT_SCH_SHEET"
     case KiCadObjectType.KOT_SCH_PIN:
-      return "KOT_SCH_PIN";
+      return "KOT_SCH_PIN"
     case KiCadObjectType.KOT_LIB_SYMBOL:
-      return "KOT_LIB_SYMBOL";
+      return "KOT_LIB_SYMBOL"
     case KiCadObjectType.KOT_WSG_LINE:
-      return "KOT_WSG_LINE";
+      return "KOT_WSG_LINE"
     case KiCadObjectType.KOT_WSG_RECT:
-      return "KOT_WSG_RECT";
+      return "KOT_WSG_RECT"
     case KiCadObjectType.KOT_WSG_POLY:
-      return "KOT_WSG_POLY";
+      return "KOT_WSG_POLY"
     case KiCadObjectType.KOT_WSG_TEXT:
-      return "KOT_WSG_TEXT";
+      return "KOT_WSG_TEXT"
     case KiCadObjectType.KOT_WSG_BITMAP:
-      return "KOT_WSG_BITMAP";
+      return "KOT_WSG_BITMAP"
     case KiCadObjectType.KOT_WSG_PAGE:
-      return "KOT_WSG_PAGE";
+      return "KOT_WSG_PAGE"
     case KiCadObjectType.KOT_SCH_GROUP:
-      return "KOT_SCH_GROUP";
+      return "KOT_SCH_GROUP"
     case KiCadObjectType.KOT_PCB_BARCODE:
-      return "KOT_PCB_BARCODE";
+      return "KOT_PCB_BARCODE"
     case KiCadObjectType.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -339,41 +339,41 @@ export function horizontalAlignmentFromJSON(object: any): HorizontalAlignment {
   switch (object) {
     case 0:
     case "HA_UNKNOWN":
-      return HorizontalAlignment.HA_UNKNOWN;
+      return HorizontalAlignment.HA_UNKNOWN
     case 1:
     case "HA_LEFT":
-      return HorizontalAlignment.HA_LEFT;
+      return HorizontalAlignment.HA_LEFT
     case 2:
     case "HA_CENTER":
-      return HorizontalAlignment.HA_CENTER;
+      return HorizontalAlignment.HA_CENTER
     case 3:
     case "HA_RIGHT":
-      return HorizontalAlignment.HA_RIGHT;
+      return HorizontalAlignment.HA_RIGHT
     case 4:
     case "HA_INDETERMINATE":
-      return HorizontalAlignment.HA_INDETERMINATE;
+      return HorizontalAlignment.HA_INDETERMINATE
     case -1:
     case "UNRECOGNIZED":
     default:
-      return HorizontalAlignment.UNRECOGNIZED;
+      return HorizontalAlignment.UNRECOGNIZED
   }
 }
 
 export function horizontalAlignmentToJSON(object: HorizontalAlignment): string {
   switch (object) {
     case HorizontalAlignment.HA_UNKNOWN:
-      return "HA_UNKNOWN";
+      return "HA_UNKNOWN"
     case HorizontalAlignment.HA_LEFT:
-      return "HA_LEFT";
+      return "HA_LEFT"
     case HorizontalAlignment.HA_CENTER:
-      return "HA_CENTER";
+      return "HA_CENTER"
     case HorizontalAlignment.HA_RIGHT:
-      return "HA_RIGHT";
+      return "HA_RIGHT"
     case HorizontalAlignment.HA_INDETERMINATE:
-      return "HA_INDETERMINATE";
+      return "HA_INDETERMINATE"
     case HorizontalAlignment.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -391,41 +391,41 @@ export function verticalAlignmentFromJSON(object: any): VerticalAlignment {
   switch (object) {
     case 0:
     case "VA_UNKNOWN":
-      return VerticalAlignment.VA_UNKNOWN;
+      return VerticalAlignment.VA_UNKNOWN
     case 1:
     case "VA_TOP":
-      return VerticalAlignment.VA_TOP;
+      return VerticalAlignment.VA_TOP
     case 2:
     case "VA_CENTER":
-      return VerticalAlignment.VA_CENTER;
+      return VerticalAlignment.VA_CENTER
     case 3:
     case "VA_BOTTOM":
-      return VerticalAlignment.VA_BOTTOM;
+      return VerticalAlignment.VA_BOTTOM
     case 4:
     case "VA_INDETERMINATE":
-      return VerticalAlignment.VA_INDETERMINATE;
+      return VerticalAlignment.VA_INDETERMINATE
     case -1:
     case "UNRECOGNIZED":
     default:
-      return VerticalAlignment.UNRECOGNIZED;
+      return VerticalAlignment.UNRECOGNIZED
   }
 }
 
 export function verticalAlignmentToJSON(object: VerticalAlignment): string {
   switch (object) {
     case VerticalAlignment.VA_UNKNOWN:
-      return "VA_UNKNOWN";
+      return "VA_UNKNOWN"
     case VerticalAlignment.VA_TOP:
-      return "VA_TOP";
+      return "VA_TOP"
     case VerticalAlignment.VA_CENTER:
-      return "VA_CENTER";
+      return "VA_CENTER"
     case VerticalAlignment.VA_BOTTOM:
-      return "VA_BOTTOM";
+      return "VA_BOTTOM"
     case VerticalAlignment.VA_INDETERMINATE:
-      return "VA_INDETERMINATE";
+      return "VA_INDETERMINATE"
     case VerticalAlignment.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -445,50 +445,50 @@ export function strokeLineStyleFromJSON(object: any): StrokeLineStyle {
   switch (object) {
     case 0:
     case "SLS_UNKNOWN":
-      return StrokeLineStyle.SLS_UNKNOWN;
+      return StrokeLineStyle.SLS_UNKNOWN
     case 1:
     case "SLS_DEFAULT":
-      return StrokeLineStyle.SLS_DEFAULT;
+      return StrokeLineStyle.SLS_DEFAULT
     case 2:
     case "SLS_SOLID":
-      return StrokeLineStyle.SLS_SOLID;
+      return StrokeLineStyle.SLS_SOLID
     case 3:
     case "SLS_DASH":
-      return StrokeLineStyle.SLS_DASH;
+      return StrokeLineStyle.SLS_DASH
     case 4:
     case "SLS_DOT":
-      return StrokeLineStyle.SLS_DOT;
+      return StrokeLineStyle.SLS_DOT
     case 5:
     case "SLS_DASHDOT":
-      return StrokeLineStyle.SLS_DASHDOT;
+      return StrokeLineStyle.SLS_DASHDOT
     case 6:
     case "SLS_DASHDOTDOT":
-      return StrokeLineStyle.SLS_DASHDOTDOT;
+      return StrokeLineStyle.SLS_DASHDOTDOT
     case -1:
     case "UNRECOGNIZED":
     default:
-      return StrokeLineStyle.UNRECOGNIZED;
+      return StrokeLineStyle.UNRECOGNIZED
   }
 }
 
 export function strokeLineStyleToJSON(object: StrokeLineStyle): string {
   switch (object) {
     case StrokeLineStyle.SLS_UNKNOWN:
-      return "SLS_UNKNOWN";
+      return "SLS_UNKNOWN"
     case StrokeLineStyle.SLS_DEFAULT:
-      return "SLS_DEFAULT";
+      return "SLS_DEFAULT"
     case StrokeLineStyle.SLS_SOLID:
-      return "SLS_SOLID";
+      return "SLS_SOLID"
     case StrokeLineStyle.SLS_DASH:
-      return "SLS_DASH";
+      return "SLS_DASH"
     case StrokeLineStyle.SLS_DOT:
-      return "SLS_DOT";
+      return "SLS_DOT"
     case StrokeLineStyle.SLS_DASHDOT:
-      return "SLS_DASHDOT";
+      return "SLS_DASHDOT"
     case StrokeLineStyle.SLS_DASHDOTDOT:
-      return "SLS_DASHDOTDOT";
+      return "SLS_DASHDOTDOT"
     case StrokeLineStyle.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }

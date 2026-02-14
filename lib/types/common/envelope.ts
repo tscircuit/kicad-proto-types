@@ -5,10 +5,10 @@
 // source: common/envelope.proto
 
 /* eslint-disable */
-import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire";
-import { Any } from "../google/protobuf/any";
+import { BinaryReader, BinaryWriter } from "@bufbuild/protobuf/wire"
+import { Any } from "../google/protobuf/any"
 
-export const protobufPackage = "kiapi.common";
+export const protobufPackage = "kiapi.common"
 
 export enum ApiStatusCode {
   AS_UNKNOWN = 0,
@@ -35,61 +35,61 @@ export function apiStatusCodeFromJSON(object: any): ApiStatusCode {
   switch (object) {
     case 0:
     case "AS_UNKNOWN":
-      return ApiStatusCode.AS_UNKNOWN;
+      return ApiStatusCode.AS_UNKNOWN
     case 1:
     case "AS_OK":
-      return ApiStatusCode.AS_OK;
+      return ApiStatusCode.AS_OK
     case 2:
     case "AS_TIMEOUT":
-      return ApiStatusCode.AS_TIMEOUT;
+      return ApiStatusCode.AS_TIMEOUT
     case 3:
     case "AS_BAD_REQUEST":
-      return ApiStatusCode.AS_BAD_REQUEST;
+      return ApiStatusCode.AS_BAD_REQUEST
     case 4:
     case "AS_NOT_READY":
-      return ApiStatusCode.AS_NOT_READY;
+      return ApiStatusCode.AS_NOT_READY
     case 5:
     case "AS_UNHANDLED":
-      return ApiStatusCode.AS_UNHANDLED;
+      return ApiStatusCode.AS_UNHANDLED
     case 6:
     case "AS_TOKEN_MISMATCH":
-      return ApiStatusCode.AS_TOKEN_MISMATCH;
+      return ApiStatusCode.AS_TOKEN_MISMATCH
     case 7:
     case "AS_BUSY":
-      return ApiStatusCode.AS_BUSY;
+      return ApiStatusCode.AS_BUSY
     case 8:
     case "AS_UNIMPLEMENTED":
-      return ApiStatusCode.AS_UNIMPLEMENTED;
+      return ApiStatusCode.AS_UNIMPLEMENTED
     case -1:
     case "UNRECOGNIZED":
     default:
-      return ApiStatusCode.UNRECOGNIZED;
+      return ApiStatusCode.UNRECOGNIZED
   }
 }
 
 export function apiStatusCodeToJSON(object: ApiStatusCode): string {
   switch (object) {
     case ApiStatusCode.AS_UNKNOWN:
-      return "AS_UNKNOWN";
+      return "AS_UNKNOWN"
     case ApiStatusCode.AS_OK:
-      return "AS_OK";
+      return "AS_OK"
     case ApiStatusCode.AS_TIMEOUT:
-      return "AS_TIMEOUT";
+      return "AS_TIMEOUT"
     case ApiStatusCode.AS_BAD_REQUEST:
-      return "AS_BAD_REQUEST";
+      return "AS_BAD_REQUEST"
     case ApiStatusCode.AS_NOT_READY:
-      return "AS_NOT_READY";
+      return "AS_NOT_READY"
     case ApiStatusCode.AS_UNHANDLED:
-      return "AS_UNHANDLED";
+      return "AS_UNHANDLED"
     case ApiStatusCode.AS_TOKEN_MISMATCH:
-      return "AS_TOKEN_MISMATCH";
+      return "AS_TOKEN_MISMATCH"
     case ApiStatusCode.AS_BUSY:
-      return "AS_BUSY";
+      return "AS_BUSY"
     case ApiStatusCode.AS_UNIMPLEMENTED:
-      return "AS_UNIMPLEMENTED";
+      return "AS_UNIMPLEMENTED"
     case ApiStatusCode.UNRECOGNIZED:
     default:
-      return "UNRECOGNIZED";
+      return "UNRECOGNIZED"
   }
 }
 
@@ -101,86 +101,90 @@ export interface ApiRequestHeader {
    * token.  This can be used to let API clients make sure they are still talking to the same
    * instance of KiCad if they are long-running.
    */
-  kicadToken: string;
+  kicadToken: string
   /**
    * A string identifying an API client.  Should be set by the client to a value that is unique
    * to a specific instance of a client, for example the package name of the client plus its
    * process ID or a random string, e.g. "com.github.me.my_awesome_plugin-73951".  The main purpose
    * of this name is to identify the client in debug logs.
    */
-  clientName: string;
+  clientName: string
 }
 
 /** The top-level envelope container for an API request (message from a client to the KiCad API server) */
 export interface ApiRequest {
-  header: ApiRequestHeader | undefined;
-  message: Any | undefined;
+  header: ApiRequestHeader | undefined
+  message: Any | undefined
 }
 
 /** For future expansion: any header fields that should be sent with a response */
 export interface ApiResponseHeader {
   /** / An opaque string identifying a running instance of KiCad. */
-  kicadToken: string;
+  kicadToken: string
 }
 
 export interface ApiResponse {
-  header: ApiResponseHeader | undefined;
-  status: ApiResponseStatus | undefined;
-  message: Any | undefined;
+  header: ApiResponseHeader | undefined
+  status: ApiResponseStatus | undefined
+  message: Any | undefined
 }
 
 export interface ApiResponseStatus {
   /** / A code describing the category of error (or AS_OK if no error) */
-  status: ApiStatusCode;
+  status: ApiStatusCode
   /** / A human-readable description of the error, if any */
-  errorMessage: string;
+  errorMessage: string
 }
 
 function createBaseApiRequestHeader(): ApiRequestHeader {
-  return { kicadToken: "", clientName: "" };
+  return { kicadToken: "", clientName: "" }
 }
 
 export const ApiRequestHeader: MessageFns<ApiRequestHeader> = {
-  encode(message: ApiRequestHeader, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ApiRequestHeader,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.kicadToken !== "") {
-      writer.uint32(10).string(message.kicadToken);
+      writer.uint32(10).string(message.kicadToken)
     }
     if (message.clientName !== "") {
-      writer.uint32(18).string(message.clientName);
+      writer.uint32(18).string(message.clientName)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): ApiRequestHeader {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseApiRequestHeader();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseApiRequestHeader()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.kicadToken = reader.string();
-          continue;
+          message.kicadToken = reader.string()
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.clientName = reader.string();
-          continue;
+          message.clientName = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ApiRequestHeader {
@@ -188,152 +192,164 @@ export const ApiRequestHeader: MessageFns<ApiRequestHeader> = {
       kicadToken: isSet(object.kicadToken)
         ? globalThis.String(object.kicadToken)
         : isSet(object.kicad_token)
-        ? globalThis.String(object.kicad_token)
-        : "",
+          ? globalThis.String(object.kicad_token)
+          : "",
       clientName: isSet(object.clientName)
         ? globalThis.String(object.clientName)
         : isSet(object.client_name)
-        ? globalThis.String(object.client_name)
-        : "",
-    };
+          ? globalThis.String(object.client_name)
+          : "",
+    }
   },
 
   toJSON(message: ApiRequestHeader): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.kicadToken !== "") {
-      obj.kicadToken = message.kicadToken;
+      obj.kicadToken = message.kicadToken
     }
     if (message.clientName !== "") {
-      obj.clientName = message.clientName;
+      obj.clientName = message.clientName
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ApiRequestHeader>): ApiRequestHeader {
-    return ApiRequestHeader.fromPartial(base ?? {});
+    return ApiRequestHeader.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<ApiRequestHeader>): ApiRequestHeader {
-    const message = createBaseApiRequestHeader();
-    message.kicadToken = object.kicadToken ?? "";
-    message.clientName = object.clientName ?? "";
-    return message;
+    const message = createBaseApiRequestHeader()
+    message.kicadToken = object.kicadToken ?? ""
+    message.clientName = object.clientName ?? ""
+    return message
   },
-};
+}
 
 function createBaseApiRequest(): ApiRequest {
-  return { header: undefined, message: undefined };
+  return { header: undefined, message: undefined }
 }
 
 export const ApiRequest: MessageFns<ApiRequest> = {
-  encode(message: ApiRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ApiRequest,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.header !== undefined) {
-      ApiRequestHeader.encode(message.header, writer.uint32(10).fork()).join();
+      ApiRequestHeader.encode(message.header, writer.uint32(10).fork()).join()
     }
     if (message.message !== undefined) {
-      Any.encode(message.message, writer.uint32(18).fork()).join();
+      Any.encode(message.message, writer.uint32(18).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): ApiRequest {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseApiRequest();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseApiRequest()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.header = ApiRequestHeader.decode(reader, reader.uint32());
-          continue;
+          message.header = ApiRequestHeader.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.message = Any.decode(reader, reader.uint32());
-          continue;
+          message.message = Any.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ApiRequest {
     return {
-      header: isSet(object.header) ? ApiRequestHeader.fromJSON(object.header) : undefined,
+      header: isSet(object.header)
+        ? ApiRequestHeader.fromJSON(object.header)
+        : undefined,
       message: isSet(object.message) ? Any.fromJSON(object.message) : undefined,
-    };
+    }
   },
 
   toJSON(message: ApiRequest): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.header !== undefined) {
-      obj.header = ApiRequestHeader.toJSON(message.header);
+      obj.header = ApiRequestHeader.toJSON(message.header)
     }
     if (message.message !== undefined) {
-      obj.message = Any.toJSON(message.message);
+      obj.message = Any.toJSON(message.message)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ApiRequest>): ApiRequest {
-    return ApiRequest.fromPartial(base ?? {});
+    return ApiRequest.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<ApiRequest>): ApiRequest {
-    const message = createBaseApiRequest();
-    message.header = (object.header !== undefined && object.header !== null)
-      ? ApiRequestHeader.fromPartial(object.header)
-      : undefined;
-    message.message = (object.message !== undefined && object.message !== null)
-      ? Any.fromPartial(object.message)
-      : undefined;
-    return message;
+    const message = createBaseApiRequest()
+    message.header =
+      object.header !== undefined && object.header !== null
+        ? ApiRequestHeader.fromPartial(object.header)
+        : undefined
+    message.message =
+      object.message !== undefined && object.message !== null
+        ? Any.fromPartial(object.message)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseApiResponseHeader(): ApiResponseHeader {
-  return { kicadToken: "" };
+  return { kicadToken: "" }
 }
 
 export const ApiResponseHeader: MessageFns<ApiResponseHeader> = {
-  encode(message: ApiResponseHeader, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ApiResponseHeader,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.kicadToken !== "") {
-      writer.uint32(10).string(message.kicadToken);
+      writer.uint32(10).string(message.kicadToken)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): ApiResponseHeader {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseApiResponseHeader();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseApiResponseHeader()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.kicadToken = reader.string();
-          continue;
+          message.kicadToken = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ApiResponseHeader {
@@ -341,172 +357,187 @@ export const ApiResponseHeader: MessageFns<ApiResponseHeader> = {
       kicadToken: isSet(object.kicadToken)
         ? globalThis.String(object.kicadToken)
         : isSet(object.kicad_token)
-        ? globalThis.String(object.kicad_token)
-        : "",
-    };
+          ? globalThis.String(object.kicad_token)
+          : "",
+    }
   },
 
   toJSON(message: ApiResponseHeader): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.kicadToken !== "") {
-      obj.kicadToken = message.kicadToken;
+      obj.kicadToken = message.kicadToken
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ApiResponseHeader>): ApiResponseHeader {
-    return ApiResponseHeader.fromPartial(base ?? {});
+    return ApiResponseHeader.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<ApiResponseHeader>): ApiResponseHeader {
-    const message = createBaseApiResponseHeader();
-    message.kicadToken = object.kicadToken ?? "";
-    return message;
+    const message = createBaseApiResponseHeader()
+    message.kicadToken = object.kicadToken ?? ""
+    return message
   },
-};
+}
 
 function createBaseApiResponse(): ApiResponse {
-  return { header: undefined, status: undefined, message: undefined };
+  return { header: undefined, status: undefined, message: undefined }
 }
 
 export const ApiResponse: MessageFns<ApiResponse> = {
-  encode(message: ApiResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ApiResponse,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.header !== undefined) {
-      ApiResponseHeader.encode(message.header, writer.uint32(10).fork()).join();
+      ApiResponseHeader.encode(message.header, writer.uint32(10).fork()).join()
     }
     if (message.status !== undefined) {
-      ApiResponseStatus.encode(message.status, writer.uint32(18).fork()).join();
+      ApiResponseStatus.encode(message.status, writer.uint32(18).fork()).join()
     }
     if (message.message !== undefined) {
-      Any.encode(message.message, writer.uint32(26).fork()).join();
+      Any.encode(message.message, writer.uint32(26).fork()).join()
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): ApiResponse {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseApiResponse();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseApiResponse()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 10) {
-            break;
+            break
           }
 
-          message.header = ApiResponseHeader.decode(reader, reader.uint32());
-          continue;
+          message.header = ApiResponseHeader.decode(reader, reader.uint32())
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.status = ApiResponseStatus.decode(reader, reader.uint32());
-          continue;
+          message.status = ApiResponseStatus.decode(reader, reader.uint32())
+          continue
         }
         case 3: {
           if (tag !== 26) {
-            break;
+            break
           }
 
-          message.message = Any.decode(reader, reader.uint32());
-          continue;
+          message.message = Any.decode(reader, reader.uint32())
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ApiResponse {
     return {
-      header: isSet(object.header) ? ApiResponseHeader.fromJSON(object.header) : undefined,
-      status: isSet(object.status) ? ApiResponseStatus.fromJSON(object.status) : undefined,
+      header: isSet(object.header)
+        ? ApiResponseHeader.fromJSON(object.header)
+        : undefined,
+      status: isSet(object.status)
+        ? ApiResponseStatus.fromJSON(object.status)
+        : undefined,
       message: isSet(object.message) ? Any.fromJSON(object.message) : undefined,
-    };
+    }
   },
 
   toJSON(message: ApiResponse): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.header !== undefined) {
-      obj.header = ApiResponseHeader.toJSON(message.header);
+      obj.header = ApiResponseHeader.toJSON(message.header)
     }
     if (message.status !== undefined) {
-      obj.status = ApiResponseStatus.toJSON(message.status);
+      obj.status = ApiResponseStatus.toJSON(message.status)
     }
     if (message.message !== undefined) {
-      obj.message = Any.toJSON(message.message);
+      obj.message = Any.toJSON(message.message)
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ApiResponse>): ApiResponse {
-    return ApiResponse.fromPartial(base ?? {});
+    return ApiResponse.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<ApiResponse>): ApiResponse {
-    const message = createBaseApiResponse();
-    message.header = (object.header !== undefined && object.header !== null)
-      ? ApiResponseHeader.fromPartial(object.header)
-      : undefined;
-    message.status = (object.status !== undefined && object.status !== null)
-      ? ApiResponseStatus.fromPartial(object.status)
-      : undefined;
-    message.message = (object.message !== undefined && object.message !== null)
-      ? Any.fromPartial(object.message)
-      : undefined;
-    return message;
+    const message = createBaseApiResponse()
+    message.header =
+      object.header !== undefined && object.header !== null
+        ? ApiResponseHeader.fromPartial(object.header)
+        : undefined
+    message.status =
+      object.status !== undefined && object.status !== null
+        ? ApiResponseStatus.fromPartial(object.status)
+        : undefined
+    message.message =
+      object.message !== undefined && object.message !== null
+        ? Any.fromPartial(object.message)
+        : undefined
+    return message
   },
-};
+}
 
 function createBaseApiResponseStatus(): ApiResponseStatus {
-  return { status: 0, errorMessage: "" };
+  return { status: 0, errorMessage: "" }
 }
 
 export const ApiResponseStatus: MessageFns<ApiResponseStatus> = {
-  encode(message: ApiResponseStatus, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+  encode(
+    message: ApiResponseStatus,
+    writer: BinaryWriter = new BinaryWriter(),
+  ): BinaryWriter {
     if (message.status !== 0) {
-      writer.uint32(8).int32(message.status);
+      writer.uint32(8).int32(message.status)
     }
     if (message.errorMessage !== "") {
-      writer.uint32(18).string(message.errorMessage);
+      writer.uint32(18).string(message.errorMessage)
     }
-    return writer;
+    return writer
   },
 
   decode(input: BinaryReader | Uint8Array, length?: number): ApiResponseStatus {
-    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
-    const end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseApiResponseStatus();
+    const reader =
+      input instanceof BinaryReader ? input : new BinaryReader(input)
+    const end = length === undefined ? reader.len : reader.pos + length
+    const message = createBaseApiResponseStatus()
     while (reader.pos < end) {
-      const tag = reader.uint32();
+      const tag = reader.uint32()
       switch (tag >>> 3) {
         case 1: {
           if (tag !== 8) {
-            break;
+            break
           }
 
-          message.status = reader.int32() as any;
-          continue;
+          message.status = reader.int32() as any
+          continue
         }
         case 2: {
           if (tag !== 18) {
-            break;
+            break
           }
 
-          message.errorMessage = reader.string();
-          continue;
+          message.errorMessage = reader.string()
+          continue
         }
       }
       if ((tag & 7) === 4 || tag === 0) {
-        break;
+        break
       }
-      reader.skip(tag & 7);
+      reader.skip(tag & 7)
     }
-    return message;
+    return message
   },
 
   fromJSON(object: any): ApiResponseStatus {
@@ -515,50 +546,61 @@ export const ApiResponseStatus: MessageFns<ApiResponseStatus> = {
       errorMessage: isSet(object.errorMessage)
         ? globalThis.String(object.errorMessage)
         : isSet(object.error_message)
-        ? globalThis.String(object.error_message)
-        : "",
-    };
+          ? globalThis.String(object.error_message)
+          : "",
+    }
   },
 
   toJSON(message: ApiResponseStatus): unknown {
-    const obj: any = {};
+    const obj: any = {}
     if (message.status !== 0) {
-      obj.status = apiStatusCodeToJSON(message.status);
+      obj.status = apiStatusCodeToJSON(message.status)
     }
     if (message.errorMessage !== "") {
-      obj.errorMessage = message.errorMessage;
+      obj.errorMessage = message.errorMessage
     }
-    return obj;
+    return obj
   },
 
   create(base?: DeepPartial<ApiResponseStatus>): ApiResponseStatus {
-    return ApiResponseStatus.fromPartial(base ?? {});
+    return ApiResponseStatus.fromPartial(base ?? {})
   },
   fromPartial(object: DeepPartial<ApiResponseStatus>): ApiResponseStatus {
-    const message = createBaseApiResponseStatus();
-    message.status = object.status ?? 0;
-    message.errorMessage = object.errorMessage ?? "";
-    return message;
+    const message = createBaseApiResponseStatus()
+    message.status = object.status ?? 0
+    message.errorMessage = object.errorMessage ?? ""
+    return message
   },
-};
+}
 
-type Builtin = Date | Function | Uint8Array | string | number | boolean | undefined;
+type Builtin =
+  | Date
+  | Function
+  | Uint8Array
+  | string
+  | number
+  | boolean
+  | undefined
 
-export type DeepPartial<T> = T extends Builtin ? T
-  : T extends globalThis.Array<infer U> ? globalThis.Array<DeepPartial<U>>
-  : T extends ReadonlyArray<infer U> ? ReadonlyArray<DeepPartial<U>>
-  : T extends {} ? { [K in keyof T]?: DeepPartial<T[K]> }
-  : Partial<T>;
+export type DeepPartial<T> = T extends Builtin
+  ? T
+  : T extends globalThis.Array<infer U>
+    ? globalThis.Array<DeepPartial<U>>
+    : T extends ReadonlyArray<infer U>
+      ? ReadonlyArray<DeepPartial<U>>
+      : T extends {}
+        ? { [K in keyof T]?: DeepPartial<T[K]> }
+        : Partial<T>
 
 function isSet(value: any): boolean {
-  return value !== null && value !== undefined;
+  return value !== null && value !== undefined
 }
 
 export interface MessageFns<T> {
-  encode(message: T, writer?: BinaryWriter): BinaryWriter;
-  decode(input: BinaryReader | Uint8Array, length?: number): T;
-  fromJSON(object: any): T;
-  toJSON(message: T): unknown;
-  create(base?: DeepPartial<T>): T;
-  fromPartial(object: DeepPartial<T>): T;
+  encode(message: T, writer?: BinaryWriter): BinaryWriter
+  decode(input: BinaryReader | Uint8Array, length?: number): T
+  fromJSON(object: any): T
+  toJSON(message: T): unknown
+  create(base?: DeepPartial<T>): T
+  fromPartial(object: DeepPartial<T>): T
 }
